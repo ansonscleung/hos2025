@@ -1,0 +1,166 @@
+import type { MergedUnit, SortColumn, SortDirection } from '../types';
+
+interface UnitTableProps {
+  estateName: string;
+  units: MergedUnit[];
+  sortColumn: SortColumn;
+  sortDirection: SortDirection;
+  onSort: (col: SortColumn) => void;
+  onSelectUnit: (unit: MergedUnit) => void;
+  announcement: string;
+}
+
+const HEADERS: { key: SortColumn; label: string }[] = [
+  { key: 'floor', label: '單位' },
+  { key: 'areaSqft', label: '面積 / 座向' },
+  { key: 'price', label: '售價 / 呎價' },
+  { key: 'status', label: '狀態' },
+];
+
+const QUICK_SORT_BUTTONS: { key: SortColumn; label: string }[] = [
+  { key: 'floor', label: '樓層' },
+  { key: 'price', label: '售價' },
+  { key: 'pricePerSqft', label: '呎價' },
+  { key: 'areaSqft', label: '面積' },
+];
+
+function shortOrientation(raw: string): string {
+  return raw.replace(/（依圖估算）|（暫定）/g, '').trim();
+}
+
+export function UnitTable({
+  estateName,
+  units,
+  sortColumn,
+  sortDirection,
+  onSort,
+  onSelectUnit,
+  announcement,
+}: UnitTableProps) {
+  return (
+    <section aria-label="單位價單及銷售狀態列表" className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="unit-table-heading" className="text-sm font-bold">
+          符合條件單位（{units.length} 伙）
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="快速排序">
+          {QUICK_SORT_BUTTONS.map((btn) => {
+            const active = sortColumn === btn.key;
+            const arrow = active ? (sortDirection === 'ascending' ? ' ▲' : ' ▼') : '';
+            return (
+              <button
+                key={btn.key}
+                type="button"
+                onClick={() => onSort(btn.key)}
+                aria-pressed={active}
+                className={`cursor-pointer rounded-md border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                  active
+                    ? 'border-[var(--accent)] text-[var(--accent)]'
+                    : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent)]'
+                }`}
+                style={active ? { backgroundColor: 'var(--accent-soft)' } : undefined}
+              >
+                {btn.label}
+                {arrow}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div role="status" className="sr-only-live">
+        {announcement}
+      </div>
+
+      <div
+        tabIndex={0}
+        role="region"
+        aria-labelledby="unit-table-caption"
+        className="table-wrapper"
+      >
+        <table className="unit-table">
+          <caption id="unit-table-caption" className="sr-only-live">
+            {estateName} 單位價單與每日銷售狀態列表
+          </caption>
+          <thead>
+            <tr>
+              {HEADERS.map((col) => (
+                <th
+                  key={col.key}
+                  scope="col"
+                  aria-sort={sortColumn === col.key ? sortDirection : undefined}
+                >
+                  <button
+                    type="button"
+                    aria-description="Sortable"
+                    onClick={() => onSort(col.key)}
+                  >
+                    <span>{col.label}</span>
+                    <span className="sort-indicator" aria-hidden="true" />
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {units.length === 0 ? (
+              <tr className="empty-row">
+                <td colSpan={4} className="py-8 text-center text-sm text-[var(--text-muted)]">
+                  沒有符合目前篩選條件的單位，可嘗試切換「全部單位」或放寬面積／售價上限。
+                </td>
+              </tr>
+            ) : (
+              units.map((u) => {
+                const isAvail = u.status === 'available';
+                const orient = shortOrientation(u.orientation);
+                return (
+                  <tr
+                    key={u.id}
+                    tabIndex={0}
+                    onClick={() => onSelectUnit(u)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectUnit(u);
+                      }
+                    }}
+                    className="cursor-pointer"
+                  >
+                    <th scope="row" aria-label={`${u.block}座 ${u.floor}樓 ${u.unit}室`}>
+                      {u.floor}樓 {u.unit}室
+                    </th>
+                    <td className="col-area">
+                      <span>{u.areaSqft}呎</span>
+                      {orient && (
+                        <span className="ml-1.5 text-xs text-[var(--text-muted)]">· {orient}</span>
+                      )}
+                    </td>
+                    <td className="col-price">
+                      <span className="font-semibold">HK${u.price.toLocaleString()}</span>
+                      <span className="ml-1.5 text-xs text-[var(--text-muted)]">
+                        ${u.pricePerSqft.toLocaleString()}/呎
+                      </span>
+                    </td>
+                    <td className="col-status">
+                      <span
+                        className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold"
+                        style={{
+                          backgroundColor: isAvail ? 'var(--avail-bg)' : 'var(--sold-bg)',
+                          color: isAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
+                        }}
+                      >
+                        <span aria-hidden="true">{isAvail ? '✓' : '✕'}</span>
+                        <span>{isAvail ? '未售' : '已售'}</span>
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}

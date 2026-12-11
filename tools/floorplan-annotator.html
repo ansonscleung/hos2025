@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>居屋2025 各屋苑平面圖 SVG 多邊形標註工具</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.14);
+      --danger: #dc2626;
+      --ok: #16a34a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #2dd4bf;
+        --accent-soft: rgba(45, 212, 191, 0.16);
+        --danger: #f87171;
+        --ok: #4ade80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      min-height: 100vh;
+    }
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+    }
+    aside {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { font-size: 1.05rem; margin: 0; }
+    h2 { font-size: 0.82rem; margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    button {
+      cursor: pointer;
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #06221f;
+      border-color: transparent;
+    }
+    button.danger {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .unit-btn {
+      padding: 5px 2px;
+      font-size: 0.76rem;
+      text-align: center;
+    }
+    .unit-btn.active {
+      background: var(--accent);
+      color: #04201d;
+      border-color: var(--accent);
+    }
+    .unit-btn.done::after {
+      content: "✓";
+      margin-left: 2px;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .unit-btn.active.done::after { color: #04201d; }
+    .orient-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .orient-btn { padding: 4px; font-size: 0.78rem; }
+    .orient-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .canvas-wrap {
+      flex: 1;
+      overflow: auto;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+    }
+    .stage {
+      position: relative;
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+      transform-origin: top left;
+    }
+    .stage img {
+      display: block;
+      max-width: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .stage svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .status-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>居屋2025 平面圖座標標註工具</h1>
+      <p class="hint">選擇屋苑及座數後，載入售樓說明書截圖並點擊拉出各室多邊形，匯出至對應屋苑的 <code>floorplan_coords.json</code>。</p>
+    </div>
+
+    <div class="card">
+      <h2>1. 選擇屋苑</h2>
+      <select id="estateSelect"></select>
+      <p id="targetPathHint" class="hint" style="margin: 6px 0 0;"></p>
+    </div>
+
+    <div class="card">
+      <h2>2. 載入圖片或現有 JSON</h2>
+      <label for="imgInput">標準層平面圖圖片 (PNG / JPG)</label>
+      <input id="imgInput" type="file" accept="image/*" />
+      <div style="height: 8px"></div>
+      <label for="jsonInput">匯入現有 floorplan_coords.json（選填）</label>
+      <input id="jsonInput" type="file" accept=".json,application/json" />
+      <p id="imgDims" class="hint" style="margin: 6px 0 0;">尚未載入圖片</p>
+    </div>
+
+    <div class="card">
+      <h2>3. 座數與指北角度</h2>
+      <div id="blockBtnRow" class="row" style="margin-bottom: 8px;"></div>
+      <label for="compassInput">指北針順時針角度 (0° = 正上方為北)</label>
+      <input id="compassInput" type="number" min="0" max="359" value="0" />
+    </div>
+
+    <div class="card">
+      <h2>4. 選擇單位</h2>
+      <div id="unitGrid" class="unit-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>5. 單位座向與景觀</h2>
+      <div class="orient-grid" id="orientQuick">
+        <button type="button" class="orient-btn" data-val="北">北</button>
+        <button type="button" class="orient-btn" data-val="東北">東北</button>
+        <button type="button" class="orient-btn" data-val="東">東</button>
+        <button type="button" class="orient-btn" data-val="東南">東南</button>
+        <button type="button" class="orient-btn" data-val="南">南</button>
+        <button type="button" class="orient-btn" data-val="西南">西南</button>
+        <button type="button" class="orient-btn" data-val="西">西</button>
+        <button type="button" class="orient-btn" data-val="西北">西北</button>
+      </div>
+      <label for="orientInput">座向</label>
+      <input id="orientInput" type="text" placeholder="例如：東南" />
+      <div style="height: 8px"></div>
+      <label for="viewNoteInput">景觀備註</label>
+      <input id="viewNoteInput" type="text" placeholder="例如：望向內園／海景／山景" />
+    </div>
+
+    <div class="card">
+      <h2>6. 匯出 JSON</h2>
+      <div class="row">
+        <button type="button" id="downloadBtn" class="primary" style="flex:1">下載 JSON</button>
+        <button type="button" id="copyBtn" style="flex:1">複製 JSON</button>
+      </div>
+      <p id="exportMsg" class="hint" style="margin: 6px 0 0;"></p>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="row">
+        <span class="status-pill" id="activeLabel">影輝苑 A座 1室</span>
+        <button type="button" id="finishPolyBtn" class="primary">完成多邊形 (Enter)</button>
+        <button type="button" id="undoPtBtn">復原一點 (Backspace)</button>
+        <button type="button" id="clearUnitBtn" class="danger">清除此室</button>
+      </div>
+      <div class="row">
+        <label for="zoomSelect" style="margin:0;">縮放</label>
+        <select id="zoomSelect" style="width:auto;">
+          <option value="0.75">75%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+        </select>
+        <label style="margin:0; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="showAllChk" checked /> 顯示其他已標註單位
+        </label>
+      </div>
+    </header>
+    <div class="canvas-wrap">
+      <div id="stage" class="stage">
+        <img id="planImg" alt="平面圖畫布" />
+        <svg id="overlaySvg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const ESTATES_META = {
+      'kai-yeung': { name: '啟陽苑', blocks: { A: 17, B: 29 } },
+      'wui-hei':   { name: '匯熙苑', blocks: { A: 30, B: 34 } },
+      'ying-fai':  { name: '影輝苑', blocks: { A: 22, B: 22 } },
+      'long-fung': { name: '朗風苑', blocks: { A: 12, B: 16, C: 11, D: 14 } },
+      'yu-fung':   { name: '裕豐苑', blocks: { A: 12, B: 17, C: 19, D: 19 } },
+    };
+
+    function makeEmptyEstateData(slug) {
+      const blocks = {};
+      for (const blk of Object.keys(ESTATES_META[slug].blocks)) {
+        blocks[blk] = {
+          image: `floorplans/${slug}/block-${blk.toLowerCase()}.png`,
+          width: 1200,
+          height: 900,
+          compassAngle: 0,
+          units: {},
+        };
+      }
+      return {
+        isPlaceholder: false,
+        note: `使用 tools/floorplan-annotator.html 標註 (${ESTATES_META[slug].name})`,
+        blocks,
+      };
+    }
+
+    const state = {
+      slug: 'ying-fai',
+      block: 'A',
+      unit: '1',
+      zoom: 1,
+      showAll: true,
+      draftPoints: [],
+      hoverPt: null,
+      dataBySlug: Object.fromEntries(
+        Object.keys(ESTATES_META).map((s) => [s, makeEmptyEstateData(s)])
+      ),
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const planImg = $('planImg');
+    const overlaySvg = $('overlaySvg');
+    const stage = $('stage');
+
+    function currentData() {
+      return state.dataBySlug[state.slug];
+    }
+
+    function unitNumbersFor(slug, block) {
+      const maxU = ESTATES_META[slug].blocks[block] || 22;
+      return Array.from({ length: maxU }, (_, i) => String(i + 1));
+    }
+
+    function ensureUnitRecord(block, unit) {
+      const b = currentData().blocks[block];
+      if (!b.units[unit]) {
+        b.units[unit] = { points: [], orientation: '', viewNote: '' };
+      }
+      return b.units[unit];
+    }
+
+    function populateEstateSelect() {
+      const sel = $('estateSelect');
+      sel.innerHTML = '';
+      for (const [slug, meta] of Object.entries(ESTATES_META)) {
+        const opt = document.createElement('option');
+        opt.value = slug;
+        opt.textContent = `${meta.name} (${Object.keys(meta.blocks).join('/') }座)`;
+        sel.appendChild(opt);
+      }
+      sel.value = state.slug;
+    }
+
+    function renderBlockButtons() {
+      const row = $('blockBtnRow');
+      row.innerHTML = '';
+      for (const blk of Object.keys(ESTATES_META[state.slug].blocks)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = `${blk}座`;
+        btn.style.flex = '1';
+        if (blk === state.block) btn.classList.add('primary');
+        btn.addEventListener('click', () => selectBlock(blk));
+        row.appendChild(btn);
+      }
+    }
+
+    function renderUnitButtons() {
+      const grid = $('unitGrid');
+      grid.innerHTML = '';
+      const bUnits = currentData().blocks[state.block].units;
+      for (const u of unitNumbersFor(state.slug, state.block)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = `${u}室`;
+        const hasPoly = bUnits[u] && Array.isArray(bUnits[u].points) && bUnits[u].points.length >= 3;
+        btn.className = `unit-btn${u === state.unit ? ' active' : ''}${hasPoly ? ' done' : ''}`;
+        btn.addEventListener('click', () => selectUnit(u));
+        grid.appendChild(btn);
+      }
+    }
+
+    function syncUnitEditor() {
+      const meta = ESTATES_META[state.slug];
+      const rec = ensureUnitRecord(state.block, state.unit);
+      $('activeLabel').textContent = `${meta.name} ${state.block}座 ${state.unit}室`;
+      $('targetPathHint').innerHTML = `匯出目標：<code>public/data/estates/${state.slug}/floorplan_coords.json</code>`;
+      $('orientInput').value = rec.orientation || '';
+      $('viewNoteInput').value = rec.viewNote || '';
+      $('compassInput').value = currentData().blocks[state.block].compassAngle || 0;
+      document.querySelectorAll('.orient-btn').forEach((btn) => {
+        btn.classList.toggle('selected', btn.dataset.val === rec.orientation);
+      });
+    }
+
+    function loadDefaultPreviewImage() {
+      planImg.src = `../public/floorplans/${state.slug}/block-${state.block.toLowerCase()}.png`;
+    }
+
+    function selectEstate(slug) {
+      state.slug = slug;
+      state.block = Object.keys(ESTATES_META[slug].blocks)[0];
+      state.unit = '1';
+      state.draftPoints = [];
+      renderBlockButtons();
+      renderUnitButtons();
+      syncUnitEditor();
+      loadDefaultPreviewImage();
+      renderSvg();
+    }
+
+    function selectBlock(block) {
+      state.block = block;
+      state.unit = '1';
+      state.draftPoints = [];
+      renderBlockButtons();
+      renderUnitButtons();
+      syncUnitEditor();
+      loadDefaultPreviewImage();
+      renderSvg();
+    }
+
+    function selectUnit(unit) {
+      state.unit = unit;
+      state.draftPoints = [];
+      renderUnitButtons();
+      syncUnitEditor();
+      renderSvg();
+    }
+
+    function renderSvg() {
+      const blockCfg = currentData().blocks[state.block];
+      const w = blockCfg.width || 1200;
+      const h = blockCfg.height || 900;
+      overlaySvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      overlaySvg.innerHTML = '';
+
+      if (state.showAll) {
+        for (const [u, info] of Object.entries(blockCfg.units)) {
+          if (!info.points || info.points.length < 3) continue;
+          const isActive = u === state.unit;
+          const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          poly.setAttribute('points', info.points.map((p) => p.join(',')).join(' '));
+          poly.setAttribute('fill', isActive ? 'rgba(15, 118, 110, 0.35)' : 'rgba(37, 99, 235, 0.18)');
+          poly.setAttribute('stroke', isActive ? '#0f766e' : '#2563eb');
+          poly.setAttribute('stroke-width', isActive ? '3' : '2');
+          overlaySvg.appendChild(poly);
+
+          const cx = info.points.reduce((s, p) => s + p[0], 0) / info.points.length;
+          const cy = info.points.reduce((s, p) => s + p[1], 0) / info.points.length;
+          const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label.setAttribute('x', String(Math.round(cx)));
+          label.setAttribute('y', String(Math.round(cy)));
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('dominant-baseline', 'central');
+          label.setAttribute('font-size', '18');
+          label.setAttribute('font-weight', '700');
+          label.setAttribute('fill', '#0f172a');
+          label.setAttribute('stroke', '#ffffff');
+          label.setAttribute('stroke-width', '4');
+          label.setAttribute('paint-order', 'stroke');
+          label.textContent = `${u}室`;
+          overlaySvg.appendChild(label);
+        }
+      }
+
+      if (state.draftPoints.length > 0) {
+        const pts = [...state.draftPoints];
+        if (state.hoverPt) pts.push(state.hoverPt);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        line.setAttribute('points', pts.map((p) => p.join(',')).join(' '));
+        line.setAttribute('fill', 'rgba(220, 38, 38, 0.18)');
+        line.setAttribute('stroke', '#dc2626');
+        line.setAttribute('stroke-width', '2.5');
+        line.setAttribute('stroke-dasharray', '6 4');
+        overlaySvg.appendChild(line);
+
+        for (const [x, y] of state.draftPoints) {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', String(x));
+          c.setAttribute('cy', String(y));
+          c.setAttribute('r', '5');
+          c.setAttribute('fill', '#dc2626');
+          c.setAttribute('stroke', '#fff');
+          c.setAttribute('stroke-width', '2');
+          overlaySvg.appendChild(c);
+        }
+      }
+    }
+
+    function clientToSvgCoords(evt) {
+      const rect = overlaySvg.getBoundingClientRect();
+      const blockCfg = currentData().blocks[state.block];
+      const w = blockCfg.width || 1200;
+      const h = blockCfg.height || 900;
+      const x = Math.round(((evt.clientX - rect.left) / rect.width) * w);
+      const y = Math.round(((evt.clientY - rect.top) / rect.height) * h);
+      return [Math.max(0, Math.min(w, x)), Math.max(0, Math.min(h, y))];
+    }
+
+    function finishPolygon() {
+      if (state.draftPoints.length < 3) {
+        $('exportMsg').textContent = '至少需要 3 個頂點才能組成多邊形。';
+        return;
+      }
+      const rec = ensureUnitRecord(state.block, state.unit);
+      rec.points = state.draftPoints.map((p) => [...p]);
+      delete rec.labelPoint;
+      state.draftPoints = [];
+      state.hoverPt = null;
+      $('exportMsg').textContent = `已儲存 ${ESTATES_META[state.slug].name} ${state.block}座 ${state.unit}室。`;
+      renderUnitButtons();
+      renderSvg();
+    }
+
+    overlaySvg.addEventListener('click', (evt) => {
+      state.draftPoints.push(clientToSvgCoords(evt));
+      renderSvg();
+    });
+
+    overlaySvg.addEventListener('dblclick', (evt) => {
+      evt.preventDefault();
+      if (state.draftPoints.length >= 4) state.draftPoints.pop();
+      finishPolygon();
+    });
+
+    overlaySvg.addEventListener('mousemove', (evt) => {
+      if (state.draftPoints.length === 0) return;
+      state.hoverPt = clientToSvgCoords(evt);
+      renderSvg();
+    });
+
+    document.addEventListener('keydown', (evt) => {
+      if (evt.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(evt.target.tagName)) return;
+      if (evt.key === 'Enter') {
+        evt.preventDefault();
+        finishPolygon();
+      } else if (evt.key === 'Backspace' || (evt.ctrlKey && evt.key.toLowerCase() === 'z')) {
+        evt.preventDefault();
+        state.draftPoints.pop();
+        renderSvg();
+      }
+    });
+
+    $('estateSelect').addEventListener('change', (e) => selectEstate(e.target.value));
+    $('finishPolyBtn').addEventListener('click', finishPolygon);
+    $('undoPtBtn').addEventListener('click', () => {
+      state.draftPoints.pop();
+      renderSvg();
+    });
+    $('clearUnitBtn').addEventListener('click', () => {
+      state.draftPoints = [];
+      ensureUnitRecord(state.block, state.unit).points = [];
+      renderUnitButtons();
+      renderSvg();
+    });
+
+    $('compassInput').addEventListener('input', (e) => {
+      currentData().blocks[state.block].compassAngle = Number(e.target.value) || 0;
+    });
+    $('orientInput').addEventListener('input', (e) => {
+      ensureUnitRecord(state.block, state.unit).orientation = e.target.value.trim();
+      syncUnitEditor();
+    });
+    $('viewNoteInput').addEventListener('input', (e) => {
+      ensureUnitRecord(state.block, state.unit).viewNote = e.target.value.trim();
+    });
+    $('orientQuick').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-val]');
+      if (!btn) return;
+      ensureUnitRecord(state.block, state.unit).orientation = btn.dataset.val;
+      syncUnitEditor();
+    });
+
+    $('zoomSelect').addEventListener('change', (e) => {
+      state.zoom = Number(e.target.value) || 1;
+      const w = currentData().blocks[state.block].width || 1200;
+      const h = currentData().blocks[state.block].height || 900;
+      planImg.style.width = `${Math.round(w * state.zoom)}px`;
+      planImg.style.height = `${Math.round(h * state.zoom)}px`;
+      stage.style.width = `${Math.round(w * state.zoom)}px`;
+      stage.style.height = `${Math.round(h * state.zoom)}px`;
+    });
+
+    $('showAllChk').addEventListener('change', (e) => {
+      state.showAll = e.target.checked;
+      renderSvg();
+    });
+
+    $('imgInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      planImg.onload = () => {
+        const w = planImg.naturalWidth;
+        const h = planImg.naturalHeight;
+        const blk = currentData().blocks[state.block];
+        blk.width = w;
+        blk.height = h;
+        blk.image = `floorplans/${state.slug}/block-${state.block.toLowerCase()}.png`;
+        planImg.style.width = `${Math.round(w * state.zoom)}px`;
+        planImg.style.height = `${Math.round(h * state.zoom)}px`;
+        stage.style.width = `${Math.round(w * state.zoom)}px`;
+        stage.style.height = `${Math.round(h * state.zoom)}px`;
+        $('imgDims').textContent = `已載入圖片：${file.name} (${w} × ${h} px)`;
+        renderSvg();
+      };
+      planImg.src = url;
+    });
+
+    $('jsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.blocks) {
+          state.dataBySlug[state.slug] = parsed;
+          state.dataBySlug[state.slug].isPlaceholder = false;
+          renderUnitButtons();
+          syncUnitEditor();
+          renderSvg();
+          $('exportMsg').textContent = `已匯入 ${file.name}。`;
+        }
+      } catch (err) {
+        $('exportMsg').textContent = `JSON 匯入失敗：${err.message}`;
+      }
+    });
+
+    function buildExportJson() {
+      const out = structuredClone(currentData());
+      out.isPlaceholder = false;
+      for (const blk of Object.keys(ESTATES_META[state.slug].blocks)) {
+        const cleanUnits = {};
+        for (const u of unitNumbersFor(state.slug, blk)) {
+          const rec = out.blocks[blk]?.units?.[u];
+          if (rec && ((rec.points && rec.points.length >= 3) || rec.orientation || rec.viewNote)) {
+            cleanUnits[u] = {
+              points: rec.points || [],
+              ...(Array.isArray(rec.labelPoint) ? { labelPoint: rec.labelPoint } : {}),
+              orientation: rec.orientation || '',
+              viewNote: rec.viewNote || '',
+            };
+          }
+        }
+        if (out.blocks[blk]) out.blocks[blk].units = cleanUnits;
+      }
+      return JSON.stringify(out, null, 2) + '\n';
+    }
+
+    $('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([buildExportJson()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'floorplan_coords.json';
+      a.click();
+      $('exportMsg').textContent = `已下載 floorplan_coords.json，請覆蓋至 public/data/estates/${state.slug}/floorplan_coords.json。`;
+    });
+
+    $('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(buildExportJson());
+      $('exportMsg').textContent = '已複製完整 JSON 至剪貼簿。';
+    });
+
+    planImg.onload = () => {
+      const w = planImg.naturalWidth || 1200;
+      const h = planImg.naturalHeight || 900;
+      planImg.style.width = `${Math.round(w * state.zoom)}px`;
+      planImg.style.height = `${Math.round(h * state.zoom)}px`;
+      stage.style.width = `${Math.round(w * state.zoom)}px`;
+      stage.style.height = `${Math.round(h * state.zoom)}px`;
+      $('imgDims').textContent = `目前預覽尺寸：${w} × ${h} px`;
+    };
+    planImg.onerror = () => {
+      stage.style.width = '1200px';
+      stage.style.height = '900px';
+      $('imgDims').textContent = '請選擇本地平面圖 PNG 圖片開始標註。';
+    };
+
+    populateEstateSelect();
+    selectEstate('ying-fai');
+  </script>
+</body>
+</html>

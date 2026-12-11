@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --surface-page-light: #f8fafc;
+  --surface-page-dark: #0b1120;
+  --surface-card-light: #ffffff;
+  --surface-card-dark: #111827;
+  --surface-muted-light: #f1f5f9;
+  --surface-muted-dark: #1e293b;
+
+  --text-main-light: #0f172a;
+  --text-main-dark: #f1f5f9;
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
+
+  --border-subtle-light: #cbd5e1;
+  --border-subtle-dark: #334155;
+
+  /* Default (Ying Fai Court) */
+  --accent-light: #ce370d;
+  --accent-dark: #f97856;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #230802;
+  --accent-soft-light: rgba(206, 55, 13, 0.1);
+  --accent-soft-dark: rgba(249, 120, 86, 0.16);
+
+  --avail-bg-light: #dcfce7;
+  --avail-bg-dark: #064e3b;
+  --avail-fg-light: #166534;
+  --avail-fg-dark: #6ee7b7;
+
+  --sold-bg-light: #f1f5f9;
+  --sold-bg-dark: #1e293b;
+  --sold-fg-light: #475569;
+  --sold-fg-dark: #94a3b8;
+
+  --surface-page: var(--surface-page-light);
+  --surface-card: var(--surface-card-light);
+  --surface-muted: var(--surface-muted-light);
+  --text-main: var(--text-main-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --accent: var(--accent-light);
+  --accent-text: var(--accent-text-light);
+  --accent-soft: var(--accent-soft-light);
+  --avail-bg: var(--avail-bg-light);
+  --avail-fg: var(--avail-fg-light);
+  --sold-bg: var(--sold-bg-light);
+  --sold-fg: var(--sold-fg-light);
+
+  @media (prefers-color-scheme: dark) {
+    --surface-page: var(--surface-page-dark);
+    --surface-card: var(--surface-card-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --text-main: var(--text-main-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --accent: var(--accent-dark);
+    --accent-text: var(--accent-text-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --avail-bg: var(--avail-bg-dark);
+    --avail-fg: var(--avail-fg-dark);
+    --sold-bg: var(--sold-bg-dark);
+    --sold-fg: var(--sold-fg-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --surface-page: light-dark(var(--surface-page-light), var(--surface-page-dark));
+    --surface-card: light-dark(var(--surface-card-light), var(--surface-card-dark));
+    --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+    --text-main: light-dark(var(--text-main-light), var(--text-main-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --avail-bg: light-dark(var(--avail-bg-light), var(--avail-bg-dark));
+    --avail-fg: light-dark(var(--avail-fg-light), var(--avail-fg-dark));
+    --sold-bg: light-dark(var(--sold-bg-light), var(--sold-bg-dark));
+    --sold-fg: light-dark(var(--sold-fg-light), var(--sold-fg-dark));
+  }
+
+  accent-color: var(--accent);
+}
+
+/* Official HKHA HOS 2025 per-estate theme tokens */
+:root[data-estate="kai-yeung"] {
+  --accent-light: #8f6b1e;
+  --accent-dark: #eab308;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #1f1503;
+  --accent-soft-light: rgba(143, 107, 30, 0.1);
+  --accent-soft-dark: rgba(234, 179, 8, 0.16);
+}
+
+:root[data-estate="wui-hei"] {
+  --accent-light: #8d5ca5;
+  --accent-dark: #c79ce0;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #1b0f23;
+  --accent-soft-light: rgba(141, 92, 165, 0.1);
+  --accent-soft-dark: rgba(199, 156, 224, 0.16);
+}
+
+:root[data-estate="ying-fai"] {
+  --accent-light: #ce370d;
+  --accent-dark: #f97856;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #230802;
+  --accent-soft-light: rgba(206, 55, 13, 0.1);
+  --accent-soft-dark: rgba(249, 120, 86, 0.16);
+}
+
+:root[data-estate="long-fung"] {
+  --accent-light: #0f67ac;
+  --accent-dark: #56b0f5;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #03192b;
+  --accent-soft-light: rgba(15, 103, 172, 0.1);
+  --accent-soft-dark: rgba(86, 176, 245, 0.16);
+}
+
+:root[data-estate="yu-fung"] {
+  --accent-light: #c53082;
+  --accent-dark: #f07bb9;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #240617;
+  --accent-soft-light: rgba(197, 48, 130, 0.1);
+  --accent-soft-dark: rgba(240, 123, 185, 0.16);
+}
+
+@media (forced-colors: active) {
+  :root {
+    --surface-page: Canvas;
+    --surface-card: Canvas;
+    --surface-muted: Canvas;
+    --text-main: CanvasText;
+    --text-muted: GrayText;
+    --border-subtle: ButtonBorder;
+    --accent: Highlight;
+    --accent-text: HighlightText;
+    --accent-soft: Canvas;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-main);
+  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Accessible Tabs: underline via border on pseudo-element so Forced Colors Mode keeps it */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"] {
+  color: var(--accent);
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid currentColor;
+}
+
+/* Native modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: var(--surface-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 0;
+  max-width: min(92vw, 44rem);
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+/* Responsive & Sortable Compact Table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(740px, 78vh);
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--surface-card);
+}
+
+.unit-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.85rem;
+}
+
+.unit-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--surface-muted);
+}
+
+.unit-table th,
+.unit-table td {
+  padding: 0.5rem 0.65rem;
+  border-block-end: 1px solid var(--border-subtle);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.unit-table thead th:has(> button) {
+  padding: 0;
+}
+
+.unit-table thead th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  min-block-size: 38px;
+  padding: 0.5rem 0.65rem;
+  font-weight: 700;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.unit-table thead th > button:focus-visible,
+.unit-table tbody tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.unit-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface-card);
+  font-weight: 700;
+}
+
+.unit-table tbody tr:hover th[scope="row"],
+.unit-table tbody tr:hover td {
+  background: var(--surface-muted);
+}
+
+.sort-indicator::after {
+  content: "↕";
+  opacity: 0.45;
+  font-size: 0.78em;
+}
+
+th[aria-sort="ascending"] .sort-indicator::after {
+  content: "▲";
+  opacity: 1;
+  color: var(--accent);
+}
+
+th[aria-sort="descending"] .sort-indicator::after {
+  content: "▼";
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* Ultra-compact 2-row card layout when narrow (e.g. sidebar or mobile) */
+@container (width < 560px) {
+  .table-wrapper {
+    border: 0;
+    background: transparent;
+  }
+
+  .unit-table,
+  .unit-table tbody {
+    display: block;
+  }
+
+  .unit-table thead {
+    display: none;
+  }
+
+  .unit-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.15rem 0.5rem;
+    padding: 0.45rem 0.7rem;
+    margin-block-end: 0.4rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.6rem;
+    background: var(--surface-card);
+  }
+
+  .unit-table tbody tr:hover {
+    background: var(--surface-muted);
+  }
+
+  .unit-table tbody tr.empty-row {
+    display: block;
+    padding: 1.5rem 0.75rem;
+  }
+
+  .unit-table tbody th[scope="row"],
+  .unit-table tbody td {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    white-space: normal;
+  }
+
+  .unit-table tbody tr:hover th[scope="row"],
+  .unit-table tbody tr:hover td {
+    background: transparent;
+  }
+
+  .unit-table tbody th[scope="row"] {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.88rem;
+  }
+
+  .unit-table tbody td.col-status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .unit-table tbody td.col-area {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.78rem;
+  }
+
+  .unit-table tbody td.col-price {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    font-size: 0.8rem;
+    text-align: right;
+  }
+}
+
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

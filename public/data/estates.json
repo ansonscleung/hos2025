@@ -1,0 +1,109 @@
+{
+  "scheme": "出售居者有其屋計劃單位 2025",
+  "lastUpdatedText": "2026年12月11日 20:18",
+  "lastUpdatedIso": "2026-12-11T20:18:00+08:00",
+  "totalUnits": 6926,
+  "totalAvailable": 827,
+  "totalSold": 6099,
+  "estates": [
+    {
+      "slug": "kai-yeung",
+      "name": "啟陽苑",
+      "nameEn": "Kai Yeung Court",
+      "district": "啟德",
+      "address": "沐和街8號",
+      "pageUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/kai-yeung.html",
+      "priceListUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Price-List-KaiYeung.pdf",
+      "salesBrochureUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Sales-Brochure-KaiYeung.pdf",
+      "blocks": [
+        "A",
+        "B"
+      ],
+      "totalUnits": 1090,
+      "totalAvailable": 0,
+      "totalSold": 1090,
+      "lastUpdatedText": "2026年12月11日 20:18",
+      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+    },
+    {
+      "slug": "wui-hei",
+      "name": "匯熙苑",
+      "nameEn": "Wui Hei Court",
+      "district": "錦田南",
+      "address": "錦義路1號",
+      "pageUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/wui-hei.html",
+      "priceListUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Price-List-WuiHei.pdf",
+      "salesBrochureUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Sales-Brochure-WuiHei.pdf",
+      "blocks": [
+        "A",
+        "B"
+      ],
+      "totalUnits": 820,
+      "totalAvailable": 1,
+      "totalSold": 819,
+      "lastUpdatedText": "2026年12月11日 20:18",
+      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+    },
+    {
+      "slug": "ying-fai",
+      "name": "影輝苑",
+      "nameEn": "Ying Fai Court",
+      "district": "將軍澳",
+      "address": "影業路16號",
+      "pageUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/ying-fai.html",
+      "priceListUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Price-List-YingFai.pdf",
+      "salesBrochureUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Sales-Brochure-YingFai.pdf",
+      "blocks": [
+        "A",
+        "B"
+      ],
+      "totalUnits": 1408,
+      "totalAvailable": 244,
+      "totalSold": 1164,
+      "lastUpdatedText": "2026年12月11日 20:18",
+      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+    },
+    {
+      "slug": "long-fung",
+      "name": "朗風苑",
+      "nameEn": "Long Fung Court",
+      "district": "屏山",
+      "address": "朗風街18號",
+      "pageUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/long-fung.html",
+      "priceListUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Price-List-LongFung.pdf",
+      "salesBrochureUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Sales-Brochure-LongFung.pdf",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "totalUnits": 1730,
+      "totalAvailable": 223,
+      "totalSold": 1507,
+      "lastUpdatedText": "2026年12月11日 20:18",
+      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+    },
+    {
+      "slug": "yu-fung",
+      "name": "裕豐苑",
+      "nameEn": "Yu Fung Court",
+      "district": "東涌擴展區",
+      "address": "匯東街12號",
+      "pageUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/yu-fung.html",
+      "priceListUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Price-List-YuFung.pdf",
+      "salesBrochureUrl": "https://hos.housingauthority.gov.hk/mini-site/hos2025/common/pdf/Sales-Brochure-YuFung.pdf",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "totalUnits": 1878,
+      "totalAvailable": 359,
+      "totalSold": 1519,
+      "lastUpdatedText": "2026年12月11日 20:18",
+      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+    }
+  ]
+}

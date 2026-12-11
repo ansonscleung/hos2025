@@ -1,0 +1,105 @@
+import { Building2 } from 'lucide-react';
+import type { KeyboardEvent } from 'react';
+import { ESTATE_COLORS } from '../estateColors';
+import type { EstatesIndexData, EstateSlug } from '../types';
+
+interface EstateSwitcherProps {
+  estatesIndex: EstatesIndexData;
+  activeSlug: EstateSlug;
+  onSelectEstate: (slug: EstateSlug) => void;
+}
+
+export function EstateSwitcher({
+  estatesIndex,
+  activeSlug,
+  onSelectEstate,
+}: EstateSwitcherProps) {
+  const estates = estatesIndex.estates;
+
+  function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    let nextIdx = currentIndex;
+    if (e.key === 'ArrowRight') nextIdx = (currentIndex + 1) % estates.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (currentIndex - 1 + estates.length) % estates.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = estates.length - 1;
+
+    const target = estates[nextIdx];
+    onSelectEstate(target.slug);
+    document.getElementById(`estate-tab-${target.slug}`)?.focus();
+  }
+
+  return (
+    <nav
+      aria-label="居屋2025屋苑選擇"
+      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3 sm:p-4"
+    >
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Building2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+          <span className="text-xs font-bold tracking-wide text-[var(--text-muted)]">
+            出售居者有其屋計劃單位 2025 · 全部 5 個新屋苑總覽
+          </span>
+        </div>
+        <span className="text-xs font-semibold">
+          總尚餘{' '}
+          <span className="text-[var(--accent)]">{estatesIndex.totalAvailable.toLocaleString()}</span>{' '}
+          / {estatesIndex.totalUnits.toLocaleString()} 伙
+        </span>
+      </div>
+
+      <div
+        role="tablist"
+        aria-label="選擇屋苑"
+        className="flex gap-2 overflow-x-auto pb-1"
+      >
+        {estates.map((est, idx) => {
+          const isSelected = est.slug === activeSlug;
+          const hasAvail = est.totalAvailable > 0;
+          const brand = ESTATE_COLORS[est.slug];
+          return (
+            <button
+              key={est.slug}
+              id={`estate-tab-${est.slug}`}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
+              onClick={() => onSelectEstate(est.slug)}
+              onKeyDown={(e) => handleKeyDown(e, idx)}
+              style={
+                isSelected
+                  ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                  : undefined
+              }
+              className="flex shrink-0 cursor-pointer flex-col items-start rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-page)] px-3.5 py-2 text-left transition-colors hover:border-[var(--accent)]"
+            >
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: brand.hex }}
+                    aria-hidden="true"
+                  />
+                  {est.district} · {est.blocks.length}座
+                </span>
+                <span
+                  className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                  style={{
+                    backgroundColor: hasAvail ? 'var(--avail-bg)' : 'var(--sold-bg)',
+                    color: hasAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
+                  }}
+                >
+                  <span aria-hidden="true">{hasAvail ? '✓' : '✕'}</span>
+                  <span>{hasAvail ? `餘 ${est.totalAvailable}` : '售罄'}</span>
+                </span>
+              </div>
+              <span className="mt-0.5 text-sm font-bold">{est.name}</span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
