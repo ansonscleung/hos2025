@@ -131,7 +131,9 @@
             466,
             595
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -265,7 +267,9 @@
             466,
             874
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -439,7 +443,9 @@
             466,
             1035
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -621,7 +627,9 @@
             466,
             1314
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -819,7 +827,9 @@
             262,
             1314
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -969,7 +979,9 @@
             262,
             1035
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -1119,7 +1131,9 @@
             262,
             874
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -1317,7 +1331,9 @@
             262,
             595
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -1447,7 +1463,9 @@
             224,
             195
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -1593,7 +1611,9 @@
             397,
             195
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -1807,7 +1827,9 @@
             688,
             195
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -1961,7 +1983,9 @@
             760,
             401
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -2080,7 +2104,9 @@
                 495,
                 617
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -2190,7 +2216,9 @@
                 495,
                 895
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -2328,7 +2356,9 @@
                 495,
                 1057
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -2478,7 +2508,9 @@
                 495,
                 1335
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -2608,7 +2640,9 @@
                 291,
                 1335
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -2714,7 +2748,9 @@
                 291,
                 1057
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -2820,7 +2856,9 @@
                 291,
                 895
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -2954,7 +2992,9 @@
                 291,
                 617
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -3056,7 +3096,9 @@
                 253,
                 216
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -3190,7 +3232,9 @@
                 426,
                 216
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -3328,7 +3372,9 @@
                 717,
                 216
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -3442,7 +3488,9 @@
                 789,
                 423
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -3569,7 +3617,9 @@
                 466,
                 594
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -3691,7 +3741,9 @@
                 466,
                 872
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -3837,7 +3889,9 @@
                 466,
                 1034
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -3979,7 +4033,9 @@
                 466,
                 1312
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -4101,7 +4157,9 @@
                 262,
                 1312
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -4227,7 +4285,9 @@
                 262,
                 1034
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -4325,7 +4385,9 @@
                 262,
                 872
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -4443,7 +4505,9 @@
                 262,
                 594
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -4553,7 +4617,9 @@
                 224,
                 194
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -4687,7 +4753,9 @@
                 397,
                 194
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -4817,7 +4885,9 @@
                 688,
                 194
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -4919,7 +4989,9 @@
                 760,
                 400
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 13–15樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -5023,7 +5095,9 @@
             683,
             694
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -5153,7 +5227,9 @@
             683,
             951
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -5251,7 +5327,9 @@
             683,
             1029
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -5389,7 +5467,9 @@
             683,
             1304
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -5523,7 +5603,9 @@
             683,
             1607
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -5749,7 +5831,9 @@
             479,
             1607
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -5863,7 +5947,9 @@
             479,
             1304
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -5977,7 +6063,9 @@
             479,
             1029
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -6091,7 +6179,9 @@
             479,
             951
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -6249,7 +6339,9 @@
             479,
             694
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -6399,7 +6491,9 @@
             196,
             417
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈西面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -6685,7 +6779,9 @@
             214,
             213
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北／北",
+          "orientation": "窗向西北／北 · 大廈西面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -6795,7 +6891,9 @@
             495,
             238
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -7029,7 +7127,9 @@
             824,
             224
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -7151,7 +7251,9 @@
             1110,
             199
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -7409,7 +7511,9 @@
             1128,
             403
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "17": {
@@ -7515,7 +7619,9 @@
             842,
             428
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -7638,7 +7744,9 @@
                 686,
                 703
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -7748,7 +7856,9 @@
                 686,
                 957
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -7862,7 +7972,9 @@
                 686,
                 1033
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -8008,7 +8120,9 @@
                 686,
                 1304
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -8150,7 +8264,9 @@
                 686,
                 1603
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -8292,7 +8408,9 @@
                 484,
                 1603
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -8390,7 +8508,9 @@
                 484,
                 1304
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -8488,7 +8608,9 @@
                 484,
                 1033
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -8614,7 +8736,9 @@
                 484,
                 957
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -8716,7 +8840,9 @@
                 484,
                 703
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -8866,7 +8992,9 @@
                 206,
                 430
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -9112,7 +9240,9 @@
                 224,
                 229
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -9222,7 +9352,9 @@
                 500,
                 253
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -9416,7 +9548,9 @@
                 824,
                 240
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -9526,7 +9660,9 @@
                 1107,
                 216
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -9684,7 +9820,9 @@
                 1124,
                 416
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -9790,7 +9928,9 @@
                 841,
                 441
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -9913,7 +10053,9 @@
                 685,
                 692
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -10011,7 +10153,9 @@
                 685,
                 950
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -10125,7 +10269,9 @@
                 685,
                 1027
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -10271,7 +10417,9 @@
                 685,
                 1303
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -10413,7 +10561,9 @@
                 685,
                 1606
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -10563,7 +10713,9 @@
                 480,
                 1606
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -10677,7 +10829,9 @@
                 480,
                 1303
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -10783,7 +10937,9 @@
                 480,
                 1027
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -10897,7 +11053,9 @@
                 480,
                 950
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -11023,7 +11181,9 @@
                 480,
                 692
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -11173,7 +11333,9 @@
                 197,
                 414
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -11503,7 +11665,9 @@
                 214,
                 211
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -11617,7 +11781,9 @@
                 496,
                 235
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -11863,7 +12029,9 @@
                 825,
                 221
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -11969,7 +12137,9 @@
                 1112,
                 197
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -12231,7 +12401,9 @@
                 1130,
                 400
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -12345,7 +12517,9 @@
                 843,
                 426
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 3–12樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -12457,7 +12631,9 @@
             754,
             667
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -12587,7 +12763,9 @@
             756,
             914
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -12689,7 +12867,9 @@
             756,
             988
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -12787,7 +12967,9 @@
             756,
             1253
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -12925,7 +13107,9 @@
             756,
             1412
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -13055,7 +13239,9 @@
             756,
             1658
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -13185,7 +13371,9 @@
             559,
             1677
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -13295,7 +13483,9 @@
             560,
             1412
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -13409,7 +13599,9 @@
             559,
             1253
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -13523,7 +13715,9 @@
             560,
             988
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -13649,7 +13843,9 @@
             560,
             914
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -13771,7 +13967,9 @@
             562,
             667
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -13881,7 +14079,9 @@
             409,
             410
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈西南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -14167,7 +14367,9 @@
             134,
             387
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈西南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -14273,7 +14475,9 @@
             151,
             191
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -14483,7 +14687,9 @@
             426,
             216
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "17": {
@@ -14601,7 +14807,9 @@
             756,
             227
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "18": {
@@ -14903,7 +15111,9 @@
             1025,
             203
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "19": {
@@ -15057,7 +15267,9 @@
             1046,
             399
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -15172,7 +15384,9 @@
                 781,
                 678
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -15286,7 +15500,9 @@
                 782,
                 924
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -15384,7 +15600,9 @@
                 782,
                 997
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -15482,7 +15700,9 @@
                 782,
                 1258
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -15616,7 +15836,9 @@
                 782,
                 1415
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -15734,7 +15956,9 @@
                 782,
                 1661
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -15864,7 +16088,9 @@
                 589,
                 1678
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -15982,7 +16208,9 @@
                 589,
                 1415
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -16096,7 +16324,9 @@
                 589,
                 1258
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -16222,7 +16452,9 @@
                 589,
                 997
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -16336,7 +16568,9 @@
                 589,
                 924
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -16454,7 +16688,9 @@
                 591,
                 678
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -16568,7 +16804,9 @@
                 439,
                 429
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -16726,7 +16964,9 @@
                 167,
                 404
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -16832,7 +17072,9 @@
                 183,
                 212
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -17050,7 +17292,9 @@
                 456,
                 235
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -17160,7 +17404,9 @@
                 782,
                 247
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "18": {
@@ -17422,7 +17668,9 @@
                 1049,
                 224
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "19": {
@@ -17576,7 +17824,9 @@
                 1070,
                 417
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -17691,7 +17941,9 @@
                 753,
                 665
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -17821,7 +18073,9 @@
                 754,
                 913
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -17919,7 +18173,9 @@
                 754,
                 987
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -18069,7 +18325,9 @@
                 754,
                 1252
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -18203,7 +18461,9 @@
                 754,
                 1411
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -18313,7 +18573,9 @@
                 754,
                 1659
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -18443,7 +18705,9 @@
                 558,
                 1676
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -18557,7 +18821,9 @@
                 558,
                 1411
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -18671,7 +18937,9 @@
                 558,
                 1252
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -18785,7 +19053,9 @@
                 558,
                 987
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -18899,7 +19169,9 @@
                 558,
                 913
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -19029,7 +19301,9 @@
                 560,
                 665
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -19139,7 +19413,9 @@
                 407,
                 411
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -19341,7 +19617,9 @@
                 131,
                 387
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -19451,7 +19729,9 @@
                 147,
                 191
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -19733,7 +20013,9 @@
                 424,
                 215
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -19839,7 +20121,9 @@
                 755,
                 227
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "18": {
@@ -20173,7 +20457,9 @@
                 1026,
                 204
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "19": {
@@ -20323,7 +20609,9 @@
                 1047,
                 400
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 3–11樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -20447,7 +20735,9 @@
             531,
             1146
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -20561,7 +20851,9 @@
             531,
             935
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -20667,7 +20959,9 @@
             530,
             860
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -20765,7 +21059,9 @@
             530,
             604
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -20871,7 +21167,9 @@
             530,
             442
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -21073,7 +21371,9 @@
             530,
             184
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -21235,7 +21535,9 @@
             714,
             184
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -21381,7 +21683,9 @@
             714,
             442
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -21479,7 +21783,9 @@
             714,
             602
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -21589,7 +21895,9 @@
             714,
             860
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -21707,7 +22015,9 @@
             714,
             935
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -21805,7 +22115,9 @@
             714,
             1146
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -21919,7 +22231,9 @@
             912,
             1428
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -22133,7 +22447,9 @@
             896,
             1611
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "西南／東南",
+          "orientation": "窗向西南／東南 · 大廈東面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -22243,7 +22559,9 @@
             685,
             1593
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -22453,7 +22771,9 @@
             434,
             1597
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "17": {
@@ -22603,7 +22923,9 @@
             187,
             1619
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "18": {
@@ -22929,7 +23251,9 @@
             171,
             1436
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "19": {
@@ -23023,7 +23347,9 @@
             402,
             1416
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西南面",
           "viewNote": "裕豐苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -23138,7 +23464,9 @@
                 695,
                 1009
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -23276,7 +23604,9 @@
                 695,
                 825
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -23390,7 +23720,9 @@
                 694,
                 760
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -23500,7 +23832,9 @@
                 694,
                 535
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -23614,7 +23948,9 @@
                 694,
                 394
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -23788,7 +24124,9 @@
                 694,
                 168
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -23970,7 +24308,9 @@
                 855,
                 168
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -24124,7 +24464,9 @@
                 854,
                 394
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -24242,7 +24584,9 @@
                 854,
                 534
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -24368,7 +24712,9 @@
                 854,
                 760
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -24482,7 +24828,9 @@
                 855,
                 825
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -24600,7 +24948,9 @@
                 855,
                 1010
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -24714,7 +25064,9 @@
                 1028,
                 1263
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -24872,7 +25224,9 @@
                 1014,
                 1422
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -24986,7 +25340,9 @@
                 830,
                 1407
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -25168,7 +25524,9 @@
                 611,
                 1411
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -25310,7 +25668,9 @@
                 394,
                 1429
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "18": {
@@ -25536,7 +25896,9 @@
                 380,
                 1270
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "19": {
@@ -25642,7 +26004,9 @@
                 582,
                 1252
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -25781,7 +26145,9 @@
                 534,
                 1141
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -25899,7 +26265,9 @@
                 534,
                 931
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -26005,7 +26373,9 @@
                 534,
                 857
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -26159,7 +26529,9 @@
                 534,
                 601
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -26265,7 +26637,9 @@
                 534,
                 440
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -26439,7 +26813,9 @@
                 534,
                 183
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -26601,7 +26977,9 @@
                 716,
                 183
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -26735,7 +27113,9 @@
                 716,
                 440
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -26841,7 +27221,9 @@
                 716,
                 599
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -26943,7 +27325,9 @@
                 716,
                 856
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -27061,7 +27445,9 @@
                 716,
                 931
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -27159,7 +27545,9 @@
                 716,
                 1141
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -27265,7 +27653,9 @@
                 913,
                 1430
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -27447,7 +27837,9 @@
                 897,
                 1611
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -27557,7 +27949,9 @@
                 688,
                 1594
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -27759,7 +28153,9 @@
                 437,
                 1597
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -27909,7 +28305,9 @@
                 191,
                 1619
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈南面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "18": {
@@ -28167,7 +28565,9 @@
                 175,
                 1437
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "19": {
@@ -28269,7 +28669,9 @@
                 405,
                 1416
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西南面",
               "viewNote": "裕豐苑官方售樓說明書 15–29樓平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }

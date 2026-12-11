@@ -113,7 +113,10 @@ export function UnitTable({
             ) : (
               units.map((u) => {
                 const isAvail = u.status === 'available';
-                const orient = shortOrientation(u.orientation);
+                const orient =
+                  u.windowDir && u.positionDir
+                    ? `窗向${u.windowDir}（${u.positionDir}面）`
+                    : shortOrientation(u.orientation);
                 return (
                   <tr
                     key={u.id}

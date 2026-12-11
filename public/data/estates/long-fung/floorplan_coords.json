@@ -219,7 +219,9 @@
             1169,
             1027
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -349,7 +351,9 @@
             1238,
             1050
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -655,7 +659,9 @@
             1521,
             1148
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -761,7 +767,9 @@
             191,
             971
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -851,7 +859,9 @@
             491,
             971
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -953,7 +963,9 @@
             735,
             650
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -1055,7 +1067,9 @@
             735,
             577
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -1157,7 +1171,9 @@
             735,
             278
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -1263,7 +1279,9 @@
             734,
             203
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -1365,7 +1383,9 @@
             932,
             278
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -1479,7 +1499,9 @@
             932,
             574
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -1581,7 +1603,9 @@
             932,
             650
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -1808,7 +1832,9 @@
                 1181,
                 1026
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -1930,7 +1956,9 @@
                 1250,
                 1050
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -2172,7 +2200,9 @@
                 1533,
                 1148
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -2290,7 +2320,9 @@
                 203,
                 970
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -2392,7 +2424,9 @@
                 503,
                 970
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -2494,7 +2528,9 @@
                 747,
                 650
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -2608,7 +2644,9 @@
                 747,
                 577
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -2710,7 +2748,9 @@
                 747,
                 277
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -2836,7 +2876,9 @@
                 746,
                 203
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -2938,7 +2980,9 @@
                 944,
                 277
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -3040,7 +3084,9 @@
                 944,
                 574
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -3142,7 +3188,9 @@
                 944,
                 650
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 2樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -3238,7 +3286,9 @@
             1137,
             638
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -3328,7 +3378,9 @@
             1421,
             638
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -3442,7 +3494,9 @@
             1423,
             828
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈東面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -3544,7 +3598,9 @@
             1137,
             828
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈東面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -4002,7 +4058,9 @@
             807,
             983
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -4136,7 +4194,9 @@
             645,
             1213
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -4386,7 +4446,9 @@
             556,
             1340
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -4544,7 +4606,9 @@
             390,
             1578
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -4842,7 +4906,9 @@
             234,
             1469
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -4964,7 +5030,9 @@
             404,
             1232
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -5286,7 +5354,9 @@
             490,
             1104
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -5424,7 +5494,9 @@
             653,
             876
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -5546,7 +5618,9 @@
             699,
             473
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -5672,7 +5746,9 @@
             699,
             191
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -5806,7 +5882,9 @@
             885,
             191
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -5900,7 +5978,9 @@
             884,
             472
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -6027,7 +6107,9 @@
                 1149,
                 632
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -6125,7 +6207,9 @@
                 1427,
                 632
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -6235,7 +6319,9 @@
                 1429,
                 819
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈東面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -6337,7 +6423,9 @@
                 1149,
                 819
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈東面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -6663,7 +6751,9 @@
                 818,
                 961
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -6785,7 +6875,9 @@
                 660,
                 1186
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -7111,7 +7203,9 @@
                 573,
                 1310
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -7281,7 +7375,9 @@
                 409,
                 1544
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -7535,7 +7631,9 @@
                 257,
                 1438
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -7665,7 +7763,9 @@
                 423,
                 1205
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西北／西",
+              "orientation": "窗向西北／西 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -7891,7 +7991,9 @@
                 508,
                 1080
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -8033,7 +8135,9 @@
                 668,
                 856
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -8147,7 +8251,9 @@
                 719,
                 470
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -8253,7 +8359,9 @@
                 719,
                 193
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -8359,7 +8467,9 @@
                 902,
                 194
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -8441,7 +8551,9 @@
                 901,
                 469
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -8789,7 +8901,9 @@
             1009,
             787
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈東面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -8903,7 +9017,9 @@
             1280,
             914
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -9133,7 +9249,9 @@
             1197,
             1097
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈東南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -9279,7 +9397,9 @@
             924,
             969
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -9577,7 +9697,9 @@
             344,
             1042
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -9687,7 +9809,9 @@
             153,
             908
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈西面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -10013,7 +10137,9 @@
             425,
             782
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈西面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -10103,7 +10229,9 @@
             627,
             490
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -10229,7 +10357,9 @@
             629,
             194
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -10347,7 +10477,9 @@
             826,
             194
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -10441,7 +10573,9 @@
             826,
             490
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -10716,7 +10850,9 @@
                 1118,
                 799
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "北／東北",
+              "orientation": "窗向北／東北 · 大廈東面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -10830,7 +10966,9 @@
                 1390,
                 926
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -11056,7 +11194,9 @@
                 1306,
                 1109
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -11194,7 +11334,9 @@
                 1033,
                 982
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -11388,7 +11530,9 @@
                 453,
                 1055
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -11506,7 +11650,9 @@
                 262,
                 921
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈西面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -11780,7 +11926,9 @@
                 534,
                 794
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈西面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -11898,7 +12046,9 @@
                 736,
                 503
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -12052,7 +12202,9 @@
                 739,
                 207
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -12174,7 +12326,9 @@
                 936,
                 207
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -12300,7 +12454,9 @@
                 936,
                 503
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -12506,7 +12662,9 @@
             596,
             496
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -12632,7 +12790,9 @@
             599,
             199
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -12766,7 +12926,9 @@
             796,
             199
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -12860,7 +13022,9 @@
             795,
             496
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -13138,7 +13302,9 @@
             879,
             1019
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東北／東南",
+          "orientation": "窗向東北／東南 · 大廈南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -13256,7 +13422,9 @@
             899,
             1092
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東南／東",
+          "orientation": "窗向東南／東 · 大廈南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -13506,7 +13674,9 @@
             977,
             1391
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -13632,7 +13802,9 @@
             808,
             1510
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西／西北",
+          "orientation": "窗向西／西北 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -13794,7 +13966,9 @@
             790,
             1441
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -13956,7 +14130,9 @@
             709,
             1143
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西／西北",
+          "orientation": "窗向西／西北 · 大廈西南面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -14066,7 +14242,9 @@
             422,
             964
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -14156,7 +14334,9 @@
             115,
             964
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -14246,7 +14426,9 @@
             116,
             763
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -14340,7 +14522,9 @@
             422,
             762
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "朗風苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -14475,7 +14659,9 @@
                 677,
                 503
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -14589,7 +14775,9 @@
                 679,
                 207
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -14707,7 +14895,9 @@
                 875,
                 207
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -14789,7 +14979,9 @@
                 875,
                 503
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -14979,7 +15171,9 @@
                 960,
                 1023
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -15089,7 +15283,9 @@
                 979,
                 1096
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -15323,7 +15519,9 @@
                 1057,
                 1394
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -15445,7 +15643,9 @@
                 888,
                 1512
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -15623,7 +15823,9 @@
                 870,
                 1445
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -15769,7 +15971,9 @@
                 789,
                 1147
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西南面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -15879,7 +16083,9 @@
                 504,
                 969
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -15969,7 +16175,9 @@
                 198,
                 969
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -16063,7 +16271,9 @@
                 199,
                 768
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -16157,7 +16367,9 @@
                 504,
                 768
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "朗風苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }

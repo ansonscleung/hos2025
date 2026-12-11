@@ -1,8 +1,9 @@
-import { Compass, X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
-import type { MergedUnit } from '../types';
+import { Check, Compass, Link2, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import type { EstateSlug, MergedUnit } from '../types';
 
 interface UnitDetailDialogProps {
+  estateSlug: EstateSlug;
   estateName: string;
   unit: MergedUnit | null;
   sameStackUnits: MergedUnit[];
@@ -18,6 +19,7 @@ function calcMonthlyMortgage(loanAmount: number, annualRate: number, years: numb
 }
 
 export function UnitDetailDialog({
+  estateSlug,
   estateName,
   unit,
   sameStackUnits,
@@ -25,6 +27,57 @@ export function UnitDetailDialog({
   onSelectUnit,
 }: UnitDetailDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setCopied(false);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+  }, [unit?.id]);
+
+  function handleCopyDeepLink() {
+    if (!unit) return;
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.searchParams.set('estate', estateSlug);
+    url.searchParams.set('block', unit.block);
+    url.searchParams.set('floor', String(unit.floor));
+    url.searchParams.set('unit', String(unit.unit));
+    const deepLink = url.toString();
+
+    const finish = () => {
+      setCopied(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(deepLink).then(finish).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = deepLink;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        finish();
+      });
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = deepLink;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      finish();
+    }
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -102,17 +155,37 @@ export function UnitDetailDialog({
                 {estateName} {unit.block}座 {unit.floor}樓 {unit.unit}室
               </h1>
             </div>
-            <form method="dialog">
+            <div className="flex items-center gap-2">
               <button
-                type="submit"
-                value="close"
-                aria-label="關閉視窗"
-                autoFocus
-                className="cursor-pointer rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                type="button"
+                onClick={handleCopyDeepLink}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                title="複製此單位直達連結"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                    <span className="text-emerald-700 dark:text-emerald-300">已複製連結</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>複製單位連結</span>
+                  </>
+                )}
               </button>
-            </form>
+              <form method="dialog">
+                <button
+                  type="submit"
+                  value="close"
+                  aria-label="關閉視窗"
+                  autoFocus
+                  className="cursor-pointer rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </form>
+            </div>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -140,10 +213,24 @@ export function UnitDetailDialog({
           <div className="mt-4 rounded-lg border border-[var(--border-subtle)] p-3 text-sm">
             <div className="flex items-center gap-1.5 font-semibold">
               <Compass className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>座向：{unit.orientation}</span>
+              <span>座向與位置（依官方平面圖分析）</span>
             </div>
+            <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
+                <dt className="text-[var(--text-muted)]">窗戶朝向（由單位望出）</dt>
+                <dd className="mt-0.5 text-sm font-bold text-[var(--accent)]">
+                  {unit.windowDir || unit.orientation}
+                </dd>
+              </div>
+              <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
+                <dt className="text-[var(--text-muted)]">單位位置（相對升降機大堂）</dt>
+                <dd className="mt-0.5 text-sm font-bold">
+                  {unit.positionDir ? `大廈${unit.positionDir}面` : '—'}
+                </dd>
+              </div>
+            </dl>
             {unit.viewNote && (
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{unit.viewNote}</p>
+              <p className="mt-2 text-xs text-[var(--text-muted)]">{unit.viewNote}</p>
             )}
           </div>
 

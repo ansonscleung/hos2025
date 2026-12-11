@@ -91,6 +91,8 @@ export interface StatusData {
 export interface FloorplanUnitCoord {
   points: [number, number][];
   labelPoint?: [number, number];
+  positionDir?: string;
+  windowDir?: string;
   orientation: string;
   viewNote: string;
 }
@@ -127,6 +129,8 @@ export interface FloorplanCoordsData {
 
 export interface MergedUnit extends UnitPriceRecord {
   status: UnitStatus;
+  positionDir: string;
+  windowDir: string;
   orientation: string;
   viewNote: string;
 }

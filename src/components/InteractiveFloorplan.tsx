@@ -586,7 +586,11 @@ export function InteractiveFloorplan({
             <span className="font-bold">
               {estateName} {block}座 {mode === 'floor' ? `${selectedFloor}樓 ` : ''}
               {hoveredUnitNum}室
-              {hoveredCoord?.orientation ? `（座向：${hoveredCoord.orientation}）` : ''}
+              {hoveredCoord?.windowDir && hoveredCoord?.positionDir
+                ? `（窗向${hoveredCoord.windowDir} · 大廈${hoveredCoord.positionDir}面）`
+                : hoveredCoord?.orientation
+                  ? `（座向：${hoveredCoord.orientation}）`
+                  : ''}
             </span>
             {mode === 'floor' ? (
               hoveredUnitRecord ? (

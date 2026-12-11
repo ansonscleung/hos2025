@@ -111,7 +111,9 @@
             476,
             754
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -233,7 +235,9 @@
             475,
             485
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -383,7 +387,9 @@
             515,
             189
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -493,7 +499,9 @@
             823,
             189
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -619,7 +627,9 @@
             895,
             189
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -725,7 +735,9 @@
             678,
             445
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -851,7 +863,9 @@
             678,
             511
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -973,7 +987,9 @@
             678,
             743
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -1099,7 +1115,9 @@
             678,
             809
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -1213,7 +1231,9 @@
             651,
             1129
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -1355,7 +1375,9 @@
             379,
             1426
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈西南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -1473,7 +1495,9 @@
             372,
             1688
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈西南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -1591,7 +1615,9 @@
             172,
             1688
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -1701,7 +1727,9 @@
             172,
             1425
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -1819,7 +1847,9 @@
             172,
             1354
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -1925,7 +1955,9 @@
             172,
             1084
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "17": {
@@ -2039,7 +2071,9 @@
             172,
             1011
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -2190,7 +2224,9 @@
                 532,
                 751
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -2300,7 +2336,9 @@
                 531,
                 481
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -2418,7 +2456,9 @@
                 572,
                 185
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -2512,7 +2552,9 @@
                 880,
                 186
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -2614,7 +2656,9 @@
                 952,
                 185
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -2716,7 +2760,9 @@
                 734,
                 442
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -2818,7 +2864,9 @@
                 734,
                 508
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -2928,7 +2976,9 @@
                 734,
                 741
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -3042,7 +3092,9 @@
                 734,
                 806
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -3140,7 +3192,9 @@
                 707,
                 1127
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -3282,7 +3336,9 @@
                 434,
                 1425
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -3400,7 +3456,9 @@
                 429,
                 1687
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -3526,7 +3584,9 @@
                 227,
                 1687
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -3636,7 +3696,9 @@
                 227,
                 1424
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -3742,7 +3804,9 @@
                 227,
                 1352
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -3848,7 +3912,9 @@
                 227,
                 1082
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -3958,7 +4024,9 @@
                 227,
                 1009
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -4058,7 +4126,9 @@
             824,
             716
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -4156,7 +4226,9 @@
             1039,
             716
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -4246,7 +4318,9 @@
             1183,
             716
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -4344,7 +4418,9 @@
             1401,
             716
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -4438,7 +4514,9 @@
             1512,
             716
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -4556,7 +4634,9 @@
             1711,
             716
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -4698,7 +4778,9 @@
             1711,
             870
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -4808,7 +4890,9 @@
             1515,
             870
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -4914,7 +4998,9 @@
             1400,
             870
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -5044,7 +5130,9 @@
             1189,
             870
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -5174,7 +5262,9 @@
             1037,
             870
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -5280,7 +5370,9 @@
             822,
             870
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈東南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -5390,7 +5482,9 @@
             678,
             1065
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈西南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -5532,7 +5626,9 @@
             678,
             1270
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈西南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -5662,7 +5758,9 @@
             529,
             1270
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西南面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -5768,7 +5866,9 @@
             529,
             1065
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "17": {
@@ -5862,7 +5962,9 @@
             404,
             888
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "18": {
@@ -5964,7 +6066,9 @@
             203,
             888
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "19": {
@@ -6070,7 +6174,9 @@
             150,
             888
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "20": {
@@ -6184,7 +6290,9 @@
             155,
             764
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "21": {
@@ -6298,7 +6406,9 @@
             206,
             764
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "22": {
@@ -6408,7 +6518,9 @@
             404,
             764
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈西北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "23": {
@@ -6538,7 +6650,9 @@
             534,
             532
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "24": {
@@ -6644,7 +6758,9 @@
             534,
             323
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "25": {
@@ -6754,7 +6870,9 @@
             534,
             212
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "26": {
@@ -6872,7 +6990,9 @@
             675,
             85
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "27": {
@@ -6974,7 +7094,9 @@
             675,
             270
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "28": {
@@ -7064,7 +7186,9 @@
             675,
             323
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "29": {
@@ -7154,7 +7278,9 @@
             675,
             532
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東北面",
           "viewNote": "啟陽苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -7257,7 +7383,9 @@
                 830,
                 732
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -7355,7 +7483,9 @@
                 1043,
                 732
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -7445,7 +7575,9 @@
                 1187,
                 732
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -7543,7 +7675,9 @@
                 1403,
                 732
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -7637,7 +7771,9 @@
                 1514,
                 732
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -7755,7 +7891,9 @@
                 1712,
                 732
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -7897,7 +8035,9 @@
                 1712,
                 885
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -8007,7 +8147,9 @@
                 1517,
                 884
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -8113,7 +8255,9 @@
                 1402,
                 884
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -8243,7 +8387,9 @@
                 1193,
                 884
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -8373,7 +8519,9 @@
                 1041,
                 885
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -8479,7 +8627,9 @@
                 828,
                 885
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -8589,7 +8739,9 @@
                 684,
                 1078
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -8727,7 +8879,9 @@
                 684,
                 1282
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈西南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -8845,7 +8999,9 @@
                 536,
                 1282
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西南面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -8951,7 +9107,9 @@
                 536,
                 1078
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -9045,7 +9203,9 @@
                 412,
                 903
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "18": {
@@ -9147,7 +9307,9 @@
                 212,
                 902
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "19": {
@@ -9253,7 +9415,9 @@
                 160,
                 902
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "20": {
@@ -9363,7 +9527,9 @@
                 165,
                 779
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "21": {
@@ -9477,7 +9643,9 @@
                 215,
                 779
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈西北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "22": {
@@ -9547,7 +9715,9 @@
                 383,
                 716
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "23": {
@@ -9677,7 +9847,9 @@
                 542,
                 548
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "24": {
@@ -9783,7 +9955,9 @@
                 542,
                 340
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "25": {
@@ -9893,7 +10067,9 @@
                 542,
                 230
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "26": {
@@ -10003,7 +10179,9 @@
                 681,
                 104
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "27": {
@@ -10105,7 +10283,9 @@
                 681,
                 287
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "28": {
@@ -10195,7 +10375,9 @@
                 681,
                 340
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "29": {
@@ -10285,7 +10467,9 @@
                 681,
                 548
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東北面",
               "viewNote": "啟陽苑官方售樓說明書 1樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }

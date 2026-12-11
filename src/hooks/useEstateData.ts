@@ -147,6 +147,8 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
       const item: MergedUnit = {
         ...u,
         status,
+        positionDir: coord?.positionDir || '',
+        windowDir: coord?.windowDir || '',
         orientation: coord?.orientation || '待標註',
         viewNote: coord?.viewNote || '',
       };

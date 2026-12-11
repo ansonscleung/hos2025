@@ -151,7 +151,9 @@
             1455,
             654
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈東面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -285,7 +287,9 @@
             1620,
             589
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -447,7 +451,9 @@
             1620,
             905
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -557,7 +563,9 @@
             1455,
             851
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈東面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -671,7 +679,9 @@
             1135,
             961
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -773,7 +783,9 @@
             1088,
             1009
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東南",
+          "orientation": "窗向東南 · 大廈東南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -943,7 +955,9 @@
             974,
             1226
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -1049,7 +1063,9 @@
             974,
             1492
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -1179,7 +1195,9 @@
             782,
             1493
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -1285,7 +1303,9 @@
             782,
             1226
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -1411,7 +1431,9 @@
             530,
             973
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -1533,7 +1555,9 @@
             280,
             973
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -1651,7 +1675,9 @@
             207,
             973
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "西／南",
+          "orientation": "窗向西／南 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -1753,7 +1779,9 @@
             206,
             776
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -1827,7 +1855,9 @@
             279,
             776
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "北／東",
+          "orientation": "窗向北／東 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -1937,7 +1967,9 @@
             529,
             776
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "17": {
@@ -2039,7 +2071,9 @@
             742,
             665
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "18": {
@@ -2129,7 +2163,9 @@
             791,
             615
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西北",
+          "orientation": "窗向西北 · 大廈西北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "19": {
@@ -2267,7 +2303,9 @@
             972,
             388
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "20": {
@@ -2357,7 +2395,9 @@
             972,
             120
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "21": {
@@ -2479,7 +2519,9 @@
             1165,
             121
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "22": {
@@ -2593,7 +2635,9 @@
             1165,
             387
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -2732,7 +2776,9 @@
                 1252,
                 542
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈東面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -2866,7 +2912,9 @@
                 1392,
                 487
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -3028,7 +3076,9 @@
                 1392,
                 752
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -3138,7 +3188,9 @@
                 1253,
                 708
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈東面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -3228,7 +3280,9 @@
                 984,
                 799
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -3322,7 +3376,9 @@
                 944,
                 840
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東南",
+              "orientation": "窗向東南 · 大廈東南面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -3476,7 +3532,9 @@
                 849,
                 1023
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -3582,7 +3640,9 @@
                 848,
                 1247
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -3724,7 +3784,9 @@
                 686,
                 1248
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西南面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -3814,7 +3876,9 @@
                 686,
                 1022
               ],
-              "orientation": "西南（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西南面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -3928,7 +3992,9 @@
                 475,
                 811
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -4046,7 +4112,9 @@
                 265,
                 811
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -4156,7 +4224,9 @@
                 203,
                 811
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -4266,7 +4336,9 @@
                 203,
                 645
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -4372,7 +4444,9 @@
                 264,
                 645
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -4478,7 +4552,9 @@
                 475,
                 645
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -4604,7 +4680,9 @@
                 653,
                 551
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "18": {
@@ -4710,7 +4788,9 @@
                 694,
                 509
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西北",
+              "orientation": "窗向西北 · 大廈西北面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "19": {
@@ -4836,7 +4916,9 @@
                 847,
                 318
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈北面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "20": {
@@ -4926,7 +5008,9 @@
                 847,
                 93
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈北面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "21": {
@@ -5064,7 +5148,9 @@
                 1009,
                 93
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東北面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "22": {
@@ -5186,7 +5272,9 @@
                 1009,
                 318
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東北面",
               "viewNote": "影輝苑官方售樓說明書 2樓（平台／綠化天台層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }
@@ -5346,7 +5434,9 @@
             1354,
             392
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "西北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈西北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "2": {
@@ -5448,7 +5538,9 @@
             1563,
             392
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "3": {
@@ -5558,7 +5650,9 @@
             1625,
             392
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "4": {
@@ -5668,7 +5762,9 @@
             1625,
             558
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "5": {
@@ -5786,7 +5882,9 @@
             1561,
             553
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "6": {
@@ -5880,7 +5978,9 @@
             1354,
             557
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "北",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "7": {
@@ -5998,7 +6098,9 @@
             1175,
             648
           ],
-          "orientation": "北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "8": {
@@ -6104,7 +6206,9 @@
             1135,
             688
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東北",
+          "windowDir": "東北",
+          "orientation": "窗向東北 · 大廈東北面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "9": {
@@ -6234,7 +6338,9 @@
             1027,
             890
           ],
-          "orientation": "東北（依圖估算）",
+          "positionDir": "東",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "10": {
@@ -6388,7 +6494,9 @@
             803,
             890
           ],
-          "orientation": "東（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東／南",
+          "orientation": "窗向東／南 · 大廈東南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "11": {
@@ -6486,7 +6594,9 @@
             670,
             660
           ],
-          "orientation": "東南（依圖估算）",
+          "positionDir": "東南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈東南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "12": {
@@ -6588,7 +6698,9 @@
             455,
             660
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "13": {
@@ -6682,7 +6794,9 @@
             327,
             660
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "14": {
@@ -6796,7 +6910,9 @@
             95,
             660
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "東",
+          "orientation": "窗向東 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "15": {
@@ -6918,7 +7034,9 @@
             147,
             494
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "16": {
@@ -7024,7 +7142,9 @@
             371,
             494
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "17": {
@@ -7126,7 +7246,9 @@
             434,
             494
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "18": {
@@ -7220,7 +7342,9 @@
             644,
             494
           ],
-          "orientation": "南（依圖估算）",
+          "positionDir": "南",
+          "windowDir": "西",
+          "orientation": "窗向西 · 大廈南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "19": {
@@ -7390,7 +7514,9 @@
             848,
             402
           ],
-          "orientation": "西南（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "20": {
@@ -7500,7 +7626,9 @@
             890,
             360
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西南",
+          "windowDir": "西南",
+          "orientation": "窗向西南 · 大廈西南面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "21": {
@@ -7602,7 +7730,9 @@
             982,
             176
           ],
-          "orientation": "西（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "南",
+          "orientation": "窗向南 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         },
         "22": {
@@ -7712,7 +7842,9 @@
             1144,
             175
           ],
-          "orientation": "西北（依圖估算）",
+          "positionDir": "西",
+          "windowDir": "北",
+          "orientation": "窗向北 · 大廈西面",
           "viewNote": "影輝苑官方售樓說明書標準層平面圖（可於 tools/floorplan-annotator.html 微調景觀備註）"
         }
       },
@@ -7891,7 +8023,9 @@
                 1373,
                 378
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "西北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈西北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "2": {
@@ -7993,7 +8127,9 @@
                 1571,
                 378
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "3": {
@@ -8103,7 +8239,9 @@
                 1630,
                 378
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "4": {
@@ -8213,7 +8351,9 @@
                 1630,
                 535
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "5": {
@@ -8315,7 +8455,9 @@
                 1570,
                 530
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "6": {
@@ -8429,7 +8571,9 @@
                 1373,
                 535
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "北",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "7": {
@@ -8539,7 +8683,9 @@
                 1205,
                 619
               ],
-              "orientation": "北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "8": {
@@ -8637,7 +8783,9 @@
                 1167,
                 657
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東北",
+              "windowDir": "東北",
+              "orientation": "窗向東北 · 大廈東北面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "9": {
@@ -8791,7 +8939,9 @@
                 1065,
                 850
               ],
-              "orientation": "東北（依圖估算）",
+              "positionDir": "東",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "10": {
@@ -8961,7 +9111,9 @@
                 853,
                 850
               ],
-              "orientation": "東（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "11": {
@@ -9079,7 +9231,9 @@
                 727,
                 632
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "東南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈東南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "12": {
@@ -9185,7 +9339,9 @@
                 523,
                 632
               ],
-              "orientation": "東南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "13": {
@@ -9291,7 +9447,9 @@
                 403,
                 632
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "14": {
@@ -9389,7 +9547,9 @@
                 183,
                 632
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "東",
+              "orientation": "窗向東 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "15": {
@@ -9511,7 +9671,9 @@
                 233,
                 475
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "16": {
@@ -9609,7 +9771,9 @@
                 444,
                 475
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "17": {
@@ -9739,7 +9903,9 @@
                 503,
                 475
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "18": {
@@ -9849,7 +10015,9 @@
                 702,
                 475
               ],
-              "orientation": "南（依圖估算）",
+              "positionDir": "南",
+              "windowDir": "西",
+              "orientation": "窗向西 · 大廈南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "19": {
@@ -9951,7 +10119,9 @@
                 895,
                 387
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "20": {
@@ -10045,7 +10215,9 @@
                 936,
                 347
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西南",
+              "windowDir": "西南",
+              "orientation": "窗向西南 · 大廈西南面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "21": {
@@ -10167,7 +10339,9 @@
                 1022,
                 173
               ],
-              "orientation": "西（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "南",
+              "orientation": "窗向南 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             },
             "22": {
@@ -10253,7 +10427,9 @@
                 1175,
                 173
               ],
-              "orientation": "西北（依圖估算）",
+              "positionDir": "西",
+              "windowDir": "北",
+              "orientation": "窗向北 · 大廈西面",
               "viewNote": "影輝苑官方售樓說明書 3樓（平台／簷篷層平面圖）（可於 tools/floorplan-annotator.html 微調景觀備註）"
             }
           }

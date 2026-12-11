@@ -581,7 +581,7 @@ def stitch_two_pages(
     slug: str,
     block: str,
     dpi: int,
-) -> tuple[np.ndarray, dict[int, dict]]:
+) -> tuple[np.ndarray, dict[int, dict], tuple[float, float] | None]:
     """Align, rotate if needed, and stitch two split brochure pages into one floorplan."""
     rgb1 = p1_data["rgb"]
     rgb2 = p2_data["rgb"]
@@ -729,7 +729,189 @@ def stitch_two_pages(
         }
         for u, info in combined_units.items()
     }
-    return cropped, shifted_units
+
+    lobby_pts: list[tuple[float, float]] = []
+    if m1["lobby"]:
+        lobby_pts.append((m1["lobby"][0] + ox1, m1["lobby"][1] + oy1))
+    if m2["lobby"]:
+        lobby_pts.append((m2["lobby"][0] + ox2, m2["lobby"][1] + oy2))
+    lift_pts = [(p[0] + ox1, p[1] + oy1) for p in m1["lifts"]] + [
+        (p[0] + ox2, p[1] + oy2) for p in m2["lifts"]
+    ]
+    if lobby_pts:
+        lobby_pt: tuple[float, float] | None = (
+            float(np.mean([p[0] for p in lobby_pts])) - x0,
+            float(np.mean([p[1] for p in lobby_pts])) - y0,
+        )
+    elif lift_pts:
+        lobby_pt = (
+            float(np.mean([p[0] for p in lift_pts])) - x0,
+            float(np.mean([p[1] for p in lift_pts])) - y0,
+        )
+    else:
+        lobby_pt = None
+
+    return cropped, shifted_units, lobby_pt
+
+
+def detect_unit_orientations(
+    canvas: np.ndarray,
+    units_raw: dict[int, dict],
+    compass_angle: int,
+    lobby_pt: tuple[float, float] | None,
+) -> dict[int, tuple[str, str]]:
+    """Compute (positionDir relative to Lift Lobby, windowDir facing open exterior air) per unit."""
+    h, w = canvas.shape[:2]
+    scale_f = max(w, h) / 1800.0
+    gray = cv2.cvtColor(canvas, cv2.COLOR_RGB2GRAY)
+    sat = canvas.max(axis=2).astype(np.int16) - canvas.min(axis=2).astype(np.int16)
+
+    dark_ink = ((gray < 110) & (sat < 35)).astype(np.uint8) * 255
+    solid_wall = cv2.morphologyEx(dark_ink, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+
+    all_units_mask = np.zeros((h, w), dtype=np.uint8)
+    unit_masks: dict[int, np.ndarray] = {}
+    for u, info in units_raw.items():
+        um = np.zeros((h, w), dtype=np.uint8)
+        pts = np.array(info["points"], dtype=np.int32)
+        cv2.fillPoly(um, [pts], 255)
+        unit_masks[u] = um
+        all_units_mask |= um
+
+    k_seal = max(41, int(68 * scale_f) | 1)
+    shell = dark_ink | all_units_mask
+    sealed = cv2.morphologyEx(
+        shell, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_seal, k_seal))
+    )
+    inv = (sealed == 0).astype(np.uint8)
+    inv_pad = np.pad(inv, 1, constant_values=1)
+    ff = np.zeros((h + 4, w + 4), dtype=np.uint8)
+    cv2.floodFill(inv_pad, ff, (0, 0), 2)
+    exterior_air = (inv_pad[1:-1, 1:-1] == 2).astype(np.uint8) * 255
+    obstacles = all_units_mask | solid_wall
+
+    if lobby_pt is not None and 0 <= lobby_pt[0] <= w and 0 <= lobby_pt[1] <= h:
+        core_x, core_y = lobby_pt
+    else:
+        interior_core = (
+            (exterior_air == 0) & (all_units_mask == 0) & (solid_wall == 0)
+        ).astype(np.uint8) * 255
+        core_ys, core_xs = np.where(interior_core > 0)
+        if len(core_xs) > 0:
+            core_x, core_y = float(np.median(core_xs)), float(np.median(core_ys))
+        else:
+            core_x, core_y = w / 2.0, h / 2.0
+
+    d_wall_max = max(12, int(16 * scale_f))
+    d_ray_min = max(16, int(18 * scale_f))
+    d_ray_clear = max(65, int(85 * scale_f))
+    cone_angles = (math.radians(-18), math.radians(18))
+    min_seg_len = 10.0 * scale_f
+    sample_step = max(2.0, 2.0 * scale_f)
+    min_vote = 14.0 * scale_f
+
+    out: dict[int, tuple[str, str]] = {}
+    for u, info in units_raw.items():
+        um = unit_masks[u]
+        other_obs = obstacles & cv2.bitwise_not(cv2.dilate(um, np.ones((7, 7), np.uint8)))
+        cnts, _ = cv2.findContours(um, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        win_cone: dict[str, float] = {}
+        win_straight: dict[str, float] = {}
+        ext_buckets: dict[str, float] = {}
+
+        if cnts:
+            cnt = max(cnts, key=cv2.contourArea)
+            approx = cv2.approxPolyDP(cnt, 3.0, True).reshape(-1, 2)
+            npts = len(approx)
+            for i in range(npts):
+                p1 = approx[i]
+                p2 = approx[(i + 1) % npts]
+                dx, dy = float(p2[0] - p1[0]), float(p2[1] - p1[1])
+                seg_len = math.hypot(dx, dy)
+                if seg_len < min_seg_len:
+                    continue
+                nx, ny = dy / seg_len, -dx / seg_len
+                mx, my = (p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0
+                tx, ty = int(round(mx + nx * 6)), int(round(my + ny * 6))
+                if 0 <= tx < w and 0 <= ty < h and um[ty, tx] > 0:
+                    nx, ny = -nx, -ny
+
+                base_ang = math.atan2(ny, nx)
+                cone_vecs = [(math.cos(base_ang + a), math.sin(base_ang + a)) for a in cone_angles]
+                steps = max(3, int(seg_len / sample_step))
+                step_wt = seg_len / steps
+                cone_open = 0.0
+                straight_open = 0.0
+                ext_open = 0.0
+
+                for s in range(1, steps):
+                    t = s / steps
+                    sx = p1[0] + dx * t
+                    sy = p1[1] + dy * t
+
+                    clear_center = True
+                    saw_ext = False
+                    for d in range(d_ray_min, d_ray_clear + 1, 4):
+                        rx, ry = int(round(sx + nx * d)), int(round(sy + ny * d))
+                        if not (0 <= rx < w and 0 <= ry < h):
+                            saw_ext = True
+                            break
+                        if exterior_air[ry, rx] > 0:
+                            saw_ext = True
+                        if other_obs[ry, rx] > 0:
+                            clear_center = False
+                            break
+                    if not (clear_center and saw_ext):
+                        continue
+                    ext_open += step_wt
+
+                    hit_solid = False
+                    for d in range(2, d_wall_max + 1, 2):
+                        rx, ry = int(round(sx + nx * d)), int(round(sy + ny * d))
+                        if 0 <= rx < w and 0 <= ry < h and solid_wall[ry, rx] > 0:
+                            hit_solid = True
+                            break
+                    if hit_solid:
+                        continue
+                    straight_open += step_wt
+
+                    cone_ok = True
+                    for cx_v, cy_v in cone_vecs:
+                        for d in range(d_ray_min, int(d_ray_clear * 0.85) + 1, 5):
+                            rx, ry = int(round(sx + cx_v * d)), int(round(sy + cy_v * d))
+                            if not (0 <= rx < w and 0 <= ry < h):
+                                break
+                            if other_obs[ry, rx] > 0:
+                                cone_ok = False
+                                break
+                        if not cone_ok:
+                            break
+                    if cone_ok:
+                        cone_open += step_wt
+
+                d_zh = vector_angle_to_zh(nx, ny, compass_angle)
+                if ext_open >= min_vote:
+                    ext_buckets[d_zh] = ext_buckets.get(d_zh, 0.0) + ext_open
+                if straight_open >= min_vote:
+                    win_straight[d_zh] = win_straight.get(d_zh, 0.0) + straight_open
+                if cone_open >= min_vote:
+                    win_cone[d_zh] = win_cone.get(d_zh, 0.0) + cone_open
+
+        buckets = win_cone if win_cone else (win_straight if win_straight else ext_buckets)
+        sorted_b = sorted(buckets.items(), key=lambda kv: -kv[1])
+        win_dirs: list[str] = []
+        if sorted_b:
+            top_wt = sorted_b[0][1]
+            win_dirs.append(sorted_b[0][0])
+            if len(sorted_b) > 1 and sorted_b[1][1] >= max(28.0 * scale_f, top_wt * 0.48):
+                win_dirs.append(sorted_b[1][0])
+
+        lx, ly = info["labelPoint"]
+        pos_dir = vector_angle_to_zh(lx - core_x, ly - core_y, compass_angle)
+        win_dir = "／".join(win_dirs) if win_dirs else pos_dir
+        out[u] = (pos_dir, win_dir)
+
+    return out
 
 
 def apply_roof_patch(
@@ -1048,17 +1230,29 @@ def extract_floor_band_canvas(
             }
             for u, info in owned.items()
         }
+        a_lobby = pdata["anchors"]["lobby"]
+        a_lifts = pdata["anchors"]["lifts"]
+        if a_lobby is not None:
+            lobby_pt: tuple[float, float] | None = (a_lobby[0] - x0, a_lobby[1] - y0)
+        elif a_lifts:
+            lobby_pt = (
+                float(np.mean([p[0] for p in a_lifts])) - x0,
+                float(np.mean([p[1] for p in a_lifts])) - y0,
+            )
+        else:
+            lobby_pt = None
     elif len(per_page) == 2:
         p1_owned = {u: info for u, (owner_idx, info) in best_owner.items() if owner_idx == 0}
         p2_owned = {u: info for u, (owner_idx, info) in best_owner.items() if owner_idx == 1}
-        canvas, final_units_raw = stitch_two_pages(
+        canvas, final_units_raw, lobby_pt = stitch_two_pages(
             per_page[0], per_page[1], p1_owned, p2_owned, slug, block, dpi
         )
     else:
         raise RuntimeError(f"[{slug} {block}] Unexpected page count {len(per_page)}")
 
+    orient_map = detect_unit_orientations(canvas, final_units_raw, compass_angle, lobby_pt)
+
     ch, cw = canvas.shape[:2]
-    center_x, center_y = cw / 2.0, ch / 2.0
     downscale = 1.0
     if max(cw, ch) > max_dim:
         downscale = max_dim / max(cw, ch)
@@ -1078,13 +1272,13 @@ def extract_floor_band_canvas(
         ]
         lx = max(0, min(cw, round(raw["labelPoint"][0] * downscale)))
         ly = max(0, min(ch, round(raw["labelPoint"][1] * downscale)))
-        orient_dir = vector_angle_to_zh(
-            lx - center_x * downscale, ly - center_y * downscale, compass_angle
-        )
+        pos_dir, win_dir = orient_map[u]
         units_out[str(u)] = {
             "points": pts,
             "labelPoint": [lx, ly],
-            "orientation": f"{orient_dir}（依圖估算）",
+            "positionDir": pos_dir,
+            "windowDir": win_dir,
+            "orientation": f"窗向{win_dir} · 大廈{pos_dir}面",
             "viewNote": f"{estate_name}官方售樓說明書{view_note_source}（可於 tools/floorplan-annotator.html 微調景觀備註）",
         }
 

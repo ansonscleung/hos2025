@@ -25,10 +25,39 @@ const VALID_SLUGS = new Set<EstateSlug>([
   'yu-fung',
 ]);
 
-function getInitialSlug(): EstateSlug {
-  const param = new URLSearchParams(window.location.search).get('estate') as EstateSlug | null;
-  if (param && VALID_SLUGS.has(param)) return param;
-  return 'ying-fai';
+interface DeepLinkTarget {
+  estate: EstateSlug;
+  block: string;
+  floor: number;
+  unit: number;
+}
+
+function getInitialUrlParams(): {
+  estate: EstateSlug;
+  block: string;
+  floor: number;
+  deepLink: DeepLinkTarget | null;
+} {
+  const sp = new URLSearchParams(window.location.search);
+  const estateRaw = sp.get('estate') as EstateSlug | null;
+  const estate: EstateSlug = estateRaw && VALID_SLUGS.has(estateRaw) ? estateRaw : 'ying-fai';
+
+  const blockRaw = (sp.get('block') || '').trim().toUpperCase();
+  const block = /^[A-D]$/.test(blockRaw) ? blockRaw : 'A';
+
+  const floorNum = Number(sp.get('floor'));
+  const hasValidFloor = Number.isInteger(floorNum) && floorNum > 0;
+  const floor = hasValidFloor ? floorNum : 20;
+
+  const unitNum = Number(sp.get('unit'));
+  const hasValidUnit = Number.isInteger(unitNum) && unitNum > 0;
+
+  const deepLink: DeepLinkTarget | null =
+    /^[A-D]$/.test(blockRaw) && hasValidFloor && hasValidUnit
+      ? { estate, block: blockRaw, floor: floorNum, unit: unitNum }
+      : null;
+
+  return { estate, block, floor, deepLink };
 }
 
 const zhCollator = new Intl.Collator('zh-HK', { numeric: true, sensitivity: 'base' });
@@ -42,7 +71,8 @@ function matchesAreaCategory(sqft: number, cat: AreaCategory): boolean {
 }
 
 export function App() {
-  const [activeEstateSlug, setActiveEstateSlug] = useState<EstateSlug>(getInitialSlug);
+  const initialParams = useMemo(() => getInitialUrlParams(), []);
+  const [activeEstateSlug, setActiveEstateSlug] = useState<EstateSlug>(initialParams.estate);
 
   const {
     indexLoading,
@@ -58,11 +88,14 @@ export function App() {
     stackSummaryByBlock,
   } = useEstateData(activeEstateSlug);
 
-  const [activeBlock, setActiveBlock] = useState<BlockId>('A');
+  const [activeBlock, setActiveBlock] = useState<BlockId>(initialParams.block);
   const [floorplanMode, setFloorplanMode] = useState<FloorplanMode>('floor');
   const [northUp, setNorthUp] = useState(false);
   const [floorplanExpanded, setFloorplanExpanded] = useState(false);
-  const [selectedFloorState, setSelectedFloorState] = useState<number>(20);
+  const [selectedFloorState, setSelectedFloorState] = useState<number>(initialParams.floor);
+  const [pendingDeepLink, setPendingDeepLink] = useState<DeepLinkTarget | null>(
+    initialParams.deepLink,
+  );
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('available');
   const [areaCategory, setAreaCategory] = useState<AreaCategory>('all');
   const [maxPriceWan, setMaxPriceWan] = useState('');
@@ -97,7 +130,56 @@ export function App() {
     }
   }, [activeEstateSlug, activeEstateMeta]);
 
+  function syncUrl(slug: EstateSlug, unit: MergedUnit | null) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('estate', slug);
+    if (unit) {
+      url.searchParams.set('block', unit.block);
+      url.searchParams.set('floor', String(unit.floor));
+      url.searchParams.set('unit', String(unit.unit));
+    } else {
+      url.searchParams.delete('block');
+      url.searchParams.delete('floor');
+      url.searchParams.delete('unit');
+    }
+    window.history.replaceState({}, '', url);
+  }
+
+  useEffect(() => {
+    if (
+      !pendingDeepLink ||
+      estateLoading ||
+      pendingDeepLink.estate !== activeEstateSlug ||
+      unitsByKey.size === 0
+    ) {
+      return;
+    }
+    const found = unitsByKey.get(
+      `${pendingDeepLink.block}-${pendingDeepLink.floor}-${pendingDeepLink.unit}`,
+    );
+    if (found) {
+      setActiveBlock(found.block);
+      setSelectedFloorState(found.floor);
+      setFloorplanMode('floor');
+      setActiveDialogUnit(found);
+    }
+    setPendingDeepLink(null);
+  }, [pendingDeepLink, estateLoading, activeEstateSlug, unitsByKey]);
+
+  function handleOpenUnit(u: MergedUnit) {
+    setActiveBlock(u.block);
+    setSelectedFloorState(u.floor);
+    setActiveDialogUnit(u);
+    syncUrl(activeEstateSlug, u);
+  }
+
+  function handleCloseUnit() {
+    setActiveDialogUnit(null);
+    syncUrl(activeEstateSlug, null);
+  }
+
   function handleSelectEstate(slug: EstateSlug) {
+    setPendingDeepLink(null);
     setActiveEstateSlug(slug);
     setActiveBlock('A');
     setSelectedUnitStack(null);
@@ -108,9 +190,7 @@ export function App() {
     } else if (meta && meta.totalAvailable > 0 && statusFilter === 'all') {
       setStatusFilter('available');
     }
-    const url = new URL(window.location.href);
-    url.searchParams.set('estate', slug);
-    window.history.replaceState({}, '', url);
+    syncUrl(slug, null);
   }
 
   const filteredAndSortedUnits = useMemo(() => {
@@ -269,7 +349,7 @@ export function App() {
                   unitsByKey={unitsByKey}
                   stackSummary={stackSummaryByBlock[safeActiveBlock] ?? new Map()}
                   selectedUnitStack={selectedUnitStack}
-                  onSelectUnit={(u) => setActiveDialogUnit(u)}
+                  onSelectUnit={handleOpenUnit}
                   onToggleUnitStack={handleToggleUnitStack}
                 />
               )}
@@ -282,18 +362,19 @@ export function App() {
                 sortColumn={sortColumn}
                 sortDirection={sortDirection}
                 onSort={handleSort}
-                onSelectUnit={(u) => setActiveDialogUnit(u)}
+                onSelectUnit={handleOpenUnit}
                 announcement={sortAnnouncement}
               />
             </div>
           </main>
 
           <UnitDetailDialog
+            estateSlug={activeEstateSlug}
             estateName={unitsData.estate}
             unit={activeDialogUnit}
             sameStackUnits={sameStackUnits}
-            onClose={() => setActiveDialogUnit(null)}
-            onSelectUnit={(u) => setActiveDialogUnit(u)}
+            onClose={handleCloseUnit}
+            onSelectUnit={handleOpenUnit}
           />
         </>
       )}
