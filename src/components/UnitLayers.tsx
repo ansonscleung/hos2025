@@ -1,3 +1,4 @@
+import { HeatLegend, heatStyle } from './HeatLegend';
 import { useEffect, useState } from 'react';
 import L from 'leaflet';
 import { useEstatePlan, type EstateProps } from './EstatePlan';
@@ -92,10 +93,10 @@ export function UnitLayers({map, ...props}: MapProps & {map: L.Map}) {
       const data = plan.summary.get(i);
       if (!data || !unit.labelPoint) return;
       const {available:n,total} = data;
-      const color = !n ? '#64748b' : n / total >= .4 ? '#047857' : '#0d9488';
+      const {stroke: color, fill, opacity} = heatStyle(n, total);
       const shape = L.polygon(unit.points.map(pt => position(...pt)), {
         color: active ? '#dc2626' : color, weight:active ? 3 : 1,
-        fillColor: active ? '#fbbf24' : color, fillOpacity: active ? .75 : n ? .56 : .28,
+        fillColor: fill, fillOpacity: opacity,
         smoothFactor: .2, bubblingMouseEvents:false,
       }).addTo(group);
       const name = target.block + '座 ' + target.unit + '室';
@@ -173,6 +174,7 @@ export function UnitLayers({map, ...props}: MapProps & {map: L.Map}) {
       </>}
       <button className="pick-btn" onClick={onList}>查看單位列表</button>
       <button className="pick-btn" onClick={()=>select(block,selected!)}>清除選取</button>
-    </div> : <p>點選圖中單位或選擇室號查看窗向。深綠 ≥ 40%，淺綠低於 40%，灰色為零。{filtered && '已套用篩選。'}</p>}
+    </div> : <p>點選圖中單位或選擇室號查看窗向。</p>}
+    {heat && <HeatLegend measure={measure} filtered={filtered}/>}
   </div>;
 }

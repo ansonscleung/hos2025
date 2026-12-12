@@ -1,3 +1,4 @@
+import { HeatLegend, heatStyle } from './HeatLegend';
 import { keyOf } from '../selection';
 import { Eye, EyeOff, ExternalLink, Compass, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
 import { useRef, useState } from 'react';
@@ -367,21 +368,7 @@ export function InteractiveFloorplan({
         </div>
       ) : (
         <div className="mb-3 flex flex-wrap gap-3 text-xs">
-          {showHeat && <>
-          {filtered && <strong>符合篩選的{measure}伙數／原有總伙數</strong>}
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-3.5 w-3.5 rounded border border-emerald-700 bg-emerald-500/60" />
-            {measure} ≥ 40%
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-3.5 w-3.5 rounded border border-teal-700 bg-teal-500/30" />
-            {measure} 1%–39%
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-3.5 w-3.5 rounded border border-slate-500 bg-slate-400/35" />
-            {filtered ? `沒有符合條件的${measure}單位 (0)` : '該室售罄 (0)'}
-          </span>
-          </>}
+          {showHeat && <HeatLegend measure={measure} filtered={filtered}/>}
           {overview && <a className="ml-auto inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
             href={overview.brochure} target="_blank" rel="noreferrer">樓書原頁 <ExternalLink size={13} /></a>}
         </div>
@@ -573,20 +560,7 @@ export function InteractiveFloorplan({
               const stack = stackSummary.get(unitNum);
               const avail = stack?.available ?? 0;
               const total = stack?.total ?? 0;
-              const ratio = total > 0 ? avail / total : 0;
-
-              let fill = 'rgba(148, 163, 184, 0.24)';
-              let stroke = '#64748b';
-              let pillBg = 'rgba(241, 245, 249, 0.92)';
-              if (avail > 0 && ratio >= 0.4) {
-                fill = 'rgba(16, 185, 129, 0.44)';
-                stroke = '#047857';
-                pillBg = 'rgba(236, 253, 245, 0.94)';
-              } else if (avail > 0) {
-                fill = 'rgba(20, 184, 166, 0.28)';
-                stroke = '#0f766e';
-                pillBg = 'rgba(240, 253, 250, 0.94)';
-              }
+              const {fill, stroke, pillBg, opacity} = heatStyle(avail, total);
 
               return (
                 <g
@@ -611,6 +585,7 @@ export function InteractiveFloorplan({
                   <polygon
                     points={pointsAttr}
                     fill={fill}
+                    fillOpacity={opacity}
                     stroke={isStackSelected ? '#dc2626' : isHovered ? '#0f172a' : stroke}
                     strokeWidth={isStackSelected || isHovered ? 3.5 : 2}
                   />
