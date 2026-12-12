@@ -1,5 +1,5 @@
 import { HeatLegend, heatStyle } from './HeatLegend';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import L from 'leaflet';
 import { useEstatePlan, type EstateProps } from './EstatePlan';
 
@@ -16,7 +16,7 @@ function destination(origin: L.LatLng, degrees: number, metres: number) {
   return L.latLng(origin.lat + metres*Math.cos(rad)/110750, origin.lng + metres*Math.sin(rad)/102930);
 }
 
-export function UnitLayers({map, ...props}: MapProps & {map: L.Map}) {
+export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: L.Map; toolbar: ReactNode; settings: ReactNode}) {
   const {block, selected, select, filtered, soldOnly, onList} = props;
   const plan = useEstatePlan(props);
   const geo = maps[props.estate.slug];
@@ -148,16 +148,23 @@ export function UnitLayers({map, ...props}: MapProps & {map: L.Map}) {
   },[map,coord,angle,distance,bearing,fan,rings]);
 
   return <div className="space-y-2">
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-2">
+      <select className="pick-input" aria-label="選擇座數及室號" value={index}
+        onChange={e=>{const t=plan.targets[+e.target.value]; if(t) select(t.block,t.unit); else if(selected) select(block,selected);}}>
+        <option value="-1">選擇座室查看窗向</option>
+        {plan.targets.map((t,i)=>visible(t.block) && <option key={i} value={i}>{t.block}座 {t.unit}室 · {measure} {plan.summary.get(i)?.available} 伙</option>)}
+      </select>
+      {toolbar}
+      {heat && <div className="sm:ml-auto"><HeatLegend measure={measure} filtered={filtered}/></div>}
+    </div>
+    <div id="map-layers" hidden={!settings}>
+      {settings && <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[var(--surface-muted)] p-2">
+        {settings}
       <label><input type="checkbox" checked={layout} onChange={e=>setLayout(e.target.checked)}/> 屋苑布局圖</label>
       <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {soldOnly?'已售':'剩餘'}熱圖</label>
       <label><input type="checkbox" checked={fan} onChange={e=>setFan(e.target.checked)}/> 窗戶朝向</label>
-      <select className="pick-input" aria-label="選擇座數及室號" value={index}
-        onChange={e=>{const t=plan.targets[+e.target.value]; if(t) select(t.block,t.unit); else if(selected) select(block,selected);}}>
-        <option value="-1">選擇座數及室號</option>
-        {plan.targets.map((t,i)=>visible(t.block) && <option key={i} value={i}>{t.block}座 {t.unit}室 · {measure} {plan.summary.get(i)?.available} 伙</option>)}
-      </select>
       <a href={plan.brochure} target="_blank" rel="noreferrer" className="text-[var(--accent)]">布局圖原頁 ↗</a>
+      </div>}
     </div>
     {coord && stack ? <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--surface-muted)] p-2">
       <strong>{block}座 {selected}室 · {stack.areaSqft} 呎 · {filtered?'符合篩選 · ':''}{measure} {stack.available}/{stack.total} 伙</strong>
@@ -174,7 +181,6 @@ export function UnitLayers({map, ...props}: MapProps & {map: L.Map}) {
       </>}
       <button className="pick-btn" onClick={onList}>查看單位列表</button>
       <button className="pick-btn" onClick={()=>select(block,selected!)}>清除選取</button>
-    </div> : <p>點選圖中單位或選擇室號查看窗向。</p>}
-    {heat && <HeatLegend measure={measure} filtered={filtered}/>}
+    </div> : null}
   </div>;
 }

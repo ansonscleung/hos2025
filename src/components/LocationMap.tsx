@@ -17,7 +17,7 @@ export default function LocationMap(props: MapProps) {
   const panel = useRef<HTMLElement>(null);
   const layers = useRef<{ map: L.Map; tiles: L.TileLayer; image: L.ImageOverlay } | null>(null);
   const [mode, setMode] = useState<Mode>('街道底圖');
-  const [collapsed, setCollapsed] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
   const [opacity, setOpacity] = useState(50);
   const [offline, setOffline] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -76,31 +76,28 @@ export default function LocationMap(props: MapProps) {
     layers.current?.map.fitBounds(buildings(focus), {padding:[8,8]});
   }
   return (
-    <section ref={panel} className="pick-panel space-y-3 overflow-auto text-xs" aria-label={estate.name+"互動熱圖"}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="text-base font-bold">{estate.name}{focus && ' '+focus+'座'} · 互動熱圖及窗向</h2>
-          <p className="mt-1 text-[var(--text-muted)]">{estate.district} · {estate.address}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
+    <section ref={panel} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2.5 space-y-2 overflow-auto text-xs" aria-label={estate.name+"互動熱圖"}>
+      {ready && <UnitLayers {...props} map={ready} onList={async()=>{
+        if(document.fullscreenElement===panel.current) await document.exitFullscreen();
+        props.onList();
+      }}
+        toolbar={<>
+          <button type="button" className="pick-btn" aria-expanded={layersOpen} aria-controls="map-layers"
+            onClick={()=>setLayersOpen(v=>!v)}>
+            <Layers size={14}/>圖層
+          </button>
           <button className="pick-btn" onClick={reset}><Crosshair size={14}/>返回屋苑位置</button>
           {document.fullscreenEnabled && <button className="pick-btn" onClick={() => fullscreen ? document.exitFullscreen() : panel.current?.requestFullscreen()}>
             {fullscreen ? <Minimize2 size={14}/> : <Maximize2 size={14}/>}{fullscreen ? '退出全螢幕' : '全螢幕'}
           </button>}
-          <a className="pick-btn" href={estate.salesBrochureUrl+'#page='+page} target="_blank" rel="noreferrer">樓書原頁<ExternalLink size={13}/></a>
-        </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
+        </>}
+        settings={layersOpen && <>
         <div className="inline-flex max-w-full flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5">
           {modes.map(m => <button key={m} className="plan-mode max-sm:px-2" aria-pressed={mode === m}
             onClick={() => setMode(m)}>{m}</button>)}
         </div>
         {mode === '疊加比較' && <>
-          <button className="pick-btn sm:hidden" aria-expanded={!collapsed} aria-controls="opacity-controls"
-            onClick={() => setCollapsed(v => !v)}>
-            <Layers size={14}/>{collapsed ? '展開' : '收起'}圖層設定 · {opacity}%
-          </button>
-          <div id="opacity-controls" className={`${collapsed ? 'hidden sm:flex' : 'flex'} flex-wrap items-center gap-2`}>
+          <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2"><Layers size={14}/>樓書不透明度
             <input className="w-28" type="range" min="0" max="100" value={opacity}
               onChange={e => setOpacity(+e.target.value)}/><output className="w-9 tabular-nums">{opacity}%</output>
@@ -108,9 +105,10 @@ export default function LocationMap(props: MapProps) {
           {[25,50,75,100].map(n => <button className="pick-btn" key={n} aria-pressed={n===opacity} onClick={()=>setOpacity(n)}>{n}%</button>)}
           </div>
         </>}
-      </div>
-      {ready && <UnitLayers {...props} map={ready} onList={async()=>{if(document.fullscreenElement===panel.current) await document.exitFullscreen();props.onList();}}/>}
-      {offline && <p role="status">互動底圖暫時未能載入，已改用樓書位置圖。可按「街道底圖」重試。</p>}
+        <a className="text-[var(--accent)]" href={estate.salesBrochureUrl+'#page='+page} target="_blank" rel="noreferrer">位置圖原頁 ↗</a>
+        </>}
+      />}
+      {offline && <p role="status">互動底圖暫時未能載入，已改用樓書位置圖。可在「圖層」按「街道底圖」重試。</p>}
       {imageError && <p role="alert">未能載入位置圖，請查看樓書原頁。</p>}
       {outside && mode !== '街道底圖' && <button className="pick-btn" onClick={reset}>已離開樓書範圍，返回屋苑位置</button>}
       <div ref={container} className="relative isolate z-0 h-[clamp(420px,72vh,740px)] rounded-lg border border-[var(--border-subtle)] bg-slate-100 text-slate-900 fullscreen:h-full"
