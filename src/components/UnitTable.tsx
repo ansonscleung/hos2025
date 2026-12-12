@@ -20,7 +20,7 @@ interface UnitTableProps {
 
 const HEADERS: { key: SortColumn; label: string }[] = [
   { key: 'floor', label: '單位' },
-  { key: 'areaSqft', label: '面積 / 座向' },
+  { key: 'areaSqft', label: '面積及戶型 / 座向' },
   { key: 'price', label: '售價 / 呎價' },
   { key: 'status', label: '狀態' },
 ];
@@ -124,10 +124,6 @@ export function UnitTable({
             ) : (
               (cross ? units.slice(0,limit) : units).map((u) => {
                 const isAvail = u.status === 'available';
-                const orient =
-                  u.windowDir && u.positionDir
-                    ? `窗向${u.windowDir}（位於大廈${u.positionDir}面）`
-                    : shortOrientation(u.orientation);
                 return (
                   <tr
                     key={keyOf(u)}
@@ -147,10 +143,18 @@ export function UnitTable({
                       {u.floor}樓 {u.unit}室
                     </th>
                     <td className="col-area">
-                      <span>{u.areaSqft}呎</span><small className="block text-[var(--text-muted)]">{unitType(u.areaSqft).label}估算</small>
-                      {orient && (
-                        <span className="ml-1.5 text-xs text-[var(--text-muted)]">· {orient}</span>
-                      )}
+                      <span className="unit-size inline-flex items-center gap-2 font-semibold">
+                        {u.areaSqft} 呎
+                        <span className="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 text-xs font-medium">
+                          {unitType(u.areaSqft).label}
+                        </span>
+                      </span>
+                      <span className="unit-facing flex flex-wrap gap-x-4 text-xs text-[var(--text-muted)]">
+                        {u.windowDir ? <>
+                          <span>主窗 <strong className="font-medium text-[var(--text-main)]">{u.windowDir}</strong></span>
+                          {u.positionDir && <span>位置 <strong className="font-medium text-[var(--text-main)]">大廈{u.positionDir}面</strong></span>}
+                        </> : shortOrientation(u.orientation)}
+                      </span>
                     </td>
                     <td className="col-price">
                       <span className="font-semibold">HK${u.price.toLocaleString()}</span>

@@ -207,8 +207,10 @@ export function UnitDetailDialog({
             </div>
             <div className="rounded-lg bg-[var(--surface-muted)] p-3">
               <p className="text-xs text-[var(--text-muted)]">實用面積</p>
-              <p className="mt-0.5 text-lg font-bold">{unit.areaSqft} 呎</p>
-              <p className="text-xs">{unitType(unit.areaSqft).label}（按面積估算）</p>
+              <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-lg font-bold">
+                {unit.areaSqft} 呎
+                <span className="text-xs font-medium">{unitType(unit.areaSqft).label}</span>
+              </p>
               <p className="text-xs text-[var(--text-muted)]">{unit.areaSqm} 平方米</p>
             </div>
             <div className="col-span-2 rounded-lg bg-[var(--surface-muted)] p-3 sm:col-span-1">

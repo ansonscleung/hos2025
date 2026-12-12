@@ -461,7 +461,7 @@ export function App() {
             </div>
           </main>
           <p className="text-xs text-[var(--text-muted)]">
-            戶型僅按實用面積估算，實際間隔請以售樓說明書為準。
+            實際間隔請以售樓說明書為準。
           </p>
           </>}
 

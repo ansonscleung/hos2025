@@ -279,7 +279,7 @@ th[aria-sort="descending"] .sort-indicator::after {
   color: var(--accent);
 }
 
-/* Ultra-compact 2-row card layout when narrow (e.g. sidebar or mobile) */
+/* Keep orientation on its own row below size and price in sidebar cards. */
 @container (width < 560px) {
   .table-wrapper {
     border: 0;
@@ -343,9 +343,20 @@ th[aria-sort="descending"] .sort-indicator::after {
   }
 
   .unit-table tbody td.col-area {
+    display: contents;
+  }
+
+  .unit-size {
     grid-column: 1;
     grid-row: 2;
     font-size: 0.78rem;
+  }
+
+  .unit-facing {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: .15rem;
+    white-space: normal;
   }
 
   .unit-table tbody td.col-price {
