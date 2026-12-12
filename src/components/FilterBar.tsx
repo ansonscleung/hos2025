@@ -55,14 +55,13 @@ export function FilterBar({
   const { status: statusFilter, category: areaCategory, query: searchQuery, maxPrice: maxPriceWan } = filters;
   const blocks = ['estate', ...estateBlocks];
   const [expanded, setExpanded] = useState(false);
-  const [more, setMore] = useState(false);
-  const advanced = [filters.minPrice, filters.minArea, filters.maxArea, filters.minFloor,
+  const extraCount = [filters.minPrice, filters.minArea, filters.maxArea, filters.minFloor,
     filters.maxFloor, filters.maxPsf, filters.exclude].filter(Boolean).length;
   const summary = [
     statusFilter === 'available' ? '只看未售' : statusFilter === 'sold' ? '只看已售' : '全部單位',
     {all:'', studio:'開放式', oneBed:'一房', twoBed:'兩房'}[areaCategory],
     maxPriceWan && '≤ ' + maxPriceWan + ' 萬', searchQuery, floorOnly && '本層',
-    advanced > 0 && '進階 ' + advanced,
+    extraCount > 0 && '另有 ' + extraCount + ' 項',
   ].filter(Boolean).join(' · ');
   const overview = floorplanMode === 'estate';
   const floorIdx = availableFloors.indexOf(selectedFloor);
@@ -86,7 +85,7 @@ export function FilterBar({
   return (
     <section
       aria-label="篩選與座數切換"
-      className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2"
+      className="flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2"
     >
       {/* Top row: Block Tabs + Floorplan Mode + Floor Picker */}
       {!cross && <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -277,11 +276,6 @@ export function FilterBar({
         {!cross && floorplanMode === 'floor' && <label className="flex items-center gap-1 text-xs">
           <input type="checkbox" checked={floorOnly} onChange={e=>setFloorOnly(e.target.checked)}/>只看本層
         </label>}
-        <button type="button" className="pick-btn" aria-expanded={more} aria-controls="advanced-filters"
-          onClick={()=>setMore(v=>!v)}>
-          <SlidersHorizontal size={14}/>進階篩選{advanced > 0 && ' · ' + advanced}
-          <ChevronDown size={14} className={more ? 'rotate-180' : ''}/>
-        </button>
         <button className="pick-btn" onClick={reset}>重設篩選</button>
         {selectedUnitStack !== null && (
           <button
@@ -294,7 +288,7 @@ export function FilterBar({
           </button>
         )}
       </div>
-      <div id="advanced-filters" className={more ? 'flex flex-wrap items-center gap-3 text-xs' : 'hidden'}>
+      <div className="flex flex-wrap items-center gap-3 text-xs">
         {([['minPrice','最低售價（萬）'],['minArea','最小面積（呎）'],['maxArea','最大面積（呎）'],
           ['minFloor','最低樓層'],['maxFloor','最高樓層'],['maxPsf','最高呎價（元）']] as const).map(([key,label]) =>
           <label key={key} className="flex items-center gap-1">{label}
