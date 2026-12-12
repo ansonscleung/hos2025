@@ -27,38 +27,32 @@ export function HeaderStats({
   return (
     <header className="space-y-4">
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)]" style={{ borderTopWidth: '4px', borderTopColor: 'var(--accent)' }}>
-      <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold text-[var(--accent)]"
-              style={{ backgroundColor: 'var(--accent-soft)' }}
-            >
-              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-              {unitsData.district} · 居屋 2025
-            </span>
-            <span className="text-xs text-[var(--text-muted)]">
-              {unitsData.address} · 價單第 {unitsData.priceListNo} 號（{unitsData.priceListDate}）
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-2.5 text-xs text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <div>
+              <h1 className="flex items-center gap-1.5 text-xl font-bold text-[var(--text-main)]">
+                <Building2 size={18} className="text-[var(--accent)]"/>{unitsData.estate}
+              </h1>
+              <span>{unitsData.address}</span>
+            </div>
+            <div>
+              <div>尚餘 <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} 伙（{remainPct}%）</div>
+              <span>一人申請者尚餘配額 <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> 個</span>
+            </div>
+            <span>僅計居屋 2025，不含特設銷售</span>
           </div>
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
-            {unitsData.estate} 每日剩餘單位與互動平面圖
-          </h1>
-        </div>
-
-        <div className="flex flex-col items-start gap-1.5 sm:items-end">
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-1.5 text-sm font-medium">
-            <Clock className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-            <span>官方更新：{statusData.lastUpdatedText}</span>
-          </div>
-          <div className="flex flex-wrap gap-3 text-xs text-[var(--text-muted)]">
+          <div className="flex flex-col gap-1 sm:items-end">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]">
+              <Clock size={14} className="text-[var(--accent)]"/>官方更新 {statusData.lastUpdatedText}
+            </span>
+            <div className="flex flex-wrap gap-x-3 gap-y-1">
             <a
               href={estateMeta.pageUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
             >
-              房委會{unitsData.estate}主頁 <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              房委會主頁 <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
             <a
               href={unitsData.sourceUrl}
@@ -66,7 +60,7 @@ export function HeaderStats({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
             >
-              官方價單 PDF <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              價單 {unitsData.priceListNo}（{unitsData.priceListDate}） <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
             <a
               href={estateMeta.salesBrochureUrl}
@@ -76,14 +70,9 @@ export function HeaderStats({
             >
               售樓說明書 <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-[var(--border-subtle)] px-4 py-2 text-xs text-[var(--text-muted)]">
-        <span>本屋苑尚餘 <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} 伙（{remainPct}%）</span>
-        <span>一人申請者尚餘配額 <strong className="text-base text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> 個</span>
-        <span className="sm:ml-auto">僅計居屋 2025，不含特設銷售</span>
-      </div>
       </div>
 
       {isPlaceholderFloorplan && !noticeDismissed && (

@@ -327,7 +327,8 @@ export function App() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5">
+      <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-4">
       {estatesIndex && (
         <EstateSwitcher
           estatesIndex={estatesIndex}
@@ -336,16 +337,17 @@ export function App() {
         />
       )}
 
+          <nav className="flex shrink-0 flex-wrap gap-2" aria-label="檢視模式">
+            {([['plan','平面圖'],['search','跨屋苑搜尋'],['saved','我的收藏 · ' + saved.length]] as const).map(([id,label]) =>
+              <button key={id} className="pick-btn" aria-pressed={view===id} onClick={()=>changeView(id)}>{label}</button>)}
+          </nav>
+      </div>
       {estateLoading || !activeEstateMeta || !unitsData || !statusData || !floorplanCoords ? (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-16 text-center text-sm text-[var(--text-muted)]">
           {error ? `載入失敗：${error}` : `正在載入 ${activeEstateMeta?.name ?? activeEstateSlug} 資料...`}
         </div>
       ) : (
         <>
-          <nav className="flex flex-wrap gap-2" aria-label="檢視模式">
-            {([['plan','平面圖'],['search','跨屋苑搜尋'],['saved','我的收藏 · ' + saved.length]] as const).map(([id,label]) =>
-              <button key={id} className="pick-btn" aria-pressed={view===id} onClick={()=>changeView(id)}>{label}</button>)}
-          </nav>
           {(savedFailed || filtersFailed) && <p role="alert">瀏覽器未能儲存變更，請先匯出清單。</p>}
           {removed && <div role="status" className="text-sm">已取消收藏
             <button className="pick-btn ml-2" onClick={()=>{
@@ -404,9 +406,6 @@ export function App() {
             }}
           />
 
-          <p className="text-xs text-[var(--text-muted)]">
-            戶型僅按實用面積估算，實際間隔請以售樓說明書為準。
-          </p>
           <main className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {view === 'plan' && <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
               {floorplanMode !== 'floor' && !originalPlan ? (
@@ -460,7 +459,11 @@ export function App() {
                 announcement={sortAnnouncement}
               />}
             </div>
-          </main></>}
+          </main>
+          <p className="text-xs text-[var(--text-muted)]">
+            戶型僅按實用面積估算，實際間隔請以售樓說明書為準。
+          </p>
+          </>}
 
           <UnitDetailDialog
             showMap={u => {

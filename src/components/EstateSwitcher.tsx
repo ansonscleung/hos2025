@@ -33,13 +33,13 @@ export function EstateSwitcher({
   return (
     <nav
       aria-label="居屋2025屋苑選擇"
-      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3 sm:p-4"
+      className="min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2 xl:flex xl:items-center xl:gap-4"
     >
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2 xl:mb-0 xl:flex-col xl:items-start xl:gap-1 xl:pl-2">
         <div className="flex items-center gap-2">
           <Building2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
           <span className="text-xs font-bold tracking-wide text-[var(--text-muted)]">
-            出售居者有其屋計劃單位 2025 · 全部 5 個新屋苑總覽
+            居屋 2025 · 五苑總覽
           </span>
         </div>
         <span className="text-xs font-semibold">
@@ -52,7 +52,7 @@ export function EstateSwitcher({
       <div
         role="tablist"
         aria-label="選擇屋苑"
-        className="flex gap-2 overflow-x-auto pb-1"
+        className="flex flex-1 gap-2 overflow-x-auto"
       >
         {estates.map((est, idx) => {
           const isSelected = est.slug === activeSlug;
@@ -73,7 +73,7 @@ export function EstateSwitcher({
                   ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
                   : undefined
               }
-              className="flex shrink-0 cursor-pointer flex-col items-start rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-page)] px-3.5 py-2 text-left transition-colors hover:border-[var(--accent)]"
+              className="flex shrink-0 cursor-pointer flex-col items-start rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-page)] px-3 py-1.5 sm:grow text-left transition-colors hover:border-[var(--accent)]"
             >
               <div className="flex w-full items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
