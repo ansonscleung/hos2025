@@ -104,6 +104,7 @@ export function App() {
   const [removed, setRemoved] = useState<{ item: Saved; index: number } | null>(null);
   const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
   const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(null);
+  const [focusMap, setFocusMap] = useState(false);
   const [floorOnly, setFloorOnly] = useState(false);
   const patch = (change: Partial<Filters>) => setFilters(prev => ({ ...prev, ...change }));
   function toggleSaved(u: MergedUnit) {
@@ -414,6 +415,7 @@ export function App() {
                     estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
                     soldOnly={filters.status === 'sold'} filtered={heatFiltered}
                     block={safeActiveBlock} selected={selectedUnitStack} select={selectEstateUnit}
+                    focusMap={focusMap} onFocused={()=>setFocusMap(false)}
                     overview={overview} onList={()=>document.getElementById('matching-units')?.scrollIntoView({block:'start'})}/>
                 </Suspense>
               ) : floorplanMode === 'estate' ? (
@@ -461,6 +463,13 @@ export function App() {
           </main></>}
 
           <UnitDetailDialog
+            showMap={u => {
+              handleSelectEstate(u.slug);
+              setActiveBlock(u.block);
+              setSelectedFloorState(u.floor);
+              setSelectedUnitStack(u.unit);
+              setFocusMap(true);
+            }}
             showPlan={view === 'plan' ? undefined : u => {
               setActiveDialogUnit(null);
               changeView('plan');

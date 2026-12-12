@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import L from 'leaflet';
 import { useEstatePlan, type EstateProps } from './EstatePlan';
 
-export type MapProps = Omit<EstateProps,'northUp'|'toggleNorth'|'expanded'|'toggleExpanded'> & {onList: () => void; overview: boolean};
+export type MapProps = Omit<EstateProps,'northUp'|'toggleNorth'|'expanded'|'toggleExpanded'> & {
+  onList: () => void;
+  overview: boolean;
+  focusMap: boolean;
+  onFocused: () => void;
+};
 
 import { maps } from '../mapProjection';
 function destination(origin: L.LatLng, degrees: number, metres: number) {
@@ -61,6 +66,21 @@ export function UnitLayers({map, ...props}: MapProps & {map: L.Map}) {
     if (!coord?.labelPoint) return;
     map.setView(position(...coord.labelPoint), Math.max(map.getZoom(), 19.5), {animate:false});
   }, [map,position,coord?.labelPoint?.[0],coord?.labelPoint?.[1]]);
+
+  // A detail link can target the same room after the map was panned or the fan hidden.
+  useEffect(() => {
+    if (!props.focusMap || !coord?.labelPoint) return;
+    setFan(true);
+    setHeat(true);
+    map.setView(position(...coord.labelPoint), 20.5, { animate: false });
+    const frame = requestAnimationFrame(() => {
+      const container = map.getContainer();
+      container.focus({preventScroll:true});
+      container.scrollIntoView({block:'center'});
+      props.onFocused();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [map, position, coord, props.focusMap, props.onFocused]);
 
   useEffect(() => {
     const group = L.layerGroup().addTo(map);

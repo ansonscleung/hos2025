@@ -1,13 +1,14 @@
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
 import { unitType } from '../unitType';
-import { Check, Compass, Link2, X } from 'lucide-react';
+import { Check, Compass, Link2, MapPin, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { EstateSlug, MergedUnit } from '../types';
 
 interface UnitDetailDialogProps {
   estateSlug: EstateSlug;
   showPlan?: (unit: MergedUnit) => void;
+  showMap: (unit: MergedUnit) => void;
   saved: Set<string>;
   toggle: (unit: MergedUnit) => void;
   estateName: string;
@@ -26,7 +27,7 @@ function calcMonthlyMortgage(loanAmount: number, annualRate: number, years: numb
 
 export function UnitDetailDialog({
   estateSlug,
-  showPlan, saved, toggle,
+  showPlan, showMap, saved, toggle,
   estateName,
   unit,
   sameStackUnits,
@@ -221,9 +222,12 @@ export function UnitDetailDialog({
 
           {/* Orientation & View */}
           <div className="mt-4 rounded-lg border border-[var(--border-subtle)] p-3 text-sm">
-            <div className="flex items-center gap-1.5 font-semibold">
+            <div className="flex flex-wrap items-center gap-1.5 font-semibold">
               <Compass className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
               <span>座向與位置（依官方平面圖分析）</span>
+              <button type="button" className="pick-btn ml-auto" onClick={() => showMap(unit)}>
+                <MapPin size={14} aria-hidden="true"/>喺地圖查看
+              </button>
             </div>
             <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
