@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { EstateSwitcher } from './components/EstateSwitcher';
 import { FilterBar } from './components/FilterBar';
@@ -5,16 +6,14 @@ import { HeaderStats } from './components/HeaderStats';
 import { InteractiveFloorplan } from './components/InteractiveFloorplan';
 import { UnitDetailDialog } from './components/UnitDetailDialog';
 import { UnitTable } from './components/UnitTable';
-import { useEstateData } from './hooks/useEstateData';
+import { useCatalogue, useEstateData } from './hooks/useEstateData';
 import type {
-  AreaCategory,
   BlockId,
   EstateSlug,
   FloorplanMode,
   MergedUnit,
   SortColumn,
   SortDirection,
-  StatusFilter,
 } from './types';
 
 const VALID_SLUGS = new Set<EstateSlug>([
@@ -62,13 +61,11 @@ function getInitialUrlParams(): {
 
 const zhCollator = new Intl.Collator('zh-HK', { numeric: true, sensitivity: 'base' });
 
-function matchesAreaCategory(sqft: number, cat: AreaCategory): boolean {
-  if (cat === 'all') return true;
-  if (cat === 'small') return sqft < 300;
-  if (cat === 'oneBed') return sqft >= 300 && sqft <= 410;
-  if (cat === 'twoBed') return sqft > 410 && sqft <= 480;
-  return sqft > 480;
-}
+import { defaults, keyOf, makeFilter, queryBlock, useLocal, type Filters, type Saved, type View } from './selection';
+import { Shortlist } from './components/Shortlist';
+import { EstatePlan } from './components/EstatePlan';
+
+const LocationMap = lazy(() => import('./components/LocationMap'));
 
 export function App() {
   const initialParams = useMemo(() => getInitialUrlParams(), []);
@@ -89,18 +86,44 @@ export function App() {
   } = useEstateData(activeEstateSlug);
 
   const [activeBlock, setActiveBlock] = useState<BlockId>(initialParams.block);
-  const [floorplanMode, setFloorplanMode] = useState<FloorplanMode>('floor');
+  const [floorplanMode, setFloorplanMode] = useState<FloorplanMode>('estate');
+  const [originalPlan, setOriginalPlan] = useState(false);
+  const overview = floorplanMode === 'estate';
+
   const [northUp, setNorthUp] = useState(false);
   const [floorplanExpanded, setFloorplanExpanded] = useState(false);
   const [selectedFloorState, setSelectedFloorState] = useState<number>(initialParams.floor);
   const [pendingDeepLink, setPendingDeepLink] = useState<DeepLinkTarget | null>(
     initialParams.deepLink,
   );
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('available');
-  const [areaCategory, setAreaCategory] = useState<AreaCategory>('all');
-  const [maxPriceWan, setMaxPriceWan] = useState('');
+  const [view, setView] = useState<View>('plan');
+
+  const catalogue = useCatalogue(estatesIndex, view !== 'plan');
+  const [filters, setFilters, filtersFailed] = useLocal('hos2025.filters.v1', defaults);
+  const [saved, setSaved, savedFailed] = useLocal<Saved[]>('hos2025.saved.v1', []);
+  const [removed, setRemoved] = useState<{ item: Saved; index: number } | null>(null);
+  const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
   const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [floorOnly, setFloorOnly] = useState(false);
+  const patch = (change: Partial<Filters>) => setFilters(prev => ({ ...prev, ...change }));
+  function toggleSaved(u: MergedUnit) {
+    const key = keyOf(u);
+    const index = saved.findIndex(s => s.key === key);
+    if (index < 0) {
+      setSaved([...saved, { key, category: '首選', note: '' }]);
+      setRemoved(null);
+    } else {
+      setRemoved({ item: saved[index], index });
+      setSaved(saved.filter(s => s.key !== key));
+    }
+  }
+  function changeView(next: View) {
+    setView(next);
+    const requestedBlock = queryBlock(filters.query);
+    if (next === 'plan' && requestedBlock) setActiveBlock(requestedBlock);
+    setSelectedUnitStack(null);
+    setFloorOnly(false);
+  }
   const [sortColumn, setSortColumn] = useState<SortColumn>('floor');
   const [sortDirection, setSortDirection] = useState<SortDirection>('descending');
   const [sortAnnouncement, setSortAnnouncement] = useState('');
@@ -167,10 +190,12 @@ export function App() {
   }, [pendingDeepLink, estateLoading, activeEstateSlug, unitsByKey]);
 
   function handleOpenUnit(u: MergedUnit) {
-    setActiveBlock(u.block);
-    setSelectedFloorState(u.floor);
+    if (view === 'plan') {
+      setActiveBlock(u.block);
+      setSelectedFloorState(u.floor);
+    }
     setActiveDialogUnit(u);
-    syncUrl(activeEstateSlug, u);
+    syncUrl(u.slug, u);
   }
 
   function handleCloseUnit() {
@@ -180,37 +205,49 @@ export function App() {
 
   function handleSelectEstate(slug: EstateSlug) {
     setPendingDeepLink(null);
+    changeView('plan');
     setActiveEstateSlug(slug);
-    setActiveBlock('A');
+    setFloorplanMode('estate');
+    setOriginalPlan(false);
+    setActiveBlock(queryBlock(filters.query) ?? 'A');
+    const meta = estatesIndex?.estates.find(e => e.slug === slug);
+    if (meta?.totalAvailable === 0 && filters.status === 'available') patch({status: 'all'});
     setSelectedUnitStack(null);
     setActiveDialogUnit(null);
-    const meta = estatesIndex?.estates.find((e) => e.slug === slug);
-    if (meta && meta.totalAvailable === 0) {
-      setStatusFilter('all');
-    } else if (meta && meta.totalAvailable > 0 && statusFilter === 'all') {
-      setStatusFilter('available');
-    }
     syncUrl(slug, null);
   }
 
+  const source = view === 'plan' ? mergedUnits : catalogue.units ?? [];
+  const matches = useMemo(() => makeFilter(filters), [filters]);
+  const restrictFloor = floorOnly && view === 'plan' && floorplanMode === 'floor';
+  const planMatches = useMemo(() => new Set(mergedUnits.filter(u => matches(u) &&
+    (filters.status === 'all' || u.status === filters.status) &&
+    (!restrictFloor || u.floor === selectedFloor)).map(u => u.id)),
+    [mergedUnits, matches, filters.status, restrictFloor, selectedFloor]);
+  const heatFiltered = filters.status === 'sold' || Object.keys(defaults).some(k =>
+    k !== 'status' && k !== 'estates' && Boolean(filters[k as keyof Filters]));
+  const displayStacks = useMemo(() => {
+    if (!heatFiltered) return stackSummaryByBlock;
+    const result: typeof stackSummaryByBlock = {};
+    for (const [id, stacks] of Object.entries(stackSummaryByBlock)) {
+      result[id] = new Map(Array.from(stacks, ([n, stack]) => [n, {...stack, available: 0}]));
+    }
+    for (const u of mergedUnits) {
+      if (u.status !== (filters.status === 'sold' ? 'sold' : 'available') || !planMatches.has(u.id)) continue;
+      const stack = result[u.block].get(u.unit)!;
+      if (!stack.available || stack.minPrice > u.price) stack.minPrice = u.price;
+      stack.available++;
+    }
+    return result;
+  }, [heatFiltered, stackSummaryByBlock, mergedUnits, planMatches, filters.status]);
+
   const filteredAndSortedUnits = useMemo(() => {
-    const maxPrice = maxPriceWan.trim() ? Number(maxPriceWan) * 10000 : null;
-    const q = searchQuery.trim().toLowerCase();
-
-    const filtered = mergedUnits.filter((u) => {
-      if (u.block !== safeActiveBlock) return false;
-      if (statusFilter !== 'all' && u.status !== statusFilter) return false;
-      if (!matchesAreaCategory(u.areaSqft, areaCategory)) return false;
-      if (maxPrice !== null && !Number.isNaN(maxPrice) && u.price > maxPrice) return false;
-      if (selectedUnitStack !== null && u.unit !== selectedUnitStack) return false;
-
-      if (q) {
-        const label = `${u.block}座 ${u.floor}樓 ${u.unit}室 ${u.floor}f ${u.unit}`.toLowerCase();
-        if (!label.includes(q)) return false;
-      }
-      return true;
-    });
-
+    if (view === 'saved') return [];
+    const filtered = source.filter(u => view === 'plan'
+      ? (overview || u.block === safeActiveBlock) && planMatches.has(u.id) &&
+        (selectedUnitStack === null || (u.block === safeActiveBlock && selectedUnitStack === u.unit))
+      : (!filters.estates.length || filters.estates.includes(u.slug)) && matches(u) &&
+        (filters.status === 'all' || u.status === filters.status));
     const factor = sortDirection === 'ascending' ? 1 : -1;
     return [...filtered].sort((a, b) => {
       let cmp = 0;
@@ -222,30 +259,32 @@ export function App() {
       if (cmp !== 0) return cmp * factor;
       return b.floor - a.floor || a.unit - b.unit;
     });
-  }, [
-    mergedUnits,
-    safeActiveBlock,
-    statusFilter,
-    areaCategory,
-    maxPriceWan,
-    selectedUnitStack,
-    searchQuery,
-    sortColumn,
-    sortDirection,
-  ]);
+  }, [source, view, filters, matches, overview, safeActiveBlock, selectedUnitStack, planMatches, sortColumn, sortDirection]);
 
   const sameStackUnits = useMemo(() => {
     if (!activeDialogUnit) return [];
-    return mergedUnits
+    return source
       .filter(
-        (u) => u.block === activeDialogUnit.block && u.unit === activeDialogUnit.unit,
+        (u) => u.slug === activeDialogUnit.slug && u.block === activeDialogUnit.block && u.unit === activeDialogUnit.unit,
       )
       .sort((a, b) => b.floor - a.floor);
-  }, [mergedUnits, activeDialogUnit]);
+  }, [source, activeDialogUnit]);
+
+  function selectEstateUnit(block: BlockId, unit: number) {
+    setActiveBlock(block);
+    setSelectedUnitStack(block === safeActiveBlock && unit === selectedUnitStack ? null : unit);
+  }
 
   function handleSelectBlock(block: BlockId) {
-    setActiveBlock(block);
+    setOriginalPlan(false);
     setSelectedUnitStack(null);
+    if (block === 'estate') {
+      setFloorplanMode('estate');
+      return;
+    }
+    if (overview) setFloorplanMode('heatmap');
+    setActiveBlock(block);
+    if (queryBlock(filters.query)) patch({query: ''});
   }
 
   function handleSort(col: SortColumn) {
@@ -302,14 +341,48 @@ export function App() {
         </div>
       ) : (
         <>
-          <HeaderStats
+          <nav className="flex flex-wrap gap-2" aria-label="檢視模式">
+            {([['plan','平面圖'],['search','跨屋苑搜尋'],['saved','我的收藏 · ' + saved.length]] as const).map(([id,label]) =>
+              <button key={id} className="pick-btn" aria-pressed={view===id} onClick={()=>changeView(id)}>{label}</button>)}
+          </nav>
+          {(savedFailed || filtersFailed) && <p role="alert">瀏覽器未能儲存變更，請先匯出清單。</p>}
+          {removed && <div role="status" className="text-sm">已取消收藏
+            <button className="pick-btn ml-2" onClick={()=>{
+              const next = saved.slice();
+              next.splice(removed.index,0,removed.item);
+              setSaved(next);
+              setRemoved(null);
+            }}>復原</button>
+          </div>}
+          {view === 'plan' && <HeaderStats
             estateMeta={activeEstateMeta}
             unitsData={unitsData}
             statusData={statusData}
             isPlaceholderFloorplan={floorplanCoords.isPlaceholder}
-          />
+          />}
+          {view !== 'plan' && !catalogue.units && (catalogue.error
+            ? <button className="pick-btn" onClick={catalogue.retry}>未能載入全部屋苑，按此重試</button>
+            : <p role="status">正在載入五個屋苑…</p>)}
+          {view === 'saved' && catalogue.units && <Shortlist units={catalogue.units} saved={saved} update={setSaved} open={handleOpenUnit} toggle={toggleSaved}/>}
+          {view !== 'saved' && <>
+          {view === 'search' && <section className="pick-panel flex flex-wrap items-center gap-2">
+            <strong className="mr-2 text-sm">選擇屋苑（可多選）</strong>
+            <button className="pick-btn" aria-pressed={!filters.estates.length} onClick={()=>patch({estates:[]})}>全部屋苑</button>
+            {estatesIndex?.estates.map(e => {
+              const checked = filters.estates.includes(e.slug);
+              return <button className="pick-btn" key={e.slug} aria-pressed={checked}
+                onClick={()=>patch({estates:checked ? filters.estates.filter(id=>id!==e.slug) : [...filters.estates,e.slug]})}>
+                {e.name}</button>;
+            })}
+            <span className="text-xs text-[var(--text-muted)]">更新於 {estatesIndex?.lastUpdatedText}</span>
+          </section>}
 
           <FilterBar
+            originalPlan={originalPlan} toggleOriginal={()=>setOriginalPlan(v=>!v)}
+            cross={view === 'search'}
+            filters={filters} patch={patch}
+            floorOnly={restrictFloor} setFloorOnly={setFloorOnly}
+            reset={()=>{setFilters(defaults);setSelectedUnitStack(null);setFloorOnly(false);}}
             blocks={estateBlocks}
             activeBlock={safeActiveBlock}
             onSelectBlock={handleSelectBlock}
@@ -320,21 +393,38 @@ export function App() {
             availableFloors={availableFloors}
             floorVariants={floorplanCoords.blocks[safeActiveBlock]?.floorVariants}
             onChangeFloor={setSelectedFloorState}
-            statusFilter={statusFilter}
-            onChangeStatusFilter={setStatusFilter}
-            areaCategory={areaCategory}
-            onChangeAreaCategory={setAreaCategory}
-            maxPriceWan={maxPriceWan}
-            onChangeMaxPriceWan={setMaxPriceWan}
             selectedUnitStack={selectedUnitStack}
             onClearUnitStack={() => setSelectedUnitStack(null)}
-            searchQuery={searchQuery}
-            onChangeSearchQuery={setSearchQuery}
+            onChangeSearchQuery={query=>{
+              patch({query});
+              setSelectedUnitStack(null);
+              const id = queryBlock(query);
+              if (view === 'plan' && id && estateBlocks.includes(id)) setActiveBlock(id);
+            }}
           />
 
+          <p className="text-xs text-[var(--text-muted)]">
+            戶型僅按實用面積估算，實際間隔請以售樓說明書為準。
+          </p>
           <main className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
-              {floorplanCoords.blocks[safeActiveBlock] && (
+            {view === 'plan' && <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
+              {floorplanMode !== 'floor' && !originalPlan ? (
+                <Suspense fallback={<p role="status">正在載入互動熱圖…</p>}>
+                  <LocationMap key={activeEstateSlug + (overview ? 'estate' : safeActiveBlock)}
+                    estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
+                    soldOnly={filters.status === 'sold'} filtered={heatFiltered}
+                    block={safeActiveBlock} selected={selectedUnitStack} select={selectEstateUnit}
+                    overview={overview} onList={()=>document.getElementById('matching-units')?.scrollIntoView({block:'start'})}/>
+                </Suspense>
+              ) : floorplanMode === 'estate' ? (
+                <EstatePlan key={activeEstateSlug} estate={activeEstateMeta}
+                  expanded={floorplanExpanded} toggleExpanded={() => setFloorplanExpanded(v => !v)}
+                  coords={floorplanCoords} stacks={displayStacks} soldOnly={filters.status === 'sold'} filtered={heatFiltered}
+                  northUp={northUp} toggleNorth={() => setNorthUp(v => !v)}
+                  block={safeActiveBlock} selected={selectedUnitStack}
+                  select={selectEstateUnit}
+                />
+              ) : floorplanCoords.blocks[safeActiveBlock] && (
                 <InteractiveFloorplan
                   estateSlug={activeEstateSlug}
                   estateName={unitsData.estate}
@@ -347,16 +437,18 @@ export function App() {
                   onToggleExpanded={() => setFloorplanExpanded((v) => !v)}
                   selectedFloor={selectedFloor}
                   unitsByKey={unitsByKey}
-                  stackSummary={stackSummaryByBlock[safeActiveBlock] ?? new Map()}
+                  soldOnly={filters.status === 'sold'} filtered={heatFiltered} matching={planMatches} saved={savedKeys}
+                  stackSummary={displayStacks[safeActiveBlock] ?? new Map()}
                   selectedUnitStack={selectedUnitStack}
                   onSelectUnit={handleOpenUnit}
                   onToggleUnitStack={handleToggleUnitStack}
                 />
               )}
-            </div>
+            </div>}
 
-            <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-5 xl:col-span-4'}>
-              <UnitTable
+            <div id="matching-units" className={view === 'search' || floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-5 xl:col-span-4'}>
+              {(view === 'plan' || catalogue.units) && <UnitTable
+                cross={view === 'search'} allBlocks={overview} saved={savedKeys} toggle={toggleSaved}
                 estateName={unitsData.estate}
                 units={filteredAndSortedUnits}
                 sortColumn={sortColumn}
@@ -364,13 +456,26 @@ export function App() {
                 onSort={handleSort}
                 onSelectUnit={handleOpenUnit}
                 announcement={sortAnnouncement}
-              />
+              />}
             </div>
-          </main>
+          </main></>}
 
           <UnitDetailDialog
-            estateSlug={activeEstateSlug}
-            estateName={unitsData.estate}
+            showPlan={view === 'plan' ? undefined : u => {
+              setActiveDialogUnit(null);
+              changeView('plan');
+              setActiveEstateSlug(u.slug);
+              setActiveBlock(u.block);
+              setSelectedFloorState(u.floor);
+              setFloorplanMode('floor');
+              setSelectedUnitStack(u.unit);
+              setFloorOnly(true);
+              patch({status:u.status, query:''});
+              syncUrl(u.slug, null);
+            }}
+            toggle={toggleSaved} saved={savedKeys}
+            estateSlug={activeDialogUnit?.slug ?? activeEstateSlug}
+            estateName={activeDialogUnit?.estate ?? unitsData.estate}
             unit={activeDialogUnit}
             sameStackUnits={sameStackUnits}
             onClose={handleCloseUnit}

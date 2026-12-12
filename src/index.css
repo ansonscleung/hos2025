@@ -365,3 +365,64 @@ th[aria-sort="descending"] .sort-indicator::after {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.pick-panel {
+  padding: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .75rem;
+  background: var(--surface-card);
+}
+.pick-input, .pick-btn {
+  border: 1px solid var(--border-subtle);
+  border-radius: .5rem;
+  background: var(--surface-page);
+  padding: .4rem .55rem;
+  font-size: .75rem;
+  line-height: 1.15rem;
+}
+.pick-btn {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: .35rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pick-btn:hover, .pick-btn[aria-pressed=true] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pick-btn:disabled { opacity: .4; cursor: default; }
+.unit-table .pick-btn { padding: .25rem; margin-right: .25rem; }
+.plan-mode {
+  @apply inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors;
+  color: var(--text-muted);
+}
+.plan-mode[aria-pressed=true] {
+  @apply shadow-xs;
+  color: var(--accent);
+  background: var(--surface-card);
+}
+.leaflet-pane .estate-lines {
+  opacity: .76;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.leaflet-layout-pane { mix-blend-mode: multiply; pointer-events: none; }
+.leaflet-tooltip.estate-number {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  pointer-events: none;
+}
+.estate-number span {
+  display: block;
+  background: #fffffff5;
+  color: #0f172a;
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 0 2px;
+  font: bold 10px/13px system-ui;
+}

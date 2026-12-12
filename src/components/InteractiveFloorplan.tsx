@@ -1,4 +1,5 @@
-import { Compass, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
+import { keyOf } from '../selection';
+import { Eye, EyeOff, ExternalLink, Compass, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type {
@@ -10,24 +11,37 @@ import type {
 
 const ZOOM_STEPS = [1, 1.5, 2, 2.5, 3];
 
-interface InteractiveFloorplanProps {
+type InteractiveFloorplanProps = ({
+  mode: Exclude<FloorplanMode, 'estate'>;
+  selectedFloor: number;
+  unitsByKey: Map<string, MergedUnit>;
+  onSelectUnit: (unit: MergedUnit) => void;
+} | {
+  mode: 'estate';
+  selectedFloor?: never;
+  unitsByKey?: never;
+  onSelectUnit?: never;
+}) & {
   estateSlug: string;
   estateName: string;
   block: BlockId;
   config: BlockFloorplanConfig;
-  mode: FloorplanMode;
+  soldOnly?: boolean;
+  filtered?: boolean;
+  matching?: Set<string>;
+  saved?: Set<string>;
+  overview?: { targets: { block: string; unit: number }[]; brochure: string };
   northUp: boolean;
   onToggleNorthUp: () => void;
   expanded: boolean;
   onToggleExpanded: () => void;
-  selectedFloor: number;
-  unitsByKey: Map<string, MergedUnit>;
+
   stackSummary: Map<
     number,
     { available: number; total: number; minPrice: number; areaSqft: number }
   >;
   selectedUnitStack: number | null;
-  onSelectUnit: (unit: MergedUnit) => void;
+
   onToggleUnitStack: (unitNum: number) => void;
 }
 
@@ -39,6 +53,8 @@ function centroid(points: [number, number][]): [number, number] {
 }
 
 export function InteractiveFloorplan({
+  soldOnly, filtered, matching, saved,
+  overview,
   estateSlug,
   estateName,
   block,
@@ -67,7 +83,11 @@ export function InteractiveFloorplan({
   }>({ active: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0 });
   const didDragRef = useRef(false);
 
-  const zoom = ZOOM_STEPS[zoomIndex];
+  const [showHeat, setShowHeat] = useState(true);
+  const steps = overview ? [...ZOOM_STEPS, 3.5, 4] : ZOOM_STEPS;
+  const zoom = steps[zoomIndex];
+  const measure = soldOnly ? '已售' : '剩餘';
+  const planName = estateName + (overview ? '屋苑總圖' : block + '座');
   const base = import.meta.env.BASE_URL;
 
   const activeVariant =
@@ -113,9 +133,26 @@ export function InteractiveFloorplan({
   const vbY = activeHeight / 2 - rotH / 2;
 
   const unitEntries = Object.entries(activeUnits);
+  // Fit the rotated residential footprint, excluding the brochure margins.
+  let viewBox = [vbX, vbY, rotW, rotH];
+  if (overview && unitEntries.length) {
+    const theta = rotDeg * Math.PI / 180;
+    const xs: number[] = [], ys: number[] = [];
+    for (const [, coord] of unitEntries) {
+      const [x,y] = coord.labelPoint ?? centroid(coord.points);
+      const dx = x - activeWidth/2, dy = y - activeHeight/2;
+      xs.push(activeWidth/2 + dx*Math.cos(theta) - dy*Math.sin(theta));
+      ys.push(activeHeight/2 + dx*Math.sin(theta) + dy*Math.cos(theta));
+    }
+    const left = Math.min(...xs)-210, top = Math.min(...ys)-210;
+    viewBox = [left, top, Math.max(...xs)+210-left, Math.max(...ys)+210-top];
+  }
   const dense = unitEntries.length > 24;
   // Scale SVG pill & font sizes relative to the image coordinate space so labels fit both 900px and 1600px images
   const scaleRef = Math.max(activeWidth, activeHeight) / 1400;
+  // Keep badges inside the nearest neighbouring stack, even after rotation.
+  const compact = overview && zoom < 2 && !expanded;
+  const badgeSize = estateSlug === 'ying-fai' || estateSlug === 'long-fung' ? 46 : 53;
   const titleFontSize = Math.round((dense ? 15 : 18) * scaleRef);
   const subFontSize = Math.round((dense ? 12 : 14) * scaleRef);
   const pillW = Math.round((dense ? 64 : 74) * scaleRef);
@@ -123,8 +160,9 @@ export function InteractiveFloorplan({
   const titleOffset = Math.round((dense ? 8 : 9) * scaleRef);
   const subOffset = Math.round((dense ? 9 : 11) * scaleRef);
 
+  const hoveredTarget = hoveredUnitNum === null ? undefined : overview?.targets[hoveredUnitNum];
   const hoveredUnitRecord =
-    hoveredUnitNum !== null ? unitsByKey.get(`${block}-${selectedFloor}-${hoveredUnitNum}`) : undefined;
+    hoveredUnitNum !== null ? unitsByKey?.get(`${block}-${selectedFloor}-${hoveredUnitNum}`) : undefined;
   const hoveredCoord =
     hoveredUnitNum !== null ? activeUnits[String(hoveredUnitNum)] : undefined;
   const hoveredStack =
@@ -167,19 +205,19 @@ export function InteractiveFloorplan({
 
   return (
     <section
-      aria-label={`${estateName}${block}座互動平面圖`}
+      aria-label={`${planName}互動平面圖`}
       className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-bold">
-            {estateName} {block}座
-            {mode === 'floor' ? ` ${selectedFloor} 樓平面圖` : ' 各室剩餘單位熱圖'}
+            {estateName} {overview ? '屋苑總圖 ·' : block + '座'}
+            {mode === 'floor' ? ` ${selectedFloor} 樓平面圖` :  ` 各室${measure}單位熱圖`}
           </h2>
           <p className="text-xs text-[var(--text-muted)]">
-            {mode === 'floor'
+            {overview ? `點擊室號可切換座數並篩選明細表。數字為${measure}伙數，放大至 200% 可見座號、室號及${measure}／總伙數。` : mode === 'floor'
               ? '點擊平面圖任何單位可查看售價、首期及同室其他樓層；「—」表示不屬今期居屋2025價單。'
-              : '點擊任何室號可篩選下方明細表；顏色越深代表該室尚餘可選樓層越多。'}
+              : `點擊室號可篩選明細表。顏色越深代表該室${measure}比例越高。`}
           </p>
           {mode === 'floor' && activeVariant && (
             <p className="mt-1 inline-flex items-center rounded-md border border-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]" style={{ backgroundColor: 'var(--accent-soft)' }}>
@@ -194,6 +232,13 @@ export function InteractiveFloorplan({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          {overview && (
+            <button type="button" aria-pressed={showHeat} onClick={() => setShowHeat(v => !v)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]">
+              {showHeat ? <EyeOff size={14} /> : <Eye size={14} />}
+              {showHeat ? '隱藏熱圖' : '顯示熱圖'}
+            </button>
+          )}
           {/* Zoom Controls */}
           <div
             role="group"
@@ -220,8 +265,8 @@ export function InteractiveFloorplan({
             </button>
             <button
               type="button"
-              onClick={() => setZoomIndex((i) => Math.min(ZOOM_STEPS.length - 1, i + 1))}
-              disabled={zoomIndex === ZOOM_STEPS.length - 1}
+              onClick={() => setZoomIndex((i) => Math.min(steps.length - 1, i + 1))}
+              disabled={zoomIndex === steps.length - 1}
               aria-label="放大平面圖"
               title="放大"
               className="cursor-pointer rounded-r-lg px-2 py-1.5 hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
@@ -301,13 +346,17 @@ export function InteractiveFloorplan({
             <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-emerald-700 bg-emerald-500/35 text-[10px] font-bold text-emerald-900 dark:text-emerald-200">
               ✓
             </span>
-            未售可選
+            符合條件的未售單位
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-slate-500 bg-slate-400/35 text-[10px] font-bold">
               ✕
             </span>
             已售出（斜線）
+          </span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded border border-amber-700 bg-amber-500/25"/>未售但不符條件</span>
+          <span className="inline-flex items-center gap-1.5">
+            ★ 已收藏
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-dashed border-slate-400 text-[10px]">
@@ -318,18 +367,23 @@ export function InteractiveFloorplan({
         </div>
       ) : (
         <div className="mb-3 flex flex-wrap gap-3 text-xs">
+          {showHeat && <>
+          {filtered && <strong>符合篩選的{measure}伙數／原有總伙數</strong>}
           <span className="inline-flex items-center gap-1.5">
             <span className="h-3.5 w-3.5 rounded border border-emerald-700 bg-emerald-500/60" />
-            剩餘 ≥ 40%
+            {measure} ≥ 40%
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-3.5 w-3.5 rounded border border-teal-700 bg-teal-500/30" />
-            剩餘 1%–39%
+            {measure} 1%–39%
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-3.5 w-3.5 rounded border border-slate-500 bg-slate-400/35" />
-            全座售罄 (0)
+            {filtered ? `沒有符合條件的${measure}單位 (0)` : '該室售罄 (0)'}
           </span>
+          </>}
+          {overview && <a className="ml-auto inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+            href={overview.brochure} target="_blank" rel="noreferrer">樓書原頁 <ExternalLink size={13} /></a>}
         </div>
       )}
 
@@ -346,16 +400,23 @@ export function InteractiveFloorplan({
         }`}
       >
         <svg
-          viewBox={`${vbX} ${vbY} ${rotW} ${rotH}`}
+          viewBox={viewBox.join(" ")}
           style={{
             width: `${Math.round(zoom * 100)}%`,
             minWidth: `${Math.round(zoom * 100)}%`,
           }}
           className="block h-auto select-none"
-          role="img"
-          aria-label={`${estateName}${block}座互動單位分佈圖${rotDeg !== 0 ? '（向上為北）' : ''}`}
+          role={overview ? "group" : "img"}
+          aria-label={`${planName}互動單位分佈圖${rotDeg !== 0 ? '（向上為北）' : ''}`}
         >
           <defs>
+            {/* Exclude coloured brochure headers and footers exposed by rotation. */}
+            {overview && (
+              <clipPath id={`layout-crop-${estateSlug}`}>
+                <rect x={0} y={estateSlug === 'wui-hei' || estateSlug === 'ying-fai' ? 0 : 468}
+                  width={activeWidth} height={estateSlug === 'wui-hei' || estateSlug === 'ying-fai' ? 3120 : 2652} />
+              </clipPath>
+            )}
             <pattern
               id={`sold-hatch-${estateSlug}-${block}`}
               width="12"
@@ -374,13 +435,14 @@ export function InteractiveFloorplan({
           >
             <image
               href={`${base}${activeImage}`}
+              clipPath={overview ? `url(#layout-crop-${estateSlug})` : undefined}
               x={0}
               y={0}
               width={activeWidth}
               height={activeHeight}
             />
 
-            {unitEntries.map(([unitKey, coord]) => {
+            {showHeat && unitEntries.map(([unitKey, coord]) => {
               if (!coord.points || coord.points.length < 3) return null;
               const unitNum = Number(unitKey);
               if (mode === 'floor' && removedOnFloor.has(unitNum)) return null;
@@ -415,17 +477,26 @@ export function InteractiveFloorplan({
                   pillBorder = '#64748b';
                 }
 
+                const favorite = unitRec && saved?.has(keyOf(unitRec));
+                const excluded = unitRec && matching && !matching.has(unitRec.id);
+                if (excluded && isAvail) {
+                  fill = 'rgba(245,158,11,.25)';
+                  stroke = pillBorder = '#b45309';
+                  pillBg = '#fffbeb';
+                }
+                if (favorite) pillBorder = '#2563eb';
                 const hasSub = Boolean(unitRec);
                 const boxH = hasSub ? pillH : Math.round(pillH * 0.68);
 
                 return (
                   <g
+                    opacity={excluded && isSold && !isHovered ? .42 : 1}
                     key={unitKey}
                     tabIndex={0}
                     role="button"
                     aria-label={
                       unitRec
-                        ? `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(1)} 萬，${isAvail ? '未售' : '已售'}`
+                        ? `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(2)} 萬，${isAvail ? '未售' : '已售'}`
                         : `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，非居屋2025單位`
                     }
                     onMouseEnter={() => setHoveredUnitNum(unitNum)}
@@ -474,7 +545,7 @@ export function InteractiveFloorplan({
                         fontWeight="800"
                         fill={isAvail ? '#064e3b' : '#334155'}
                       >
-                        {unitNum}室 {isAvail ? '✓' : isSold ? '✕' : '—'}
+                        {favorite && '★'}{unitNum}室 {isAvail ? excluded ? '–' : '✓' : isSold ? '✕' : '—'}
                       </text>
                       {unitRec && (
                         <text
@@ -482,11 +553,11 @@ export function InteractiveFloorplan({
                           y={cy + subOffset}
                           textAnchor="middle"
                           dominantBaseline="central"
-                          fontSize={subFontSize}
+                          fontSize={subFontSize * .86}
                           fontWeight="700"
                           fill={isAvail ? '#065f46' : '#475569'}
                         >
-                          ${Math.round(unitRec.price / 10000)}萬
+                          ${(unitRec.price / 10000).toFixed(2)}萬
                         </text>
                       )}
                     </g>
@@ -495,6 +566,10 @@ export function InteractiveFloorplan({
               }
 
               // Heatmap mode
+              const target = overview?.targets[unitNum];
+              const countOnly = compact && !isHovered && !isStackSelected;
+              const badgeWidth = overview ? badgeSize : pillW;
+              const badgeHeight = overview ? badgeSize * (countOnly ? .76 : .94) : pillH;
               const stack = stackSummary.get(unitNum);
               const avail = stack?.available ?? 0;
               const total = stack?.total ?? 0;
@@ -518,7 +593,8 @@ export function InteractiveFloorplan({
                   key={unitKey}
                   tabIndex={0}
                   role="button"
-                  aria-label={`${estateName} ${block}座 ${unitNum}室，尚餘 ${avail} / ${total} 伙，點擊篩選`}
+                  aria-pressed={isStackSelected}
+                  aria-label={`${estateName} ${target?.block ?? block}座 ${target?.unit ?? unitNum}室，${measure} ${avail} / ${total} 伙，點擊篩選`}
                   onMouseEnter={() => setHoveredUnitNum(unitNum)}
                   onMouseLeave={() => setHoveredUnitNum(null)}
                   onFocus={() => setHoveredUnitNum(unitNum)}
@@ -540,10 +616,10 @@ export function InteractiveFloorplan({
                   />
                   <g transform={badgeTransform}>
                     <rect
-                      x={cx - pillW / 2}
-                      y={cy - pillH / 2}
-                      width={pillW}
-                      height={pillH}
+                      x={cx - badgeWidth / 2}
+                      y={cy - badgeHeight / 2}
+                      width={badgeWidth}
+                      height={badgeHeight}
                       rx={6}
                       fill={pillBg}
                       stroke={isStackSelected ? '#dc2626' : stroke}
@@ -551,26 +627,26 @@ export function InteractiveFloorplan({
                     />
                     <text
                       x={cx}
-                      y={cy - titleOffset}
+                      y={countOnly ? cy : cy - (overview ? badgeSize * .19 : titleOffset)}
                       textAnchor="middle"
                       dominantBaseline="central"
-                      fontSize={titleFontSize}
+                      fontSize={overview ? badgeSize * (countOnly ? .62 : .35) : titleFontSize}
                       fontWeight="800"
                       fill="#0f172a"
                     >
-                      {unitNum}室
+                      {countOnly ? avail : target ? target.block + target.unit : unitNum + '室'}
                     </text>
-                    <text
+                    {!countOnly && <text
                       x={cx}
-                      y={cy + subOffset}
+                      y={cy + (overview ? badgeSize * .2 : subOffset)}
                       textAnchor="middle"
                       dominantBaseline="central"
-                      fontSize={subFontSize}
+                      fontSize={overview ? badgeSize * .29 : subFontSize}
                       fontWeight="700"
                       fill={avail > 0 ? '#065f46' : '#475569'}
                     >
-                      餘 {avail}/{total}
-                    </text>
+                      {!overview && (soldOnly ? '售 ' : '餘 ')}{avail}/{total}
+                    </text>}
                   </g>
                 </g>
               );
@@ -584,8 +660,8 @@ export function InteractiveFloorplan({
         {hoveredUnitNum !== null ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold">
-              {estateName} {block}座 {mode === 'floor' ? `${selectedFloor}樓 ` : ''}
-              {hoveredUnitNum}室
+              {estateName} {hoveredTarget?.block ?? block}座 {mode === 'floor' ? `${selectedFloor}樓 ` : ''}
+              {hoveredTarget?.unit ?? hoveredUnitNum}室
               {hoveredCoord?.windowDir && hoveredCoord?.positionDir
                 ? `（窗向${hoveredCoord.windowDir} · 大廈${hoveredCoord.positionDir}面）`
                 : hoveredCoord?.orientation
@@ -603,8 +679,8 @@ export function InteractiveFloorplan({
               )
             ) : hoveredStack ? (
               <span>
-                {hoveredStack.areaSqft} 呎 · 尚餘 {hoveredStack.available}/{hoveredStack.total} 伙 ·
-                最低 HK${hoveredStack.minPrice.toLocaleString()}
+                {hoveredStack.areaSqft} 呎 · {measure} {hoveredStack.available}/{hoveredStack.total} 伙 ·
+                {(!filtered || hoveredStack.available > 0) && ('最低 HK$' + hoveredStack.minPrice.toLocaleString())}
               </span>
             ) : null}
             {hoveredCoord?.viewNote && (
@@ -613,7 +689,7 @@ export function InteractiveFloorplan({
           </div>
         ) : (
           <span className="text-[var(--text-muted)]">
-            {zoom > 1
+            {!showHeat ? '目前顯示樓書原圖，按「顯示熱圖」查看各室統計。' : zoom > 1
               ? '已放大顯示：可用滑鼠拖曳或觸控捲動平移平面圖，點按「100%」可重設縮放。'
               : '將游標移到或聚焦任何單位，即時預覽座向、景觀備註與售價。'}
           </span>
