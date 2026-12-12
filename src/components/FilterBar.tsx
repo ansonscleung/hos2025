@@ -54,9 +54,16 @@ export function FilterBar({
 }: FilterBarProps) {
   const { status: statusFilter, category: areaCategory, query: searchQuery, maxPrice: maxPriceWan } = filters;
   const blocks = ['estate', ...estateBlocks];
+  const [expanded, setExpanded] = useState(false);
   const [more, setMore] = useState(false);
   const advanced = [filters.minPrice, filters.minArea, filters.maxArea, filters.minFloor,
     filters.maxFloor, filters.maxPsf, filters.exclude].filter(Boolean).length;
+  const summary = [
+    statusFilter === 'available' ? '只看未售' : statusFilter === 'sold' ? '只看已售' : '全部單位',
+    {all:'', studio:'開放式', oneBed:'一房', twoBed:'兩房'}[areaCategory],
+    maxPriceWan && '≤ ' + maxPriceWan + ' 萬', searchQuery, floorOnly && '本層',
+    advanced > 0 && '進階 ' + advanced,
+  ].filter(Boolean).join(' · ');
   const overview = floorplanMode === 'estate';
   const floorIdx = availableFloors.indexOf(selectedFloor);
   const canGoUp = floorIdx > 0;
@@ -79,11 +86,11 @@ export function FilterBar({
   return (
     <section
       aria-label="篩選與座數切換"
-      className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
+      className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2"
     >
       {/* Top row: Block Tabs + Floorplan Mode + Floor Picker */}
-      {!cross && <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-3">
+      {!cross && <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="contents">
           <div
             role="tablist"
             aria-label="選擇大廈座數"
@@ -184,10 +191,21 @@ export function FilterBar({
             </button>
           </div>
         )}
+        <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
+          {!expanded && selectedUnitStack !== null && <button className="pick-btn" onClick={onClearUnitStack}>
+            {activeBlock}座 {selectedUnitStack}室 <X size={13}/>
+          </button>}
+          <button type="button" className="pick-btn max-w-full" aria-expanded={expanded} aria-controls="unit-filters"
+            onClick={()=>setExpanded(v=>!v)}>
+            <SlidersHorizontal size={14}/>{expanded ? '收起篩選' : '篩選'}
+            {!expanded && <span className="max-w-52 truncate text-[var(--text-muted)]">{summary}</span>}
+            <ChevronDown size={14} className={expanded ? 'rotate-180' : ''}/>
+          </button>
+        </div>
       </div>}
 
-
-      <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-3">
+      <div id="unit-filters" hidden={!cross && !expanded} className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2.5">
         <div className="inline-flex flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5">
           {(
             [
@@ -288,7 +306,7 @@ export function FilterBar({
             onChange={e=>patch({exclude:e.target.value})}/>
         </label>
       </div>
-
+      </div>
     </section>
   );
 }
