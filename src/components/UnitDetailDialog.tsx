@@ -1,9 +1,15 @@
+import { StarButton } from './Shortlist';
+import { keyOf } from '../selection';
+import { unitType } from '../unitType';
 import { Check, Compass, Link2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { EstateSlug, MergedUnit } from '../types';
 
 interface UnitDetailDialogProps {
   estateSlug: EstateSlug;
+  showPlan?: (unit: MergedUnit) => void;
+  saved: Set<string>;
+  toggle: (unit: MergedUnit) => void;
   estateName: string;
   unit: MergedUnit | null;
   sameStackUnits: MergedUnit[];
@@ -20,6 +26,7 @@ function calcMonthlyMortgage(loanAmount: number, annualRate: number, years: numb
 
 export function UnitDetailDialog({
   estateSlug,
+  showPlan, saved, toggle,
   estateName,
   unit,
   sameStackUnits,
@@ -151,6 +158,8 @@ export function UnitDetailDialog({
                 <span aria-hidden="true">{isAvail ? '✓' : '✕'}</span>
                 <span>{isAvail ? '未售可選' : '已售出'}</span>
               </span>
+              {showPlan && <button className="pick-btn mx-1" onClick={()=>showPlan(unit)}>查看平面圖</button>}
+              <StarButton unit={unit} saved={saved.has(keyOf(unit))} toggle={toggle}/>
               <h1 id="unit-dialog-title" className="mt-1.5 text-xl font-bold">
                 {estateName} {unit.block}座 {unit.floor}樓 {unit.unit}室
               </h1>
@@ -198,6 +207,7 @@ export function UnitDetailDialog({
             <div className="rounded-lg bg-[var(--surface-muted)] p-3">
               <p className="text-xs text-[var(--text-muted)]">實用面積</p>
               <p className="mt-0.5 text-lg font-bold">{unit.areaSqft} 呎</p>
+              <p className="text-xs">{unitType(unit.areaSqft).label}（按面積估算）</p>
               <p className="text-xs text-[var(--text-muted)]">{unit.areaSqm} 平方米</p>
             </div>
             <div className="col-span-2 rounded-lg bg-[var(--surface-muted)] p-3 sm:col-span-1">
@@ -217,7 +227,7 @@ export function UnitDetailDialog({
             </div>
             <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
-                <dt className="text-[var(--text-muted)]">窗戶朝向（由單位望出）</dt>
+                <dt className="text-[var(--text-muted)]">客飯廳主窗朝向（由單位望出）</dt>
                 <dd className="mt-0.5 text-sm font-bold text-[var(--accent)]">
                   {unit.windowDir || unit.orientation}
                 </dd>
@@ -229,6 +239,7 @@ export function UnitDetailDialog({
                 </dd>
               </div>
             </dl>
+            <p className="mt-2 text-xs text-[var(--text-muted)]">按標準層主窗線向外垂直方向估算，由正北順時針量度。個別樓層以樓書圖則為準。</p>
             {unit.viewNote && (
               <p className="mt-2 text-xs text-[var(--text-muted)]">{unit.viewNote}</p>
             )}
@@ -279,7 +290,7 @@ export function UnitDetailDialog({
                       color: otherAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
                     }}
                   >
-                    {other.floor}樓 {otherAvail ? '✓' : '✕'} ${(other.price / 10000).toFixed(0)}萬
+                    {other.floor}樓 {otherAvail ? '✓' : '✕'} ${(other.price / 10000).toFixed(2)}萬
                   </button>
                 );
               })}

@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+import type { AreaCategory, EstateSlug, MergedUnit, StatusFilter } from './types';
+import { unitType } from './unitType';
+
+export type View = 'plan' | 'search' | 'saved';
+export const keyOf = (u: MergedUnit) => u.slug + '/' + u.id;
+export const address = (u: MergedUnit) => u.estate + ' ' + u.block + '座 ' + u.floor + '樓 ' + u.unit + '室';
+export const defaults = {
+  status: 'available' as StatusFilter, category: 'all' as AreaCategory,
+  minPrice: '', maxPrice: '', minArea: '', maxArea: '', minFloor: '', maxFloor: '',
+  maxPsf: '', exclude: '', query: '', estates: [] as EstateSlug[],
+};
+export type Filters = typeof defaults;
+export type Saved = { key: string; note: string; category: '首選' | '後備' | '排除' };
+
+export function useLocal<T>(key: string, fallback: T) {
+  const [failed, setFailed] = useState(false);
+  const [value, setValue] = useState<T>(() => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) ?? fallback : fallback;
+    } catch { return fallback; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem(key, JSON.stringify(value)); setFailed(false); }
+    catch { setFailed(true); }
+  }, [key, value]);
+  return [value, setValue, failed] as const;
+}
+
+const normalize = (q: string) => q.normalize('NFKC').toUpperCase().replace(/\s+/g, '');
+export const queryBlock = (q: string) => normalize(q).match(/^[A-D]/)?.[0];
+
+function matches(u: MergedUnit, raw: string) {
+  let q = raw.replace(u.estate, '').replace(/^([A-D])座?/, (_, b) => b === u.block ? '' : '!');
+  if (!q) return true;
+  q = q.replace(/\/F|F|層/g, '樓');
+  const pair = q.match(/^(\d{1,2})(?:樓|[-/])(\d{1,2})室?$/) ?? q.match(/^(\d{1,2})(\d{2})室?$/);
+  if (pair) return +pair[1] === u.floor && +pair[2] === u.unit;
+  if (/^\d+樓$/.test(q)) return parseInt(q) === u.floor;
+  if (/^\d+室$/.test(q)) return parseInt(q) === u.unit;
+  return /^\d+$/.test(q) && (+q === u.unit || +q === u.floor);
+}
+
+export function makeFilter(f: Filters) {
+  const q = normalize(f.query);
+  const excluded = f.exclude.split(/[,，、\s]+/).filter(Boolean).map(normalize);
+  return (u: MergedUnit) =>
+    (f.category === 'all' || unitType(u.areaSqft).category === f.category) &&
+    (!f.minPrice || u.price >= Math.round(+f.minPrice * 10000)) &&
+    (!f.maxPrice || u.price <= Math.round(+f.maxPrice * 10000)) &&
+    (!f.minArea || u.areaSqft >= +f.minArea) && (!f.maxArea || u.areaSqft <= +f.maxArea) &&
+    (!f.minFloor || u.floor >= +f.minFloor) && (!f.maxFloor || u.floor <= +f.maxFloor) &&
+    (!f.maxPsf || u.pricePerSqft <= +f.maxPsf) && matches(u, q) &&
+    !excluded.some(x => matches(u, /^([A-D]座?)?\d{1,2}$/.test(x) ? x + '室' : x));
+}

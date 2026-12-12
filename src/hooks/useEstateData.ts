@@ -1,3 +1,4 @@
+import { applyWindowNormals } from '../windowNormals';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   BlockId,
@@ -88,22 +89,7 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     async function loadEstate() {
       try {
         setEstateLoading(true);
-        const prefix = `${base}data/estates/${activeSlug}`;
-        const [uRes, sRes, fRes] = await Promise.all([
-          fetch(`${prefix}/units.json`),
-          fetch(`${prefix}/status.json`),
-          fetch(`${prefix}/floorplan_coords.json`),
-        ]);
-        if (!uRes.ok || !sRes.ok || !fRes.ok) {
-          throw new Error(`無法讀取 ${activeSlug} 屋苑資料檔。`);
-        }
-        const [unitsData, statusData, floorplanCoords] = (await Promise.all([
-          uRes.json(),
-          sRes.json(),
-          fRes.json(),
-        ])) as [UnitsData, StatusData, FloorplanCoordsData];
-
-        const loaded: EstateBundle = { unitsData, statusData, floorplanCoords };
+        const loaded = await loadBundle(activeSlug);
         cacheRef.current.set(activeSlug, loaded);
         if (!cancelled) {
           setBundle(loaded);
@@ -128,7 +114,47 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     return estatesIndex?.estates.find((e) => e.slug === activeSlug) ?? null;
   }, [estatesIndex, activeSlug]);
 
-  const { mergedUnits, unitsByKey, stackSummaryByBlock } = useMemo(() => {
+  const current = bundle?.unitsData.slug === activeSlug ? bundle : null;
+  const { mergedUnits, unitsByKey, stackSummaryByBlock } = useMemo(() => mergeBundle(current), [current]);
+
+  return {
+    indexLoading,
+    estateLoading,
+    error,
+    estatesIndex,
+    activeEstateMeta,
+    unitsData: current?.unitsData ?? null,
+    statusData: current?.statusData ?? null,
+    floorplanCoords: current?.floorplanCoords ?? null,
+    mergedUnits,
+    unitsByKey,
+    stackSummaryByBlock,
+  };
+}
+
+async function loadBundle(activeSlug: EstateSlug) {
+  const base = import.meta.env.BASE_URL;
+  const prefix = `${base}data/estates/${activeSlug}`;
+  const [uRes, sRes, fRes] = await Promise.all([
+    fetch(`${prefix}/units.json`),
+    fetch(`${prefix}/status.json`),
+    fetch(`${prefix}/floorplan_coords.json`),
+  ]);
+  if (!uRes.ok || !sRes.ok || !fRes.ok) {
+    throw new Error(`無法讀取 ${activeSlug} 屋苑資料檔。`);
+  }
+  const [unitsData, statusData, floorplanCoords] = (await Promise.all([
+    uRes.json(),
+    sRes.json(),
+    fRes.json(),
+  ])) as [UnitsData, StatusData, FloorplanCoordsData];
+
+  applyWindowNormals(activeSlug, floorplanCoords);
+  const loaded: EstateBundle = { unitsData, statusData, floorplanCoords };
+  return loaded;
+}
+
+function mergeBundle(bundle: EstateBundle | null) {
     const map = new Map<string, MergedUnit>();
     const stacks: Record<BlockId, Map<number, StackSummary>> = {};
 
@@ -146,6 +172,8 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
       const coord = floorplanCoords.blocks?.[u.block]?.units?.[String(u.unit)];
       const item: MergedUnit = {
         ...u,
+        slug: unitsData.slug as EstateSlug,
+        estate: unitsData.estate,
         status,
         positionDir: coord?.positionDir || '',
         windowDir: coord?.windowDir || '',
@@ -174,19 +202,20 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     });
 
     return { mergedUnits: merged, unitsByKey: map, stackSummaryByBlock: stacks };
-  }, [bundle]);
+}
 
-  return {
-    indexLoading,
-    estateLoading,
-    error,
-    estatesIndex,
-    activeEstateMeta,
-    unitsData: bundle?.unitsData ?? null,
-    statusData: bundle?.statusData ?? null,
-    floorplanCoords: bundle?.floorplanCoords ?? null,
-    mergedUnits,
-    unitsByKey,
-    stackSummaryByBlock,
-  };
+export function useCatalogue(index: EstatesIndexData | null, enabled: boolean) {
+  const [units, setUnits] = useState<MergedUnit[] | null>(null);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (!enabled || !index || units) return;
+    let cancelled = false;
+    setError(false);
+    Promise.all(index.estates.map(async estate => mergeBundle(await loadBundle(estate.slug)).mergedUnits))
+      .then(groups => { if (!cancelled) setUnits(groups.flat()); })
+      .catch(() => { if (!cancelled) setError(true); });
+    return () => { cancelled = true; };
+  }, [index, enabled, units, retry]);
+  return { units, error, retry: () => setRetry(n => n + 1) };
 }

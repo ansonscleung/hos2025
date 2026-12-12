@@ -1,9 +1,9 @@
 export type BlockId = string;
 export type EstateSlug = 'kai-yeung' | 'wui-hei' | 'ying-fai' | 'long-fung' | 'yu-fung';
 export type UnitStatus = 'available' | 'sold';
-export type FloorplanMode = 'floor' | 'heatmap';
+export type FloorplanMode = 'floor' | 'heatmap' | 'estate';
 export type StatusFilter = 'all' | 'available' | 'sold';
-export type AreaCategory = 'all' | 'small' | 'oneBed' | 'twoBed' | 'large';
+export type AreaCategory = 'all' | 'studio' | 'oneBed' | 'twoBed';
 
 export interface EstateIndexEntry {
   slug: EstateSlug;
@@ -93,6 +93,8 @@ export interface FloorplanUnitCoord {
   labelPoint?: [number, number];
   positionDir?: string;
   windowDir?: string;
+  windowPoint?: [number, number];
+  windowBearing?: number;
   orientation: string;
   viewNote: string;
 }
@@ -128,6 +130,8 @@ export interface FloorplanCoordsData {
 }
 
 export interface MergedUnit extends UnitPriceRecord {
+  slug: EstateSlug;
+  estate: string;
   status: UnitStatus;
   positionDir: string;
   windowDir: string;

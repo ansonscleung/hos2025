@@ -1,6 +1,14 @@
+import { StarButton } from './Shortlist';
+import { keyOf } from '../selection';
+import { useState } from 'react';
+import { unitType } from '../unitType';
 import type { MergedUnit, SortColumn, SortDirection } from '../types';
 
 interface UnitTableProps {
+  cross: boolean;
+  allBlocks: boolean;
+  saved: Set<string>;
+  toggle: (unit: MergedUnit) => void;
   estateName: string;
   units: MergedUnit[];
   sortColumn: SortColumn;
@@ -29,6 +37,8 @@ function shortOrientation(raw: string): string {
 }
 
 export function UnitTable({
+  cross, allBlocks,
+  saved, toggle,
   estateName,
   units,
   sortColumn,
@@ -37,6 +47,7 @@ export function UnitTable({
   onSelectUnit,
   announcement,
 }: UnitTableProps) {
+  const [limit,setLimit] = useState(100);
   return (
     <section aria-label="單位價單及銷售狀態列表" className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -111,15 +122,15 @@ export function UnitTable({
                 </td>
               </tr>
             ) : (
-              units.map((u) => {
+              (cross ? units.slice(0,limit) : units).map((u) => {
                 const isAvail = u.status === 'available';
                 const orient =
                   u.windowDir && u.positionDir
-                    ? `窗向${u.windowDir}（${u.positionDir}面）`
+                    ? `窗向${u.windowDir}（位於大廈${u.positionDir}面）`
                     : shortOrientation(u.orientation);
                 return (
                   <tr
-                    key={u.id}
+                    key={keyOf(u)}
                     tabIndex={0}
                     onClick={() => onSelectUnit(u)}
                     onKeyDown={(e) => {
@@ -130,11 +141,13 @@ export function UnitTable({
                     }}
                     className="cursor-pointer"
                   >
-                    <th scope="row" aria-label={`${u.block}座 ${u.floor}樓 ${u.unit}室`}>
+                    <th scope="row" aria-label={`${u.estate} ${u.block}座 ${u.floor}樓 ${u.unit}室`}>
+                      <StarButton unit={u} toggle={toggle} saved={saved.has(keyOf(u))}/>
+                      {(cross || allBlocks) && <span className="ml-1">{cross && u.estate} {u.block}座 </span>}
                       {u.floor}樓 {u.unit}室
                     </th>
                     <td className="col-area">
-                      <span>{u.areaSqft}呎</span>
+                      <span>{u.areaSqft}呎</span><small className="block text-[var(--text-muted)]">{unitType(u.areaSqft).label}估算</small>
                       {orient && (
                         <span className="ml-1.5 text-xs text-[var(--text-muted)]">· {orient}</span>
                       )}
@@ -164,6 +177,7 @@ export function UnitTable({
           </tbody>
         </table>
       </div>
+      {cross && limit < units.length && <button className="pick-btn" onClick={()=>setLimit(n=>n+100)}>再顯示 100 伙（已顯示 {limit} 伙）</button>}
     </section>
   );
 }
