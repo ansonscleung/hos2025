@@ -95,7 +95,7 @@ export function EstateSwitcher({
                   <span>{hasAvail ? `餘 ${est.totalAvailable}` : '售罄'}</span>
                 </span>
               </div>
-              <span className="mt-0.5 text-sm font-bold">{est.name}</span>
+              <span className="mt-0.5 text-base leading-5 font-bold">{est.name}</span>
             </button>
           );
         })}

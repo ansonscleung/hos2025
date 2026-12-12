@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { Map as MapIcon, Search, Star } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { EstateSwitcher } from './components/EstateSwitcher';
 import { FilterBar } from './components/FilterBar';
@@ -66,6 +67,12 @@ import { Shortlist } from './components/Shortlist';
 import { EstatePlan } from './components/EstatePlan';
 
 const LocationMap = lazy(() => import('./components/LocationMap'));
+
+const views = [
+  ['plan', '平面圖', MapIcon],
+  ['search', '跨屋苑搜尋', Search],
+  ['saved', '我的收藏', Star],
+] as const;
 
 export function App() {
   const initialParams = useMemo(() => getInitialUrlParams(), []);
@@ -327,21 +334,36 @@ export function App() {
   }
 
   return (
-    <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5">
-      <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-4">
-      {estatesIndex && (
-        <EstateSwitcher
-          estatesIndex={estatesIndex}
-          activeSlug={activeEstateSlug}
-          onSelectEstate={handleSelectEstate}
-        />
-      )}
-
-          <nav className="flex shrink-0 flex-wrap gap-2" aria-label="檢視模式">
-            {([['plan','平面圖'],['search','跨屋苑搜尋'],['saved','我的收藏 · ' + saved.length]] as const).map(([id,label]) =>
-              <button key={id} className="pick-btn" aria-pressed={view===id} onClick={()=>changeView(id)}>{label}</button>)}
-          </nav>
+    <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5 sm:pt-2">
+      <div className="space-y-1">
+        {estatesIndex && (
+          <EstateSwitcher
+            estatesIndex={estatesIndex}
+            activeSlug={activeEstateSlug}
+            onSelectEstate={handleSelectEstate}
+          />
+        )}
+        <div role="tablist" aria-label="檢視模式" className="flex border-b border-[var(--border-subtle)]">
+          {views.map(([id, label, Icon], index) => (
+            <button key={id} type="button" role="tab" id={'view-' + id} aria-controls="view-panel"
+              aria-selected={view === id} tabIndex={view === id ? 0 : -1}
+              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 whitespace-nowrap px-1 py-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] sm:flex-none sm:gap-2 sm:px-5 sm:text-sm"
+              onClick={() => { if (view !== id) changeView(id); }}
+              onKeyDown={event => {
+                const next = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: views.length - 1};
+                if (!Object.hasOwn(next, event.key)) return;
+                event.preventDefault();
+                const [target] = views[(next[event.key as keyof typeof next] + views.length) % views.length];
+                if (view !== target) changeView(target);
+                document.getElementById('view-' + target)?.focus();
+              }}>
+              <Icon size={15} aria-hidden="true"/>{label}
+              {id === 'saved' && <span className="rounded-full bg-[var(--surface-muted)] px-1.5 text-xs">{saved.length}</span>}
+            </button>
+          ))}
+        </div>
       </div>
+      <div id="view-panel" role="tabpanel" aria-labelledby={'view-' + view} className="space-y-3">
       {estateLoading || !activeEstateMeta || !unitsData || !statusData || !floorplanCoords ? (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-16 text-center text-sm text-[var(--text-muted)]">
           {error ? `載入失敗：${error}` : `正在載入 ${activeEstateMeta?.name ?? activeEstateSlug} 資料...`}
@@ -496,6 +518,7 @@ export function App() {
         </>
       )}
 
+      </div>
       <footer className="border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-muted)]">
         <p className="m-0">
           免責聲明：本網站僅整理香港房屋委員會公開之「出售居者有其屋計劃單位 2025」五個新屋苑（啟陽苑、匯熙苑、影輝苑、朗風苑、裕豐苑）價單及每日銷售情況純文字檔案（不含宏福苑業主「特設銷售計劃」單位），實際可選單位及售價一概以房委會官方最新公布及現場選樓為準。

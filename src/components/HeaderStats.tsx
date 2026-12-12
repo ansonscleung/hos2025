@@ -27,10 +27,10 @@ export function HeaderStats({
   return (
     <header className="space-y-4">
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)]" style={{ borderTopWidth: '4px', borderTopColor: 'var(--accent)' }}>
-        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-2.5 text-xs text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-2 sm:py-1.5 text-xs text-[var(--text-muted)]">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <div>
-              <h1 className="flex items-center gap-1.5 text-xl font-bold text-[var(--text-main)]">
+              <h1 className="flex items-center gap-1.5 text-2xl font-bold sm:text-[1.625rem] text-[var(--text-main)]">
                 <Building2 size={18} className="text-[var(--accent)]"/>{unitsData.estate}
               </h1>
               <span>{unitsData.address}</span>
