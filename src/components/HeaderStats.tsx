@@ -22,12 +22,12 @@ export function HeaderStats({
       ? ((statusData.totalAvailable / statusData.totalUnits) * 100).toFixed(1)
       : '0.0';
 
-  const blockIds = estateMeta.blocks;
   const onePersonQuota = statusData.quotas['一人申請者'];
 
   return (
     <header className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:flex-row sm:items-center sm:justify-between" style={{ borderTopWidth: '4px', borderTopColor: 'var(--accent)' }}>
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)]" style={{ borderTopWidth: '4px', borderTopColor: 'var(--accent)' }}>
+      <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -79,72 +79,11 @@ export function HeaderStats({
           </div>
         </div>
       </div>
-
-      {/* KPI Summary Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
-          <p className="text-xs font-medium text-[var(--text-muted)]">本屋苑尚餘單位</p>
-          <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-[var(--accent)]">
-              {statusData.totalAvailable}
-            </span>
-            <span className="text-sm text-[var(--text-muted)]">
-              / {statusData.totalUnits} ({remainPct}%)
-            </span>
-          </div>
-          <div
-            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]"
-            aria-hidden="true"
-          >
-            <div
-              className="h-full rounded-full bg-[var(--accent)] transition-all"
-              style={{
-                width: `${
-                  statusData.totalUnits > 0
-                    ? (statusData.totalAvailable / statusData.totalUnits) * 100
-                    : 0
-                }%`,
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
-          <p className="text-xs font-medium text-[var(--text-muted)]">一人申請者尚餘配額</p>
-          <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold">
-              {onePersonQuota !== undefined ? onePersonQuota : '—'}
-            </span>
-            <span className="text-sm text-[var(--text-muted)]">個</span>
-          </div>
-          <p className="mt-1.5 text-xs text-[var(--text-muted)]">僅統計居屋2025計劃（不含特設銷售）</p>
-        </div>
-
-        <div className="col-span-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
-          <p className="text-xs font-medium text-[var(--text-muted)]">各座尚餘單位分佈</p>
-          <div
-            className={`mt-2 grid gap-2 ${
-              blockIds.length > 2 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'
-            }`}
-          >
-            {blockIds.map((blk) => {
-              const b = statusData.blocks[blk];
-              if (!b) return null;
-              return (
-                <div
-                  key={blk}
-                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-3 py-2"
-                >
-                  <div className="text-xs font-semibold text-[var(--text-muted)]">{blk}座</div>
-                  <div className="mt-0.5 text-base font-bold">
-                    {b.available}{' '}
-                    <span className="text-xs font-normal text-[var(--text-muted)]">/ {b.total}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-[var(--border-subtle)] px-4 py-2 text-xs text-[var(--text-muted)]">
+        <span>本屋苑尚餘 <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} 伙（{remainPct}%）</span>
+        <span>一人申請者尚餘配額 <strong className="text-base text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> 個</span>
+        <span className="sm:ml-auto">僅計居屋 2025，不含特設銷售</span>
+      </div>
       </div>
 
       {isPlaceholderFloorplan && !noticeDismissed && (

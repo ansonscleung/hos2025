@@ -84,7 +84,8 @@ export function InteractiveFloorplan({
   }>({ active: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0 });
   const didDragRef = useRef(false);
 
-  const [showHeat, setShowHeat] = useState(true);
+  const [overlay, setOverlay] = useState(false);
+  const showHeat = mode === 'floor' || overlay;
   const steps = overview ? [...ZOOM_STEPS, 3.5, 4] : ZOOM_STEPS;
   const zoom = steps[zoomIndex];
   const measure = soldOnly ? '已售' : '剩餘';
@@ -213,13 +214,12 @@ export function InteractiveFloorplan({
         <div>
           <h2 className="text-base font-bold">
             {estateName} {overview ? '屋苑總圖 ·' : block + '座'}
-            {mode === 'floor' ? ` ${selectedFloor} 樓平面圖` :  ` 各室${measure}單位熱圖`}
+            {mode === 'floor' ? ` ${selectedFloor} 樓平面圖` : ' 樓書原圖'}
           </h2>
-          <p className="text-xs text-[var(--text-muted)]">
-            {overview ? `點擊室號可切換座數並篩選明細表。數字為${measure}伙數，放大至 200% 可見座號、室號及${measure}／總伙數。` : mode === 'floor'
-              ? '點擊平面圖任何單位可查看售價、首期及同室其他樓層；「—」表示不屬今期居屋2025價單。'
-              : `點擊室號可篩選明細表。顏色越深代表該室${measure}比例越高。`}
-          </p>
+          {showHeat && <p className="text-xs text-[var(--text-muted)]">
+            {mode === 'floor' ? '點選單位查看售價、首期及同室其他樓層。'
+              : '點選室號篩選列表，放大可查看各室伙數。'}
+          </p>}
           {mode === 'floor' && activeVariant && (
             <p className="mt-1 inline-flex items-center rounded-md border border-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]" style={{ backgroundColor: 'var(--accent-soft)' }}>
               {variantBadgePrefix}：{activeVariant.label}
@@ -233,8 +233,8 @@ export function InteractiveFloorplan({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {overview && (
-            <button type="button" aria-pressed={showHeat} onClick={() => setShowHeat(v => !v)}
+          {mode !== 'floor' && (
+            <button type="button" aria-pressed={showHeat} onClick={() => setOverlay(v => !v)}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]">
               {showHeat ? <EyeOff size={14} /> : <Eye size={14} />}
               {showHeat ? '隱藏熱圖' : '顯示熱圖'}

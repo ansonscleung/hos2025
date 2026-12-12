@@ -1,6 +1,6 @@
 import type { Filters } from '../selection';
-import { ChevronLeft, ChevronRight, Layers, Map, Search, X } from 'lucide-react';
-import type { KeyboardEvent } from 'react';
+import { ChevronLeft, ChevronRight, ChevronDown, SlidersHorizontal, FileImage, Layers, Map, Search, X } from 'lucide-react';
+import { useState, type KeyboardEvent } from 'react';
 import type {
   AreaCategory,
   BlockId,
@@ -54,6 +54,9 @@ export function FilterBar({
 }: FilterBarProps) {
   const { status: statusFilter, category: areaCategory, query: searchQuery, maxPrice: maxPriceWan } = filters;
   const blocks = ['estate', ...estateBlocks];
+  const [more, setMore] = useState(false);
+  const advanced = [filters.minPrice, filters.minArea, filters.maxArea, filters.minFloor,
+    filters.maxFloor, filters.maxPsf, filters.exclude].filter(Boolean).length;
   const overview = floorplanMode === 'estate';
   const floorIdx = availableFloors.indexOf(selectedFloor);
   const canGoUp = floorIdx > 0;
@@ -80,11 +83,11 @@ export function FilterBar({
     >
       {/* Top row: Block Tabs + Floorplan Mode + Floor Picker */}
       {!cross && <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex min-w-0 flex-wrap items-center gap-4">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-3">
           <div
             role="tablist"
             aria-label="選擇大廈座數"
-            className="flex w-full max-w-full gap-1 sm:w-auto overflow-x-auto border-b border-[var(--border-subtle)]"
+            className="flex w-full max-w-full sm:w-auto border-b border-[var(--border-subtle)]"
           >
             {blocks.map((blk, idx) => {
               const isSelected = (overview ? 'estate' : activeBlock) === blk;
@@ -99,15 +102,20 @@ export function FilterBar({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => onSelectBlock(blk)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className="shrink-0 cursor-pointer px-2 sm:px-3.5 py-2 text-sm font-bold transition-colors hover:text-[var(--accent)]"
+                  className="flex-1 whitespace-nowrap cursor-pointer px-0.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition-colors hover:text-[var(--accent)]"
                 >
-                  {blk === 'estate' ? '屋苑總圖' : `${blk}座（餘 ${stats?.available ?? 0} 伙）`}
+                  {blk === 'estate' ? '屋苑總圖' : <>
+                    {blk}座
+                    <span className="block text-[11px] font-medium tabular-nums sm:ml-1.5 sm:inline">
+                      餘 {stats?.available ?? 0}<span className="hidden sm:inline"> / {stats?.total}</span>
+                    </span>
+                  </>}
                 </button>
               );
             })}
           </div>
 
-          <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5">
+          <div className="inline-flex max-w-full flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5 [&>button]:max-sm:px-2">
             <button type="button" className="plan-mode"
               aria-pressed={floorplanMode !== 'floor' && !originalPlan}
               onClick={() => {
@@ -116,16 +124,16 @@ export function FilterBar({
               }}>
               <Layers size={14}/>{statusFilter === 'sold' ? '已售' : '剩餘'}熱圖
             </button>
-            {!overview && <button type="button" className="plan-mode"
-              aria-pressed={floorplanMode === 'floor'} onClick={()=>onChangeFloorplanMode('floor')}>
-              <Map size={14}/>單層圖
-            </button>}
             <button type="button" className="plan-mode"
               aria-pressed={originalPlan && floorplanMode !== 'floor'}
               onClick={()=>{
                 if (!originalPlan) toggleOriginal();
                 if (!overview) onChangeFloorplanMode('heatmap');
-              }}>樓書原圖</button>
+              }}><FileImage size={14}/>樓書原圖</button>
+            {!overview && <button type="button" className="plan-mode"
+              aria-pressed={floorplanMode === 'floor'} onClick={()=>onChangeFloorplanMode('floor')}>
+              <Map size={14}/>單層圖
+            </button>}
           </div>
         </div>
 
@@ -251,6 +259,11 @@ export function FilterBar({
         {!cross && floorplanMode === 'floor' && <label className="flex items-center gap-1 text-xs">
           <input type="checkbox" checked={floorOnly} onChange={e=>setFloorOnly(e.target.checked)}/>只看本層
         </label>}
+        <button type="button" className="pick-btn" aria-expanded={more} aria-controls="advanced-filters"
+          onClick={()=>setMore(v=>!v)}>
+          <SlidersHorizontal size={14}/>進階篩選{advanced > 0 && ' · ' + advanced}
+          <ChevronDown size={14} className={more ? 'rotate-180' : ''}/>
+        </button>
         <button className="pick-btn" onClick={reset}>重設篩選</button>
         {selectedUnitStack !== null && (
           <button
@@ -263,7 +276,7 @@ export function FilterBar({
           </button>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-2 text-xs">
+      <div id="advanced-filters" className={more ? 'flex flex-wrap items-center gap-3 text-xs' : 'hidden'}>
         {([['minPrice','最低售價（萬）'],['minArea','最小面積（呎）'],['maxArea','最大面積（呎）'],
           ['minFloor','最低樓層'],['maxFloor','最高樓層'],['maxPsf','最高呎價（元）']] as const).map(([key,label]) =>
           <label key={key} className="flex items-center gap-1">{label}
