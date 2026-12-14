@@ -18,7 +18,7 @@
 - **屋苑快速切換與 URL 同步**：頂部切換列顯示各屋苑尚餘單位數目，支援 `?estate=ying-fai` 等連結直接分享指定屋苑。
 - **互動平面圖雙模式**：單層即時平面圖（點擊看售價、首期月供估算及同室各樓層比較）與全座各室剩餘熱圖。
 - **本機平面圖標註工具**：`tools/floorplan-annotator.html` 支援全部 5 個屋苑與各座單位數，離線標註多邊形座標與座向景觀。
-- **自動化更新與部署**：GitHub Actions 每晚香港時間 21:30（UTC 13:30）自動抓取並建置部署到 GitHub Pages。
+- **自動化更新與部署**：GitHub Actions 每日香港時間 09:04 至 19:04 每 15 分鐘檢查一次，21:30 補查。排程可能延遲，實際資料以官方發布為準。
 
 ## 本地開發
 
@@ -38,7 +38,7 @@ npm run build
 ```bash
 pip install -r scripts/requirements.txt
 
-# 更新全部 5 個屋苑每日銷售情況 (public/data/estates.json 及 estates/<slug>/status.json)
+# 更新全部 5 個屋苑每日銷售情況 (public/data/estates.json 及 estates/<slug>/{status,transactions}.json)
 python scripts/fetch_daily_status.py
 
 # 重新解析全部官方價單 PDF (public/data/estates/<slug>/units.json)
@@ -55,4 +55,11 @@ python scripts/parse_price_list.py
 
 1. 將專案推送至 GitHub repository（預設分支 `main`）。
 2. 前往 **Settings → Pages**，將 **Source** 設為 **GitHub Actions**。
-3. Workflow `.github/workflows/daily-update.yml` 會於每次 push、手動觸發或每晚 21:30 HKT 自動更新與發布。
+3. Workflow `.github/workflows/daily-update.yml` 在 main push 時建置網站，排程及手動觸發時更新資料。排程若無變動且線上版本一致便跳過部署。資料更新時重用相同前端版本的快取，快取未命中則重新建置。手動觸發可補發。
+
+
+### 資料時效與監察
+
+- 只用居屋 2025 各座純文字 PDF 判定未售、已選及已售。每苑獨立核對價單 ID、重複、時間倒退及剩餘數，失敗會重試並沿用舊資料。查看 Actions 摘要及警告，確認後可手動重跑。
+- 成交紀錄按價單 ID 配對，保留官方買賣協議日期、撤銷日期和原頁。首次確認已售是觀察到狀態轉變時該座 PDF 的更新時間，不代表實際選樓或簽約時分。沒有歷史依據的舊單位不補猜。
+- 網頁每五分鐘核對總覽，按版本重新載入資料。網頁檢查時間為瀏覽器最近一次成功讀取總覽的香港時間，與官方發布時間分開。

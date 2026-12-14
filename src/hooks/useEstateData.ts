@@ -1,5 +1,5 @@
 import { applyWindowNormals } from '../windowNormals';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type {
   BlockId,
   EstateIndexEntry,
@@ -8,10 +8,12 @@ import type {
   FloorplanCoordsData,
   MergedUnit,
   StatusData,
+  Register,
   UnitsData,
 } from '../types';
 
 interface EstateBundle {
+  register: Register | null;
   unitsData: UnitsData;
   statusData: StatusData;
   floorplanCoords: FloorplanCoordsData;
@@ -25,6 +27,8 @@ interface StackSummary {
 }
 
 interface UseEstateDataResult {
+  checkedAt: string;
+  refreshFailed: boolean;
   indexLoading: boolean;
   estateLoading: boolean;
   error: string | null;
@@ -44,81 +48,63 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
   const [error, setError] = useState<string | null>(null);
   const [estatesIndex, setEstatesIndex] = useState<EstatesIndexData | null>(null);
   const [bundle, setBundle] = useState<EstateBundle | null>(null);
-  const cacheRef = useRef<Map<string, EstateBundle>>(new Map());
-
-  const base = import.meta.env.BASE_URL;
+  const [checkedAt, setCheckedAt] = useState('');
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const [poll, setPoll] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-
+    let timer: number;
     async function loadIndex() {
       try {
-        setIndexLoading(true);
-        const res = await fetch(`${base}data/estates.json`);
+        const res = await fetch(import.meta.env.BASE_URL + 'data/estates.json', {cache:'no-store'});
         if (!res.ok) throw new Error('無法讀取屋苑總覽資料。');
-        const json = (await res.json()) as EstatesIndexData;
+        const json: EstatesIndexData = await res.json();
+        if (!json.estates?.length) throw new Error('屋苑總覽不完整');
+        if (cancelled) return;
+        setEstatesIndex(old => JSON.stringify(old) === JSON.stringify(json) ? old : json);
+        setCheckedAt(new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Hong_Kong'}));
+        setPoll(n => n+1);
+      } catch {
         if (!cancelled) {
-          setEstatesIndex(json);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : '屋苑總覽載入失敗');
+          setRefreshFailed(true);
+          setError('屋苑總覽更新失敗');
         }
       } finally {
-        if (!cancelled) setIndexLoading(false);
+        if (!cancelled) {
+          setIndexLoading(false);
+          timer = window.setTimeout(loadIndex, 300000);
+        }
       }
     }
-
     loadIndex();
-    return () => {
-      cancelled = true;
-    };
-  }, [base]);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, []);
 
+  const activeEstateMeta = estatesIndex?.estates.find(e => e.slug === activeSlug) ?? null;
+  const hasCurrent = bundle?.unitsData.slug === activeSlug;
   useEffect(() => {
+    if (!activeEstateMeta) return;
     let cancelled = false;
-
-    const cached = cacheRef.current.get(activeSlug);
-    if (cached) {
-      setBundle(cached);
-      setEstateLoading(false);
+    if (!hasCurrent) setEstateLoading(true);
+    loadBundle(activeEstateMeta).then(loaded => {
+      if (cancelled) return;
+      setBundle(loaded);
+      setRefreshFailed(false);
       setError(null);
-      return;
-    }
-
-    async function loadEstate() {
-      try {
-        setEstateLoading(true);
-        const loaded = await loadBundle(activeSlug);
-        cacheRef.current.set(activeSlug, loaded);
-        if (!cancelled) {
-          setBundle(loaded);
-          setError(null);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : '屋苑資料載入失敗');
-        }
-      } finally {
-        if (!cancelled) setEstateLoading(false);
-      }
-    }
-
-    loadEstate();
-    return () => {
-      cancelled = true;
-    };
-  }, [activeSlug, base]);
-
-  const activeEstateMeta = useMemo(() => {
-    return estatesIndex?.estates.find((e) => e.slug === activeSlug) ?? null;
-  }, [estatesIndex, activeSlug]);
+    }).catch(() => {
+      if (cancelled) return;
+      setRefreshFailed(true);
+      setError('無法更新屋苑資料，稍後自動重試');
+    }).finally(() => { if (!cancelled) setEstateLoading(false); });
+    return () => { cancelled = true; };
+  }, [activeEstateMeta, hasCurrent, poll]);
 
   const current = bundle?.unitsData.slug === activeSlug ? bundle : null;
   const { mergedUnits, unitsByKey, stackSummaryByBlock } = useMemo(() => mergeBundle(current), [current]);
 
   return {
-    indexLoading,
+    checkedAt, refreshFailed, indexLoading,
     estateLoading,
     error,
     estatesIndex,
@@ -132,13 +118,28 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
   };
 }
 
-async function loadBundle(activeSlug: EstateSlug) {
+// Share in-flight loads between the map and catalogue. Evict failed versions.
+const bundles = new Map<EstateSlug, {revision?: string; request: Promise<EstateBundle>}>();
+function loadBundle(meta: EstateIndexEntry) {
+  const cached = bundles.get(meta.slug);
+  if (cached && cached.revision === meta.revision) return cached.request;
+  const request = fetchBundle(meta).catch(err => {
+    if (bundles.get(meta.slug)?.request === request) bundles.delete(meta.slug);
+    throw err;
+  });
+  bundles.set(meta.slug, {revision: meta.revision, request});
+  return request;
+}
+
+async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
   const base = import.meta.env.BASE_URL;
   const prefix = `${base}data/estates/${activeSlug}`;
-  const [uRes, sRes, fRes] = await Promise.all([
+  const version = '?v=' + (revision ?? 'legacy');
+  const [uRes, sRes, fRes, registerRes] = await Promise.all([
     fetch(`${prefix}/units.json`),
-    fetch(`${prefix}/status.json`),
+    fetch(`${prefix}/status.json` + version),
     fetch(`${prefix}/floorplan_coords.json`),
+    fetch(`${prefix}/transactions.json` + version).catch(() => null),
   ]);
   if (!uRes.ok || !sRes.ok || !fRes.ok) {
     throw new Error(`無法讀取 ${activeSlug} 屋苑資料檔。`);
@@ -150,7 +151,12 @@ async function loadBundle(activeSlug: EstateSlug) {
   ])) as [UnitsData, StatusData, FloorplanCoordsData];
 
   applyWindowNormals(activeSlug, floorplanCoords);
-  const loaded: EstateBundle = { unitsData, statusData, floorplanCoords };
+  if (statusData.slug !== activeSlug || unitsData.units.some(u => !statusData.units[u.id])) {
+    throw new Error('銷售資料不完整');
+  }
+  const register: Register | null = registerRes?.ok ? await registerRes.json().catch(() => null) : null;
+  if (!register) bundles.delete(activeSlug);
+  const loaded: EstateBundle = { unitsData, statusData, floorplanCoords, register };
   return loaded;
 }
 
@@ -168,9 +174,15 @@ function mergeBundle(bundle: EstateBundle | null) {
     }
 
     const merged: MergedUnit[] = unitsData.units.map((u) => {
-      const status = statusData.units[u.id] ?? 'sold';
+      const status = statusData.units[u.id];
       const coord = floorplanCoords.blocks?.[u.block]?.units?.[String(u.unit)];
+      const transactions = bundle.register?.units[u.id];
+      const active = transactions?.filter(row => !row.cancelled);
       const item: MergedUnit = {
+        transactions,
+        transaction: status === 'sold' && active?.length === 1 ? active[0] : undefined,
+        registerUrl: bundle.register?.sourceUrl,
+        history: statusData.history?.[u.id],
         ...u,
         slug: unitsData.slug as EstateSlug,
         estate: unitsData.estate,
@@ -209,13 +221,13 @@ export function useCatalogue(index: EstatesIndexData | null, enabled: boolean) {
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
-    if (!enabled || !index || units) return;
+    if (!enabled || !index) return;
     let cancelled = false;
     setError(false);
-    Promise.all(index.estates.map(async estate => mergeBundle(await loadBundle(estate.slug)).mergedUnits))
+    Promise.all(index.estates.map(async estate => mergeBundle(await loadBundle(estate)).mergedUnits))
       .then(groups => { if (!cancelled) setUnits(groups.flat()); })
       .catch(() => { if (!cancelled) setError(true); });
     return () => { cancelled = true; };
-  }, [index, enabled, units, retry]);
+  }, [index, enabled, retry]);
   return { units, error, retry: () => setRetry(n => n + 1) };
 }

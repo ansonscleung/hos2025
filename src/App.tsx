@@ -79,7 +79,7 @@ export function App() {
   const [activeEstateSlug, setActiveEstateSlug] = useState<EstateSlug>(initialParams.estate);
 
   const {
-    indexLoading,
+    checkedAt, refreshFailed, indexLoading,
     estateLoading,
     error,
     estatesIndex,
@@ -370,6 +370,7 @@ export function App() {
         </div>
       ) : (
         <>
+          {refreshFailed && <p role="status" className="text-sm text-amber-600">同步失敗，暫時保留上次載入的資料。</p>}
           {(savedFailed || filtersFailed) && <p role="alert">瀏覽器未能儲存變更，請先匯出清單。</p>}
           {removed && <div role="status" className="text-sm">已取消收藏
             <button className="pick-btn ml-2" onClick={()=>{
@@ -380,7 +381,7 @@ export function App() {
             }}>復原</button>
           </div>}
           {view === 'plan' && <HeaderStats
-            estateMeta={activeEstateMeta}
+            checkedAt={checkedAt} estateMeta={activeEstateMeta}
             unitsData={unitsData}
             statusData={statusData}
             isPlaceholderFloorplan={floorplanCoords.isPlaceholder}
@@ -510,7 +511,7 @@ export function App() {
             toggle={toggleSaved} saved={savedKeys}
             estateSlug={activeDialogUnit?.slug ?? activeEstateSlug}
             estateName={activeDialogUnit?.estate ?? unitsData.estate}
-            unit={activeDialogUnit}
+            unit={activeDialogUnit && (source.find(u => keyOf(u) === keyOf(activeDialogUnit)) ?? activeDialogUnit)}
             sameStackUnits={sameStackUnits}
             onClose={handleCloseUnit}
             onSelectUnit={handleOpenUnit}

@@ -7,6 +7,8 @@ export type AreaCategory = 'all' | 'studio' | 'oneBed' | 'twoBed';
 
 export interface EstateIndexEntry {
   statusFailed?: boolean;
+  registerFailed?: boolean;
+  revision?: string;
   totalSelected?: number;
   slug: EstateSlug;
   name: string;
@@ -88,6 +90,7 @@ export interface StatusData {
   quotas: Record<string, number>;
   blocks: Record<BlockId, BlockStatusSummary>;
   units: Record<string, UnitStatus>;
+  history?: Record<string, {status: UnitStatus; asOf: string}[]>;
 }
 
 export interface FloorplanUnitCoord {
@@ -131,7 +134,23 @@ export interface FloorplanCoordsData {
   blocks: Record<BlockId, BlockFloorplanConfig>;
 }
 
+export interface Transaction {
+  date: string;
+  cancelled?: string;
+  price: number;
+  page: number;
+}
+
+export interface Register {
+  sourceUrl: string;
+  units: Record<string, Transaction[]>;
+}
+
 export interface MergedUnit extends UnitPriceRecord {
+  transaction?: Transaction;
+  registerUrl?: string;
+  history?: {status: UnitStatus; asOf: string}[];
+  transactions?: Transaction[];
   slug: EstateSlug;
   estate: string;
   status: UnitStatus;

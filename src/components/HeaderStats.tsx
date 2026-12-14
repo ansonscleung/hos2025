@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { EstateIndexEntry, StatusData, UnitsData } from '../types';
 
 interface HeaderStatsProps {
+  checkedAt: string;
   estateMeta: EstateIndexEntry;
   unitsData: UnitsData;
   statusData: StatusData;
@@ -10,7 +11,7 @@ interface HeaderStatsProps {
 }
 
 export function HeaderStats({
-  estateMeta,
+  checkedAt, estateMeta,
   unitsData,
   statusData,
   isPlaceholderFloorplan,
@@ -44,7 +45,7 @@ export function HeaderStats({
           </div>
           <div className="flex flex-col gap-1 sm:items-end">
             <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]">
-              <Clock size={14} className="text-[var(--accent)]"/>官方更新 {statusData.lastUpdatedText}
+              <Clock size={14} className="text-[var(--accent)]"/>官方更新 {statusData.lastUpdatedText} · 網頁檢查 {checkedAt}
             </span>
             <div className="flex flex-wrap gap-x-3 gap-y-1">
             <a
@@ -76,6 +77,8 @@ export function HeaderStats({
         </div>
       </div>
 
+      {Date.now() - Date.parse(statusData.lastUpdatedIso) > 86400000 && <p role="status" className="text-xs text-amber-600">官方資料已超過 24 小時，非揀樓日可能未有更新。</p>}
+      {estateMeta.registerFailed && <p role="status" className="text-xs text-amber-600">成交紀錄冊更新失敗，日期可能未齊。</p>}
       {estateMeta.statusFailed && <p role="status" className="text-sm text-amber-600">本苑更新失敗，暫時顯示上次有效資料。</p>}
       {isPlaceholderFloorplan && !noticeDismissed && (
         <div className="flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-3 text-sm">
