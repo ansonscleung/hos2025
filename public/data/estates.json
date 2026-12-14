@@ -8,6 +8,8 @@
   "totalSelected": 30,
   "estates": [
     {
+      "revision": "9036976d93674e21986c",
+      "registerFailed": false,
       "statusFailed": false,
       "slug": "kai-yeung",
       "name": "啟陽苑",
@@ -29,6 +31,8 @@
       "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "revision": "1b42c380e75f617a52f9",
+      "registerFailed": false,
       "statusFailed": false,
       "slug": "wui-hei",
       "name": "匯熙苑",
@@ -50,6 +54,8 @@
       "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "revision": "557e0122f0ec4df49994",
+      "registerFailed": false,
       "statusFailed": false,
       "slug": "ying-fai",
       "name": "影輝苑",
@@ -71,6 +77,8 @@
       "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "revision": "ee10b8b2a02db722a291",
+      "registerFailed": false,
       "statusFailed": false,
       "slug": "long-fung",
       "name": "朗風苑",
@@ -94,6 +102,8 @@
       "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "revision": "f492bf97296f4e6f193a",
+      "registerFailed": false,
       "statusFailed": false,
       "slug": "yu-fung",
       "name": "裕豐苑",

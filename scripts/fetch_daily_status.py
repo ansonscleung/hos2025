@@ -7,6 +7,7 @@ import argparse
 import os
 import time
 import io
+import hashlib
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -19,6 +20,7 @@ from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from transactions import parse_register
 from estates import ESTATES, get_estate
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -300,6 +302,34 @@ def fetch_estate_status(session: requests.Session, estate: dict) -> dict:
     return new_payload
 
 
+def update_register(session, estate):
+    slug = estate["slug"]
+    url = ("https://www.housingauthority.gov.hk/hos/common/pdf/transactions/"
+           f"transactions-{slug.replace('-', '')}.pdf")
+    response = session.get(url, timeout=45)
+    response.raise_for_status()
+    folder = DATA_ESTATES_DIR / slug
+    status = json.loads((folder / "status.json").read_text(encoding="utf-8"))
+    records = parse_register(response.content, estate["name"], status["units"])
+    path = folder / "transactions.json"
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8"))["units"]
+        if any(len(records.get(uid, [])) < len(rows) for uid, rows in old.items()):
+            raise ValueError("Register lost previous transactions")
+    write_if_changed(path, {"sourceUrl": url, "units": records}, lambda data: data)
+    print(f"[{slug}] {len(records)} units matched to register")
+    return True
+
+
+def revision(folder):
+    digest = hashlib.sha256()
+    for name in ("status.json", "transactions.json"):
+        path = folder / name
+        if path.exists():
+            digest.update(path.read_text(encoding="utf-8").encode())
+    return digest.hexdigest()[:20]
+
+
 def refresh(label, operation):
     for attempt in range(2):
         try:
@@ -326,10 +356,12 @@ def main() -> None:
     session = build_session()
     targets = [get_estate(args.estate)] if args.estate else ESTATES
 
+    register_failed = {}
     statuses_by_slug: dict[str, dict] = {}
     for estate in targets:
         slug = estate["slug"]
         result = refresh(slug, lambda: fetch_estate_status(session, estate))
+        register_failed[slug] = not refresh(slug + " register", lambda: update_register(session, estate))
         if result:
             statuses_by_slug[slug] = result
 
@@ -346,6 +378,8 @@ def main() -> None:
             st = json.loads(existing_status_path.read_text(encoding="utf-8"))
         index_entries.append(
             {
+                "revision": revision(DATA_ESTATES_DIR / slug),
+                "registerFailed": register_failed.get(slug, old[slug].get("registerFailed", False)),
                 "statusFailed": slug not in statuses_by_slug if estate in targets else old[slug].get("statusFailed", False),
                 "slug": slug,
                 "name": estate["name"],
