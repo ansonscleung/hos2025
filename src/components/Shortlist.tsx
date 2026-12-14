@@ -31,7 +31,7 @@ export function Shortlist({units, saved, update, open, toggle}: Props) {
     const rows = [['優先次序','單位','狀態','實用面積（呎）','售價（港元）','呎價','分類','備註'],
       ...saved.map((s,i) => {
         const u = lookup.get(s.key);
-        return [i+1, u ? address(u) : s.key, !u ? '未確認' : u.status === 'sold' ? '已售' : '未售',
+        return [i+1, u ? address(u) : s.key, !u ? '未確認' : u.status === 'selected' ? '已選' : u.status === 'sold' ? '已售' : '未售',
           u?.areaSqft, u?.price, u?.pricePerSqft, s.category, s.note];
       })];
     const csv = rows.map(row => row.map(v => '"' + String(v ?? '').replace(/^([\s]*[=+@-])/, "'$1").replace(/"/g,'""') + '"').join(',')).join('\r\n');
@@ -62,7 +62,7 @@ export function Shortlist({units, saved, update, open, toggle}: Props) {
         {u ? <>
           <button className="cursor-pointer text-left hover:underline" onClick={() => open(u)}>
             <strong>{address(u)}</strong>
-            <span className="block text-xs">{u.areaSqft} 呎 · HK${u.price.toLocaleString()} · {u.status === 'sold' ? '已售' : '未售'}</span>
+            <span className="block text-xs">{u.areaSqft} 呎 · HK${u.price.toLocaleString()} · {u.status === 'selected' ? '已選' : u.status === 'sold' ? '已售' : '未售'}</span>
           </button>
           <StarButton unit={u} saved toggle={toggle}/>
         </> : <span>{s.key} · 資料未確認</span>}

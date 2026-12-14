@@ -2,29 +2,32 @@
   "slug": "wui-hei",
   "estate": "匯熙苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月11日 20:18",
-  "lastUpdatedIso": "2026-12-11T20:18:00+08:00",
-  "fetchedAtIso": "2026-12-11T22:45:11+08:00",
+  "lastUpdatedText": "2026年12月14日 19:14",
+  "lastUpdatedIso": "2026-12-14T19:14:00+08:00",
+  "fetchedAtIso": "2026-12-15T00:48:34+08:00",
   "totalUnits": 820,
-  "totalAvailable": 1,
-  "totalSold": 819,
+  "totalSelected": 0,
+  "totalAvailable": 0,
+  "totalSold": 820,
   "quotas": {
-    "一人申請者": 1
+    "一人申請者": 0
   },
   "blocks": {
     "A": {
-      "available": 1,
-      "sold": 384,
+      "selected": 0,
+      "available": 0,
+      "sold": 385,
       "total": 385,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-wui-hei-a-text.pdf",
-      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+      "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     "B": {
+      "selected": 0,
       "available": 0,
       "sold": 435,
       "total": 435,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-wui-hei-b-text.pdf",
-      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+      "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     }
   },
   "units": {
@@ -232,7 +235,7 @@
     "A-2-30": "sold",
     "A-2-4": "sold",
     "A-2-5": "sold",
-    "A-2-6": "available",
+    "A-2-6": "sold",
     "A-2-7": "sold",
     "A-2-8": "sold",
     "A-2-9": "sold",
@@ -848,5 +851,13 @@
     "B-9-5": "sold",
     "B-9-7": "sold",
     "B-9-8": "sold"
+  },
+  "history": {
+    "A-2-6": [
+      {
+        "status": "sold",
+        "asOf": "2026-12-14T19:14:00+08:00"
+      }
+    ]
   }
 }

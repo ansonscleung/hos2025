@@ -355,6 +355,8 @@ export function InteractiveFloorplan({
             </span>
             已售出（斜線）
           </span>
+          <span className="inline-flex items-center gap-1"><span className="h-3 w-3 rounded bg-violet-500"/>已選
+          </span>
           <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded border border-amber-700 bg-amber-500/25"/>未售但不符條件</span>
           <span className="inline-flex items-center gap-1.5">
             ★ 已收藏
@@ -456,6 +458,10 @@ export function InteractiveFloorplan({
                   strokeDash = '';
                   pillBg = 'rgba(236, 253, 245, 0.94)';
                   pillBorder = '#059669';
+                } else if (unitRec?.status === 'selected') {
+                  fill = 'rgba(139,92,246,.35)';
+                  stroke = pillBorder = '#7c3aed';
+                  strokeDash = '';
                 } else if (isSold) {
                   fill = `url(#sold-hatch-${estateSlug}-${block})`;
                   stroke = '#64748b';
@@ -483,7 +489,7 @@ export function InteractiveFloorplan({
                     role="button"
                     aria-label={
                       unitRec
-                        ? `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(2)} 萬，${isAvail ? '未售' : '已售'}`
+                        ? `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(2)} 萬，${isAvail ? '未售' : isSold ? '已售' : '已選'}`
                         : `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，非居屋2025單位`
                     }
                     onMouseEnter={() => setHoveredUnitNum(unitNum)}
@@ -532,7 +538,7 @@ export function InteractiveFloorplan({
                         fontWeight="800"
                         fill={isAvail ? '#064e3b' : '#334155'}
                       >
-                        {favorite && '★'}{unitNum}室 {isAvail ? excluded ? '–' : '✓' : isSold ? '✕' : '—'}
+                        {favorite && '★'}{unitNum}室 {isAvail ? excluded ? '–' : '✓' : isSold ? '✕' : unitRec ? '已選' : '—'}
                       </text>
                       {unitRec && (
                         <text
@@ -647,7 +653,7 @@ export function InteractiveFloorplan({
               hoveredUnitRecord ? (
                 <span>
                   {hoveredUnitRecord.areaSqft} 呎 · HK${hoveredUnitRecord.price.toLocaleString()} ·{' '}
-                  <strong>{hoveredUnitRecord.status === 'available' ? '未售' : '已售'}</strong>
+                  <strong>{hoveredUnitRecord.status === 'available' ? '未售' : hoveredUnitRecord.status === 'selected' ? '已選' : '已售'}</strong>
                 </span>
               ) : (
                 <span className="text-[var(--text-muted)]">此樓層該室號不屬居屋2025價單</span>

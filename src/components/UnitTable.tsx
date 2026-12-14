@@ -170,8 +170,8 @@ export function UnitTable({
                           color: isAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
                         }}
                       >
-                        <span aria-hidden="true">{isAvail ? '✓' : '✕'}</span>
-                        <span>{isAvail ? '未售' : '已售'}</span>
+                        <span aria-hidden="true">{isAvail ? '✓' : u.status === 'selected' ? '◷' : '✕'}</span>
+                        <span>{isAvail ? '未售' : u.status === 'selected' ? '已選' : '已售'}</span>
                       </span>
                     </td>
                   </tr>

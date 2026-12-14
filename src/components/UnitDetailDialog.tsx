@@ -156,8 +156,8 @@ export function UnitDetailDialog({
                   color: isAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
                 }}
               >
-                <span aria-hidden="true">{isAvail ? '✓' : '✕'}</span>
-                <span>{isAvail ? '未售可選' : '已售出'}</span>
+                <span aria-hidden="true">{isAvail ? '✓' : unit.status === 'selected' ? '◷' : '✕'}</span>
+                <span>{isAvail ? '未售可選' : unit.status === 'selected' ? '已選' : '已售出'}</span>
               </span>
               {showPlan && <button className="pick-btn mx-1" onClick={()=>showPlan(unit)}>查看平面圖</button>}
               <StarButton unit={unit} saved={saved.has(keyOf(unit))} toggle={toggle}/>
@@ -296,7 +296,7 @@ export function UnitDetailDialog({
                       color: otherAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
                     }}
                   >
-                    {other.floor}樓 {otherAvail ? '✓' : '✕'} ${(other.price / 10000).toFixed(2)}萬
+                    {other.floor}樓 {otherAvail ? '✓' : other.status === 'selected' ? '已選' : '✕'} ${(other.price / 10000).toFixed(2)}萬
                   </button>
                 );
               })}

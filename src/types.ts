@@ -1,11 +1,13 @@
 export type BlockId = string;
 export type EstateSlug = 'kai-yeung' | 'wui-hei' | 'ying-fai' | 'long-fung' | 'yu-fung';
-export type UnitStatus = 'available' | 'sold';
+export type UnitStatus = 'available' | 'sold' | 'selected';
 export type FloorplanMode = 'floor' | 'heatmap' | 'estate';
 export type StatusFilter = 'all' | 'available' | 'sold';
 export type AreaCategory = 'all' | 'studio' | 'oneBed' | 'twoBed';
 
 export interface EstateIndexEntry {
+  statusFailed?: boolean;
+  totalSelected?: number;
   slug: EstateSlug;
   name: string;
   nameEn: string;

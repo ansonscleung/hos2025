@@ -1,12 +1,14 @@
 {
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月11日 20:18",
-  "lastUpdatedIso": "2026-12-11T20:18:00+08:00",
+  "lastUpdatedText": "2026年12月14日 19:14",
+  "lastUpdatedIso": "2026-12-14T19:14:00+08:00",
   "totalUnits": 6926,
-  "totalAvailable": 827,
-  "totalSold": 6099,
+  "totalAvailable": 554,
+  "totalSold": 6342,
+  "totalSelected": 30,
   "estates": [
     {
+      "statusFailed": false,
       "slug": "kai-yeung",
       "name": "啟陽苑",
       "nameEn": "Kai Yeung Court",
@@ -22,10 +24,12 @@
       "totalUnits": 1090,
       "totalAvailable": 0,
       "totalSold": 1090,
-      "lastUpdatedText": "2026年12月11日 20:18",
-      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+      "totalSelected": 0,
+      "lastUpdatedText": "2026年12月14日 19:14",
+      "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "statusFailed": false,
       "slug": "wui-hei",
       "name": "匯熙苑",
       "nameEn": "Wui Hei Court",
@@ -39,12 +43,14 @@
         "B"
       ],
       "totalUnits": 820,
-      "totalAvailable": 1,
-      "totalSold": 819,
-      "lastUpdatedText": "2026年12月11日 20:18",
-      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+      "totalAvailable": 0,
+      "totalSold": 820,
+      "totalSelected": 0,
+      "lastUpdatedText": "2026年12月14日 19:14",
+      "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "statusFailed": false,
       "slug": "ying-fai",
       "name": "影輝苑",
       "nameEn": "Ying Fai Court",
@@ -58,12 +64,14 @@
         "B"
       ],
       "totalUnits": 1408,
-      "totalAvailable": 244,
-      "totalSold": 1164,
-      "lastUpdatedText": "2026年12月11日 20:18",
-      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+      "totalAvailable": 178,
+      "totalSold": 1222,
+      "totalSelected": 8,
+      "lastUpdatedText": "2026年12月14日 19:14",
+      "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "statusFailed": false,
       "slug": "long-fung",
       "name": "朗風苑",
       "nameEn": "Long Fung Court",
@@ -79,12 +87,14 @@
         "D"
       ],
       "totalUnits": 1730,
-      "totalAvailable": 223,
-      "totalSold": 1507,
-      "lastUpdatedText": "2026年12月11日 20:18",
-      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+      "totalAvailable": 98,
+      "totalSold": 1617,
+      "totalSelected": 15,
+      "lastUpdatedText": "2026年12月14日 19:14",
+      "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     },
     {
+      "statusFailed": false,
       "slug": "yu-fung",
       "name": "裕豐苑",
       "nameEn": "Yu Fung Court",
@@ -100,10 +110,11 @@
         "D"
       ],
       "totalUnits": 1878,
-      "totalAvailable": 359,
-      "totalSold": 1519,
-      "lastUpdatedText": "2026年12月11日 20:18",
-      "lastUpdatedIso": "2026-12-11T20:18:00+08:00"
+      "totalAvailable": 278,
+      "totalSold": 1593,
+      "totalSelected": 7,
+      "lastUpdatedText": "2026年12月14日 19:14",
+      "lastUpdatedIso": "2026-12-14T19:14:00+08:00"
     }
   ]
 }

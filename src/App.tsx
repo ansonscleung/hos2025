@@ -504,7 +504,7 @@ export function App() {
               setFloorplanMode('floor');
               setSelectedUnitStack(u.unit);
               setFloorOnly(true);
-              patch({status:u.status, query:''});
+              patch({status:u.status === 'selected' ? 'all' : u.status, query:''});
               syncUrl(u.slug, null);
             }}
             toggle={toggleSaved} saved={savedKeys}

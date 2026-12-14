@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import os
+import time
 import io
 import json
 import re
@@ -28,7 +30,7 @@ UPDATED_RE = re.compile(
     r"最後更新日期:\s*(\d{4})年(\d{1,2})月(\d{1,2})日\s*(\d{1,2})時(\d{1,2})分"
 )
 REMAINING_RE = re.compile(r"剩餘單位數目:\s*(\d+)")
-UNIT_RE = re.compile(r"([G\d]+)樓單位(\d+)")
+UNIT_RE = re.compile(r"([G\d]+)\s*樓\s*單\s*位\s*(\d+)")
 
 
 def build_session() -> requests.Session:
@@ -137,7 +139,7 @@ def parse_status_pdf(pdf_bytes: bytes, estate_name: str, expected_block: str) ->
     quota_header = "以下為申請類別的尚餘配額/可選單位數目:"
     if quota_header in zh_section:
         after_quota = zh_section.split(quota_header, 1)[1]
-        for marker in ("以下為未售單位:", "以下為已售單位:"):
+        for marker in ("以下為未售單位:", "以下為已選單位:", "以下為已售單位:"):
             if marker in after_quota:
                 after_quota = after_quota.split(marker, 1)[0]
         for line in after_quota.splitlines():
@@ -148,38 +150,26 @@ def parse_status_pdf(pdf_bytes: bytes, estate_name: str, expected_block: str) ->
                 if val_m:
                     quotas[label.strip()] = int(val_m.group(1))
 
-    # Available units section is omitted by HKHA when 0 units remain
-    avail_section = ""
-    if "以下為未售單位:" in zh_section:
-        avail_tail = zh_section.split("以下為未售單位:", 1)[1]
-        avail_section = (
-            avail_tail.split("以下為已售單位:", 1)[0]
-            if "以下為已售單位:" in avail_tail
-            else avail_tail
-        )
-
-    sold_section = (
-        zh_section.split("以下為已售單位:", 1)[1] if "以下為已售單位:" in zh_section else ""
-    )
+    sections = re.split(r"以下為(未售|已選|已售)單位[:：]", zh_section)
+    groups = dict(zip(sections[1::2], sections[2::2]))
 
     def to_id(floor_raw: str, unit_raw: str) -> str:
         fl = 0 if floor_raw == "G" else int(floor_raw)
         return f"{expected_block}-{fl}-{int(unit_raw)}"
 
-    available_ids = [to_id(f, u) for f, u in UNIT_RE.findall(avail_section)]
-    sold_ids = [to_id(f, u) for f, u in UNIT_RE.findall(sold_section)]
+    def ids(label):
+        return [to_id(f, u) for f, u in UNIT_RE.findall(groups.get(label, ""))]
 
+    available_ids, selected_ids, sold_ids = ids("未售"), ids("已選"), ids("已售")
     if len(available_ids) != reported_remaining:
         raise ValueError(
             f"[{estate_name} {expected_block}] Available count mismatch: "
             f"parsed {len(available_ids)} vs header {reported_remaining}"
         )
 
-    overlap = set(available_ids) & set(sold_ids)
-    if overlap:
-        raise ValueError(
-            f"[{estate_name} {expected_block}] Overlap between available and sold: {sorted(overlap)[:5]}"
-        )
+    combined = available_ids + selected_ids + sold_ids
+    if len(set(combined)) != len(combined):
+        raise ValueError(f"[{estate_name} {expected_block}] Duplicate unit")
 
     return {
         "lastUpdatedText": last_updated_text,
@@ -188,6 +178,7 @@ def parse_status_pdf(pdf_bytes: bytes, estate_name: str, expected_block: str) ->
         "quotas": quotas,
         "availableIds": available_ids,
         "soldIds": sold_ids,
+        "selectedIds": selected_ids,
     }
 
 
@@ -232,20 +223,23 @@ def fetch_estate_status(session: requests.Session, estate: dict) -> dict:
         merged_quotas.update(info["quotas"])
         for uid in info["availableIds"]:
             units_status[uid] = "available"
+        for uid in info["selectedIds"]:
+            units_status[uid] = "selected"
         for uid in info["soldIds"]:
             units_status[uid] = "sold"
 
     units_path = DATA_ESTATES_DIR / slug / "units.json"
-    if units_path.exists():
-        units_data = json.loads(units_path.read_text(encoding="utf-8"))
-        known_ids = {u["id"] for u in units_data.get("units", [])}
-        status_ids = set(units_status.keys())
-        missing = known_ids - status_ids
-        extra = status_ids - known_ids
-        if missing or extra:
-            raise ValueError(
-                f"[{slug}] Mismatch vs units.json: missing={len(missing)}, extra={len(extra)}"
-            )
+    if not units_path.exists():
+        raise FileNotFoundError(units_path)
+    units_data = json.loads(units_path.read_text(encoding="utf-8"))
+    known_ids = {u["id"] for u in units_data.get("units", [])}
+    status_ids = set(units_status.keys())
+    missing = known_ids - status_ids
+    extra = status_ids - known_ids
+    if missing or extra:
+        raise ValueError(
+            f"[{slug}] Mismatch vs units.json: missing={sorted(missing)[:10]}, extra={sorted(extra)[:10]}"
+        )
 
     latest_block = max(
         estate["blocks"], key=lambda b: parsed_blocks[b]["lastUpdatedIso"]
@@ -257,10 +251,12 @@ def fetch_estate_status(session: requests.Session, estate: dict) -> dict:
     for block in estate["blocks"]:
         avail_n = len(parsed_blocks[block]["availableIds"])
         sold_n = len(parsed_blocks[block]["soldIds"])
+        selected_n = len(parsed_blocks[block]["selectedIds"])
         blocks_summary[block] = {
+            "selected": selected_n,
             "available": avail_n,
             "sold": sold_n,
-            "total": avail_n + sold_n,
+            "total": avail_n + sold_n + selected_n,
             "sourceUrl": pdf_urls[block],
             "lastUpdatedIso": parsed_blocks[block]["lastUpdatedIso"],
         }
@@ -276,7 +272,8 @@ def fetch_estate_status(session: requests.Session, estate: dict) -> dict:
         "lastUpdatedText": latest_text,
         "lastUpdatedIso": latest_iso,
         "fetchedAtIso": datetime.now(HKT).replace(microsecond=0).isoformat(),
-        "totalUnits": total_avail + total_sold,
+        "totalUnits": len(known_ids),
+        "totalSelected": len(known_ids) - total_avail - total_sold,
         "totalAvailable": total_avail,
         "totalSold": total_sold,
         "quotas": merged_quotas,
@@ -285,10 +282,40 @@ def fetch_estate_status(session: requests.Session, estate: dict) -> dict:
     }
 
     status_path = DATA_ESTATES_DIR / slug / "status.json"
+    if status_path.exists():
+        previous = json.loads(status_path.read_text(encoding="utf-8"))
+        history = previous.get("history", {})
+        for block, summary in blocks_summary.items():
+            if summary["lastUpdatedIso"] < previous["blocks"][block]["lastUpdatedIso"]:
+                raise ValueError(f"{block}: older snapshot")
+        for uid, state in sorted_units_status.items():
+            if previous["units"].get(uid) != state:
+                stamp = blocks_summary[uid.split("-")[0]]["lastUpdatedIso"]
+                history.setdefault(uid, []).append({"status": state, "asOf": stamp})
+        if history:
+            new_payload["history"] = history
     changed = write_if_changed(status_path, new_payload, semantic_status_snapshot)
     action = "Updated" if changed else "Unchanged"
-    print(f"[{slug}] {action} {status_path}: {latest_text} | Available {total_avail}/{total_avail + total_sold}")
+    print(f"[{slug}] {action} {status_path}: {latest_text} | Available {total_avail}/{len(known_ids)}")
     return new_payload
+
+
+def refresh(label, operation):
+    for attempt in range(2):
+        try:
+            result = operation()
+            message = f"{label}: checked"
+            break
+        except Exception as exc:
+            message = f"{label}: keeping previous data ({exc})"
+            print(f"::warning::{message}")
+            result = None
+            if not attempt:
+                time.sleep(4)
+    if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as out:
+            print(f"- {message}", file=out)
+    return result
 
 
 def main() -> None:
@@ -301,9 +328,14 @@ def main() -> None:
 
     statuses_by_slug: dict[str, dict] = {}
     for estate in targets:
-        statuses_by_slug[estate["slug"]] = fetch_estate_status(session, estate)
+        slug = estate["slug"]
+        result = refresh(slug, lambda: fetch_estate_status(session, estate))
+        if result:
+            statuses_by_slug[slug] = result
 
     # Rebuild master estates.json whenever running all estates (or load existing for single)
+    previous = json.loads((DATA_DIR / "estates.json").read_text(encoding="utf-8"))
+    old = {e["slug"]: e for e in previous["estates"]}
     index_entries = []
     for estate in ESTATES:
         slug = estate["slug"]
@@ -314,6 +346,7 @@ def main() -> None:
             st = json.loads(existing_status_path.read_text(encoding="utf-8"))
         index_entries.append(
             {
+                "statusFailed": slug not in statuses_by_slug if estate in targets else old[slug].get("statusFailed", False),
                 "slug": slug,
                 "name": estate["name"],
                 "nameEn": estate["nameEn"],
@@ -326,6 +359,7 @@ def main() -> None:
                 "totalUnits": st["totalUnits"],
                 "totalAvailable": st["totalAvailable"],
                 "totalSold": st["totalSold"],
+                "totalSelected": st.get("totalSelected", 0),
                 "lastUpdatedText": st["lastUpdatedText"],
                 "lastUpdatedIso": st["lastUpdatedIso"],
             }
@@ -339,6 +373,7 @@ def main() -> None:
         "totalUnits": sum(e["totalUnits"] for e in index_entries),
         "totalAvailable": sum(e["totalAvailable"] for e in index_entries),
         "totalSold": sum(e["totalSold"] for e in index_entries),
+        "totalSelected": sum(e["totalSelected"] for e in index_entries),
         "estates": index_entries,
     }
 

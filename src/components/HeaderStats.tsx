@@ -39,6 +39,7 @@ export function HeaderStats({
               <div>尚餘 <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} 伙（{remainPct}%）</div>
               <span>一人申請者尚餘配額 <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> 個</span>
             </div>
+            {Boolean(estateMeta.totalSelected) && <span>已選 {estateMeta.totalSelected} 伙（未計入已售）</span>}
             <span>僅計居屋 2025，不含特設銷售</span>
           </div>
           <div className="flex flex-col gap-1 sm:items-end">
@@ -75,6 +76,7 @@ export function HeaderStats({
         </div>
       </div>
 
+      {estateMeta.statusFailed && <p role="status" className="text-sm text-amber-600">本苑更新失敗，暫時顯示上次有效資料。</p>}
       {isPlaceholderFloorplan && !noticeDismissed && (
         <div className="flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-3 text-sm">
           <div className="flex items-start gap-2.5">
