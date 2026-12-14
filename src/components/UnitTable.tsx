@@ -30,6 +30,7 @@ const QUICK_SORT_BUTTONS: { key: SortColumn; label: string }[] = [
   { key: 'price', label: '售價' },
   { key: 'pricePerSqft', label: '呎價' },
   { key: 'areaSqft', label: '面積' },
+  { key: 'saleDate', label: '成交日期' },
 ];
 
 function shortOrientation(raw: string): string {
@@ -57,6 +58,7 @@ export function UnitTable({
 
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label="快速排序">
           {QUICK_SORT_BUTTONS.map((btn) => {
+            if (btn.key === 'saleDate' && !units.some(u => u.status === 'sold')) return null;
             const active = sortColumn === btn.key;
             const arrow = active ? (sortDirection === 'ascending' ? ' ▲' : ' ▼') : '';
             return (
@@ -154,6 +156,10 @@ export function UnitTable({
                           <span>主窗 <strong className="font-medium text-[var(--text-main)]">{u.windowDir}</strong></span>
                           {u.positionDir && <span>位置 <strong className="font-medium text-[var(--text-main)]">大廈{u.positionDir}面</strong></span>}
                         </> : shortOrientation(u.orientation)}
+                        {u.status === 'sold' && <span className="tabular-nums">
+                          {u.transaction ? <time dateTime={u.transaction.date}>{u.transaction.date} 成交</time> :
+                            u.registerUrl ? '成交日期待官方公布' : '成交紀錄暫未載入'}
+                        </span>}
                       </span>
                     </td>
                     <td className="col-price">

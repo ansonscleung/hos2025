@@ -61,6 +61,7 @@ export function FilterBar({
     statusFilter === 'available' ? '只看未售' : statusFilter === 'sold' ? '只看已售' : '全部單位',
     {all:'', studio:'開放式', oneBed:'一房', twoBed:'兩房'}[areaCategory],
     maxPriceWan && '≤ ' + maxPriceWan + ' 萬', searchQuery, floorOnly && '本層',
+    filters.salePeriod && {today:'今日成交', week:'近七日成交', custom:'自訂成交日期'}[filters.salePeriod],
     extraCount > 0 && '另有 ' + extraCount + ' 項',
   ].filter(Boolean).join(' · ');
   const overview = floorplanMode === 'estate';
@@ -216,7 +217,8 @@ export function FilterBar({
             <button
               key={val}
               type="button"
-              onClick={() => patch({ status: val })}
+              onClick={() => patch(val === 'sold' ? {status: val} :
+                {status: val, salePeriod:'', saleFrom:'', saleTo:''})}
               aria-pressed={statusFilter === val}
               className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                 statusFilter === val
@@ -295,6 +297,25 @@ export function FilterBar({
             <input className="pick-input w-20" type="number" min="0" step={key==='minPrice' ? .01 : 1}
               placeholder="不限" value={filters[key]} onChange={e=>patch({[key]: e.target.value})}/>
           </label>)}
+        <label className="flex items-center gap-1">成交日期
+          <select className="pick-input" value={filters.salePeriod ?? ''}
+            onChange={e=>{
+              const salePeriod = e.target.value as Filters['salePeriod'];
+              patch({salePeriod, status:salePeriod ? 'sold' : statusFilter, saleFrom:'', saleTo:''});
+            }}>
+            <option value="">不限</option>
+            <option value="today">今日</option>
+            <option value="week">近七日</option>
+            <option value="custom">自訂日期</option>
+          </select>
+        </label>
+        {filters.salePeriod === 'custom' && <>
+          <label>由 <input type="date" className="pick-input" aria-label="成交起始日期"
+            value={filters.saleFrom} onChange={e=>patch({saleFrom:e.target.value})}/></label>
+          <label>至 <input type="date" className="pick-input" aria-label="成交結束日期"
+            value={filters.saleTo} onChange={e=>patch({saleTo:e.target.value})}/></label>
+          {filters.saleTo && filters.saleFrom > filters.saleTo && <span role="alert">結束日期不可早於起始日期</span>}
+        </>}
         <label className="flex items-center gap-1">排除
           <input className="pick-input w-40" placeholder="例：A座、B3室、8室" value={filters.exclude}
             onChange={e=>patch({exclude:e.target.value})}/>

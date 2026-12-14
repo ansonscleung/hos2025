@@ -129,6 +129,7 @@ export function UnitDetailDialog({
     };
   }, []);
 
+  const lastChange = unit?.history?.at(-1);
   const isAvail = unit?.status === 'available';
   const greenDown = unit ? Math.round(unit.price * 0.05) : 0;
   const whiteDown = unit ? Math.round(unit.price * 0.1) : 0;
@@ -222,6 +223,33 @@ export function UnitDetailDialog({
             </div>
           </div>
 
+          {(unit.status === 'sold' || !!unit.transactions?.length || !!unit.history?.length) && (
+            <section className="mt-4 space-y-2 rounded-lg border border-[var(--border-subtle)] p-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-semibold">成交紀錄</h2>
+                {unit.registerUrl && <a className="text-xs text-[var(--accent)] hover:underline"
+                  href={unit.registerUrl + '#page=' + (unit.transaction?.page ?? unit.transactions?.at(-1)?.page ?? 1)}
+                  target="_blank" rel="noreferrer">官方成交紀錄冊 ↗</a>}
+              </div>
+              {unit.status === 'sold' && (unit.transaction ?
+                <dl className="grid grid-cols-2 gap-2">
+                  <div><dt className="text-xs text-[var(--text-muted)]">買賣協議日期</dt>
+                    <dd className="font-semibold">{unit.transaction.date}</dd></div>
+                  <div><dt className="text-xs text-[var(--text-muted)]">官方成交金額</dt>
+                    <dd className="font-semibold">HK${unit.transaction.price.toLocaleString()}</dd></div>
+                </dl> : <p>{unit.registerUrl ? '成交日期及金額待官方公布' : '成交紀錄暫未載入'}</p>)}
+              {lastChange?.status === 'sold' && unit.status === 'sold' &&
+                <p className="text-xs">首次確認已售　{lastChange.asOf.slice(0,16).replace('T',' ')}（香港時間）</p>}
+              {unit.transactions?.filter(t=>t.cancelled).map(t=>
+                <p key={t.date + '-' + t.cancelled} className="text-xs">{t.date} 協議已於 {t.cancelled} 撤銷</p>)}
+              {!!unit.history?.length && <details className="text-xs text-[var(--text-muted)]">
+                <summary className="cursor-pointer">銷售狀態變動（官方快照時間）</summary>
+                {unit.history.map((event,i)=><p key={i}>{event.asOf.slice(0,16).replace('T',' ')}　
+                  {{sold:'已售',selected:'已選',available:'重新可選'}[event.status]}</p>)}
+                <p>時間取自首次觀察到狀態改變的官方資料，並非實際選樓或簽約時間。</p>
+              </details>}
+            </section>
+          )}
           {/* Orientation & View */}
           <div className="mt-4 rounded-lg border border-[var(--border-subtle)] p-3 text-sm">
             <div className="flex flex-wrap items-center gap-1.5 font-semibold">

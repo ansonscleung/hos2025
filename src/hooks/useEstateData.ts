@@ -177,12 +177,16 @@ function mergeBundle(bundle: EstateBundle | null) {
       const status = statusData.units[u.id];
       const coord = floorplanCoords.blocks?.[u.block]?.units?.[String(u.unit)];
       const transactions = bundle.register?.units[u.id];
-      const active = transactions?.filter(row => !row.cancelled);
+      // A register can lag a cancellation and subsequent resale.
+      const history = statusData.history?.[u.id];
+      const reopened = history?.filter(event => event.status === 'available').at(-1);
+      const active = transactions?.filter(row => !row.cancelled &&
+        (!reopened || row.date >= reopened.asOf.slice(0,10)));
       const item: MergedUnit = {
         transactions,
         transaction: status === 'sold' && active?.length === 1 ? active[0] : undefined,
         registerUrl: bundle.register?.sourceUrl,
-        history: statusData.history?.[u.id],
+        history,
         ...u,
         slug: unitsData.slug as EstateSlug,
         estate: unitsData.estate,
@@ -216,7 +220,7 @@ function mergeBundle(bundle: EstateBundle | null) {
     return { mergedUnits: merged, unitsByKey: map, stackSummaryByBlock: stacks };
 }
 
-export function useCatalogue(index: EstatesIndexData | null, enabled: boolean) {
+export function useCatalogue(index: EstatesIndexData | null, enabled: boolean, checkedAt: string) {
   const [units, setUnits] = useState<MergedUnit[] | null>(null);
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -228,6 +232,6 @@ export function useCatalogue(index: EstatesIndexData | null, enabled: boolean) {
       .then(groups => { if (!cancelled) setUnits(groups.flat()); })
       .catch(() => { if (!cancelled) setError(true); });
     return () => { cancelled = true; };
-  }, [index, enabled, retry]);
+  }, [index, enabled, retry, checkedAt]);
   return { units, error, retry: () => setRetry(n => n + 1) };
 }

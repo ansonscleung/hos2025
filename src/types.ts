@@ -160,5 +160,5 @@ export interface MergedUnit extends UnitPriceRecord {
   viewNote: string;
 }
 
-export type SortColumn = 'floor' | 'unit' | 'areaSqft' | 'price' | 'pricePerSqft' | 'status';
+export type SortColumn = 'floor' | 'unit' | 'areaSqft' | 'price' | 'pricePerSqft' | 'status' | 'saleDate';
 export type SortDirection = 'ascending' | 'descending';

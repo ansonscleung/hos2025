@@ -62,7 +62,7 @@ function getInitialUrlParams(): {
 
 const zhCollator = new Intl.Collator('zh-HK', { numeric: true, sensitivity: 'base' });
 
-import { defaults, keyOf, makeFilter, queryBlock, useLocal, type Filters, type Saved, type View } from './selection';
+import { defaults, hkDate, keyOf, makeFilter, queryBlock, useLocal, type Filters, type Saved, type View } from './selection';
 import { Shortlist } from './components/Shortlist';
 import { EstatePlan } from './components/EstatePlan';
 
@@ -105,7 +105,7 @@ export function App() {
   );
   const [view, setView] = useState<View>('plan');
 
-  const catalogue = useCatalogue(estatesIndex, view !== 'plan');
+  const catalogue = useCatalogue(estatesIndex, view !== 'plan', checkedAt);
   const [filters, setFilters, filtersFailed] = useLocal('hos2025.filters.v1', defaults);
   const [saved, setSaved, savedFailed] = useLocal<Saved[]>('hos2025.saved.v1', []);
   const [removed, setRemoved] = useState<{ item: Saved; index: number } | null>(null);
@@ -226,7 +226,8 @@ export function App() {
   }
 
   const source = view === 'plan' ? mergedUnits : catalogue.units ?? [];
-  const matches = useMemo(() => makeFilter(filters), [filters]);
+  const today = hkDate();
+  const matches = useMemo(() => makeFilter(filters, today), [filters, today]);
   const restrictFloor = floorOnly && view === 'plan' && floorplanMode === 'floor';
   const planMatches = useMemo(() => new Set(mergedUnits.filter(u => matches(u) &&
     (filters.status === 'all' || u.status === filters.status) &&
@@ -259,7 +260,11 @@ export function App() {
     const factor = sortDirection === 'ascending' ? 1 : -1;
     return [...filtered].sort((a, b) => {
       let cmp = 0;
-      if (sortColumn === 'status') {
+      if (sortColumn === 'saleDate') {
+        const left = a.transaction?.date, right = b.transaction?.date;
+        if (!left || !right) return Number(Boolean(right)) - Number(Boolean(left));
+        cmp = left.localeCompare(right);
+      } else if (sortColumn === 'status') {
         cmp = zhCollator.compare(a.status, b.status);
       } else {
         cmp = a[sortColumn] - b[sortColumn];
@@ -308,7 +313,7 @@ export function App() {
     setSortColumn(col);
     setSortDirection(nextDir);
     setSortAnnouncement(
-      `已按 ${col} ${nextDir === 'ascending' ? '由小到大' : '由大到小'}排序，共 ${filteredAndSortedUnits.length} 個單位`,
+      `已按 ${col === 'saleDate' ? '成交日期' : col} ${nextDir === 'ascending' ? '由小到大' : '由大到小'}排序，共 ${filteredAndSortedUnits.length} 個單位`,
     );
   }
 
@@ -386,6 +391,8 @@ export function App() {
             statusData={statusData}
             isPlaceholderFloorplan={floorplanCoords.isPlaceholder}
           />}
+          {view !== 'plan' && catalogue.units && catalogue.error &&
+            <button className="pick-btn" onClick={catalogue.retry}>跨苑資料未能更新，現顯示上次結果。按此重試</button>}
           {view !== 'plan' && !catalogue.units && (catalogue.error
             ? <button className="pick-btn" onClick={catalogue.retry}>未能載入全部屋苑，按此重試</button>
             : <p role="status">正在載入五個屋苑…</p>)}
@@ -505,7 +512,7 @@ export function App() {
               setFloorplanMode('floor');
               setSelectedUnitStack(u.unit);
               setFloorOnly(true);
-              patch({status:u.status === 'selected' ? 'all' : u.status, query:''});
+              patch({status:u.status === 'selected' ? 'all' : u.status, query:'', salePeriod:'', saleFrom:'', saleTo:''});
               syncUrl(u.slug, null);
             }}
             toggle={toggleSaved} saved={savedKeys}

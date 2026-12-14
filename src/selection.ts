@@ -8,6 +8,7 @@ export const address = (u: MergedUnit) => u.estate + ' ' + u.block + '座 ' + u.
 export const defaults = {
   status: 'available' as StatusFilter, category: 'all' as AreaCategory,
   minPrice: '', maxPrice: '', minArea: '', maxArea: '', minFloor: '', maxFloor: '',
+  salePeriod: '' as '' | 'today' | 'week' | 'custom', saleFrom: '', saleTo: '',
   maxPsf: '', exclude: '', query: '', estates: [] as EstateSlug[],
 };
 export type Filters = typeof defaults;
@@ -42,10 +43,19 @@ function matches(u: MergedUnit, raw: string) {
   return /^\d+$/.test(q) && (+q === u.unit || +q === u.floor);
 }
 
-export function makeFilter(f: Filters) {
+export function hkDate(now = Date.now()) {
+  return new Date(now + 8 * 3600000).toISOString().slice(0,10);
+}
+
+export function makeFilter(f: Filters, today = hkDate()) {
+  const start = f.salePeriod === 'custom' ? f.saleFrom :
+    f.salePeriod === 'week' ? hkDate(Date.parse(today) - 6 * 86400000) : today;
+  const end = f.salePeriod === 'custom' ? f.saleTo : today;
   const q = normalize(f.query);
   const excluded = f.exclude.split(/[,，、\s]+/).filter(Boolean).map(normalize);
   return (u: MergedUnit) =>
+    (!f.salePeriod || Boolean(u.transaction && (!start || u.transaction.date >= start)
+      && (!end || u.transaction.date <= end))) &&
     (f.category === 'all' || unitType(u.areaSqft).category === f.category) &&
     (!f.minPrice || u.price >= Math.round(+f.minPrice * 10000)) &&
     (!f.maxPrice || u.price <= Math.round(+f.maxPrice * 10000)) &&
