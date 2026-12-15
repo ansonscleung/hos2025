@@ -55,7 +55,7 @@ python scripts/parse_price_list.py
 
 1. 將專案推送至 GitHub repository（預設分支 `main`）。
 2. 前往 **Settings → Pages**，將 **Source** 設為 **GitHub Actions**。
-3. Workflow `.github/workflows/daily-update.yml` 在 main push 時建置網站，排程及手動觸發時更新資料。排程若無變動且線上版本一致便跳過部署。資料更新時重用相同前端版本的快取，快取未命中則重新建置。手動觸發可補發。
+3. Workflow `.github/workflows/daily-update.yml` 在推送至 main、排程及手動觸發時，均先下載五苑銷售情況和成交紀錄冊，驗證並重算統計，有變動才提交資料。推送至 main 會重新建置前端。排程及手動觸發會優先重用前端快取，快取未命中才重新建置。排程若無變動且線上版本一致便跳過部署，手動觸發可補發。
 
 
 ### 資料時效與監察
