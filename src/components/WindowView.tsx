@@ -1,144 +1,130 @@
-import { useEffect, useRef, useState } from 'react';
-import { maps } from '../mapProjection';
-import neighbours from '../yingNeighbours.json';
-import { useEstatePlan, type EstateProps } from './EstatePlan';
-import type { UnitPriceRecord } from '../types';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {maps} from '../mapProjection';
+import {useEstatePlan,type EstateProps} from './EstatePlan';
+import type {UnitPriceRecord} from '../types';
+import {clock,court,daylight,exposure,level,loadWorld,sun,xy,type World} from '../yingScene';
+import {createScene} from '../yingRenderer';
 
-type Props = Pick<EstateProps,'estate'|'coords'|'stacks'|'block'|'selected'|'select'> & {
-  floor: number;
-  units: UnitPriceRecord[];
-  setFloor: (n:number)=>void;
+type Props=Pick<EstateProps,'estate'|'coords'|'stacks'|'block'|'selected'|'select'> & {
+  floor:number; units:UnitPriceRecord[]; setFloor:(n:number)=>void;
 };
+let pending:Promise<World>|undefined;
 
-// Brochure PDF pp. 87, 25–31. The 2.79 m interval starts AT the top flat.
-function level(block:string, floor:number) {
-  return block === 'A' ? 57.55 + (floor-2)*2.75 : 63.05 + (floor-3)*2.75;
-}
-
-const {position} = maps['ying-fai'];
-type Point = {lat:number;lng:number};
-type Wall = {x:number;y:number;dx:number;dy:number;top:number;base:number;step:number;local:boolean};
-
-function render(canvas:HTMLCanvasElement, origin:Point, bearing:number, eye:number,
-  plan:ReturnType<typeof useEstatePlan>, current:number, ground:number) {
-  const ctx = canvas.getContext('2d')!;
-  const walls:Wall[] = [];
-  function building(points:Point[],base:number,top:number,step:number,local:boolean) {
-    points.forEach((a,i)=>{
-      const b = points[(i+1)%points.length];
-      walls.push({x:(a.lng-origin.lng)*102930,y:(a.lat-origin.lat)*110750,
-        dx:(b.lng-a.lng)*102930,dy:(b.lat-a.lat)*110750,base,top,step,local});
-    });
-  }
-  plan.targets.forEach(({block},i)=>{
-    if(i===current) return;
-    building(plan.config.units[i].points.map(([x,y])=>position(x,y)),level(block,block==='A'?2:3),
-      level(block,block==='A'?39:38)+2.79,2.75,true);
-  });
-  for(const n of neighbours) building(n.points.map(([lat,lng])=>({lat,lng})),ground,ground+n.levels*3,3,false);
-
-  const {width:w,height:h}=canvas;
-  const horizon=h*.39, focal=w/2;
-  const sky=ctx.createLinearGradient(0,0,0,h);
-  sky.addColorStop(0,'#81bcda');
-  sky.addColorStop(.39,'#eff6f7');
-  sky.addColorStop(.391,'#d9e5e3');
-  sky.addColorStop(1,'#a5bbb6');
-  ctx.fillStyle=sky;
-  ctx.fillRect(0,0,w,h);
-  // Intersect one horizontal ray per pixel column with vertical facades.
-  for(let col=0;col<w;col++){
-    const offset=Math.atan((col-w/2)/focal);
-    const angle=bearing*Math.PI/180+offset;
-    const rx=Math.sin(angle), ry=Math.cos(angle);
-    const hits=[];
-    for(const wall of walls){
-      const {x,y,dx,dy}=wall;
-      const det=rx*dy-ry*dx;
-      if(Math.abs(det)<1e-8) continue;
-      const u=(x*ry-y*rx)/det;
-      const distance=(x*dy-y*dx)/det;
-      if(u>=0 && u<=1 && distance>0.5) hits.push({wall,distance});
-    }
-    let bottom=h;
-    for(const {wall,distance} of hits.sort((a,b)=>a.distance-b.distance)){
-      const scale=focal/(distance*Math.cos(offset));
-      const roof=Math.max(0,Math.round(horizon+(eye-wall.top)*scale));
-      if(roof>=bottom) continue;
-      const shade=Math.round(43+17*Math.abs(wall.dx)/Math.hypot(wall.dx,wall.dy)+Math.min(20,distance/20));
-      ctx.fillStyle=wall.local?'hsl(202 28% '+shade+'%)':'hsl(32 28% '+shade+'%)';
-      ctx.fillRect(col,roof,1,bottom-roof);
-      ctx.fillStyle='#ffffff50';
-      ctx.fillRect(col,roof,1,1);
-      if(scale*wall.step>4){
-        for(let z=wall.base;z<wall.top-.1;z+=wall.step){
-          const y=Math.round(horizon+(eye-z)*scale);
-          if(y>=roof && y<bottom) ctx.fillRect(col,y,1,1);
-        }
-      }
-      bottom=roof;
-      if(!bottom) break;
-    }
-  }
-}
-
-export default function WindowView(props:Props) {
+export default function WindowView(props:Props){
   const plan=useEstatePlan(props);
+  const [world,setWorld]=useState<World>();
+  const [error,setError]=useState('');
+  const [pan,setPan]=useState(0),[pitch,setPitch]=useState(3);
+  const [day,setDay]=useState(()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10));
+  const [minute,setMinute]=useState(960);
+  const [aerial,setAerial]=useState(true);
+  const [photo,setPhoto]=useState('');
+  const [picked,setPicked]=useState('');
   const canvas=useRef<HTMLCanvasElement>(null);
-  const [pan,setPan]=useState(0);
-  const [ground,setGround]=useState(35);
+  const scene=useRef<ReturnType<typeof createScene>|null>(null);
   const {block,floor,units}=props;
   const flats=units.filter(u=>u.block===block && u.floor===floor).sort((a,b)=>a.unit-b.unit);
-  const unit=props.selected ?? flats[0]?.unit;
-  const index=plan.targets.findIndex(t=>t.block===block && t.unit===unit);
+  const unit=props.selected??flats[0]?.unit;
+  const index=plan.targets.findIndex(t=>t.block===block&&t.unit===unit);
   const coord=plan.config.units[index];
+  const valid=flats.some(u=>u.unit===unit)&&!!coord?.windowPoint&&coord.windowBearing!==undefined;
+  const floors=units.filter(u=>u.block===block&&u.unit===unit).map(u=>u.floor).sort((a,b)=>a-b);
+  const [x,y]=coord?.windowPoint?xy(maps['ying-fai'].position(...coord.windowPoint)):[0,0];
+  const normal=coord?.windowBearing??0;
   const eye=level(block,floor)+1.55;
-  const bearing=((coord?.windowBearing??0)+pan+360)%360;
-  const valid=flats.some(u=>u.unit===unit) && !!coord?.windowPoint && coord.windowBearing!==undefined;
-  const floors=units.filter(u=>u.block===block && u.unit===unit).map(u=>u.floor).sort((a,b)=>a-b);
+  const v=useMemo(()=>({x,y,normal,eye}),[x,y,normal,eye]);
+  const angle=(normal+pan+360)%360;
+  const solar=sun(day,minute);
+  const [rise,set]=daylight(day);
+  const blocks=useMemo(()=>world?[...court(plan,index),...world.buildings]:[],[world,plan,index]);
+  const check=useMemo(()=>world&&exposure(world,blocks,v),[world,blocks,v]);
+  const spans=useMemo(()=>{
+    const ranges:number[][]=[];
+    if(check)for(let m=720;m<set;m+=5){
+      if(check(sun(day,m))!=='可直射')continue;
+      const prev=ranges[ranges.length-1];
+      if(prev?.[1]===m)prev[1]=Math.min(m+5,set);
+      else ranges.push([m,Math.min(m+5,set)]);
+    }
+    return ranges;
+  },[check,day,set]);
   useEffect(()=>{
-    if(valid && canvas.current && coord.windowPoint)
-      render(canvas.current,position(...coord.windowPoint),bearing,eye,plan,index,ground);
-  },[valid,coord,bearing,eye,plan,index,ground]);
-
+    (pending??=loadWorld()).then(setWorld).catch(()=>{pending=undefined;setError('未能載入地形及樓宇，請重新開啟窗景。')});
+  },[]);
+  useEffect(()=>{
+    if(!canvas.current||!valid||!world)return;
+    try{scene.current=createScene(canvas.current,world,blocks)}
+    catch(e){console.error(e);setError('未能啟動 3D 畫面，請檢查 WebGL 2 支援。日照估算仍可使用。')}
+    return ()=>{scene.current?.dispose();scene.current=null};
+  },[world,blocks,valid]);
+  useEffect(()=>{
+    setPicked('');
+    scene.current?.update(v,angle,pitch,sun(day,minute));
+  },[world,blocks,v,angle,pitch,day,minute,valid]);
+  useEffect(()=>{
+    if(!scene.current)return;
+    let live=true;
+    setPhoto(aerial?'載入地政總署影像中…':'');
+    scene.current.aerial(aerial).then(()=>{if(live)setPhoto('')}).catch(()=>{if(live)setPhoto('影像未能載入，現用地形配色。')});
+    return ()=>{live=false};
+  },[world,blocks,valid,aerial]);
+  const focus=()=>{
+    setPan(Math.max(-89,Math.min(89,((solar.az-normal+540)%360)-180)));
+    setPitch(Math.max(-30,Math.min(85,solar.alt)));
+  };
   return <section className="pick-panel space-y-3 text-sm">
     <div className="flex items-center gap-3 flex-wrap">
       <strong>影輝苑 · {block} 座</strong>
       <select className="pick-btn" aria-label="窗景單位" value={valid?unit:''} onChange={e=>props.select(block,+e.target.value)}>
-        {!valid && <option disabled value="">選擇單位</option>}
+        {!valid&&<option disabled value="">選擇單位</option>}
         {flats.map(u=><option key={u.unit} value={u.unit}>{u.unit} 室</option>)}
       </select>
-      {valid && <strong>{floor} 樓 · {coord.windowDir}</strong>}
+      {valid&&<strong>{floor} 樓 · {coord.windowDir}</strong>}
+      {valid&&<a className="underline text-xs" href={`?estate=ying-fai&block=${block}&floor=${floor}&window=${unit}`}>此單位窗景連結</a>}
+      <label className="ml-auto"><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> 航空影像</label>
     </div>
-    {valid ? <>
+    {error&&<p role="alert">{error}</p>}
+    {!valid?<p>請選擇本層有窗向資料的單位。</p>:<>
       <div className="relative overflow-hidden rounded-xl bg-slate-800 text-white">
-        <canvas ref={canvas} width={1080} height={580} className="w-full block" aria-label="客飯廳向外望的樓宇遮擋示意"/>
-        <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-slate-900/75 rounded-full px-3 py-1">{Math.round(bearing)%360}°</div>
-        <div className="absolute bottom-2 left-2 bg-slate-900/75 rounded px-2 py-1 text-xs">視角 90° · 僅示已建模樓宇</div>
-      </div>
-      <div className="flex gap-3 flex-wrap text-xs"><span>🟦 苑內樓翼</span><span>🟫 周邊樓宇估算</span><span>空白位置仍可能有遮擋</span></div>
-      <label className="flex items-center gap-3">樓層
-        <input className="flex-1 min-w-0" type="range" min={0} max={floors.length-1} value={floors.indexOf(floor)} aria-valuetext={floor+' 樓'} onChange={e=>{
-          if(props.selected===null) props.select(block,unit);
-          props.setFloor(floors[+e.target.value]);
+        <canvas ref={canvas} width={1080} height={580} className="w-full block cursor-crosshair" aria-label="點選樓宇或山坡查看資料" onClick={e=>{
+          const r=e.currentTarget.getBoundingClientRect();
+          setPicked(scene.current?.pick((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2)??'');
         }}/>
-        {floor} 樓
-      </label>
-      <label className="flex items-center gap-3">左右望
-        <input className="flex-1 min-w-0" type="range" min={-75} max={75} value={pan} onChange={e=>setPan(+e.target.value)}/>
-        <button className="pick-btn" onClick={()=>setPan(0)}>回正</button>
-      </label>
-      <p>樓面 {level(block,floor).toFixed(3)} mPD · 模擬眼高 {eye.toFixed(3)} mPD</p>
-    </> : <p>請選擇本層有窗向資料的單位。</p>}
-    <div className="text-xs leading-5 space-y-2">
-      <p>以標準層單位輪廓估算，未涵蓋平台、核心筒、天台設施、山勢及全部鄰樓。地面顏色只作背景，不能據此判定海景或開揚程度。</p>
-      <details><summary className="cursor-pointer">高度依據及周邊地面假設</summary>
-        <p><a className="underline" href={props.estate.salesBrochureUrl+'#page=87'} target="_blank" rel="noreferrer">樓書第 85 頁橫截面圖</a>標示 A 座 2 樓 +57.550、B 座 3 樓 +63.050 mPD。其餘樓面按每層 2.75 米推算，頂層至天台 2.79 米。視點高於樓面 1.55 米。</p>
-        <label>周邊樓宇統一假設地面 {ground} mPD，每層 3 米
-          <input className="w-full" type="range" min={0} max={100} value={ground} onChange={e=>setGround(+e.target.value)}/>
+        <div className="absolute top-2 left-2 bg-slate-900/75 rounded px-2 py-1 text-xs pointer-events-none">{world?Math.round(angle)%360+'° · '+clock(minute):'載入地形及樓宇中…'}</div>
+        {aerial&&<a href="https://mapapiportal.hkmapservice.gov.hk/disclaimer" target="_blank" rel="noreferrer" className="absolute bottom-0 right-0 flex items-center bg-white/90 text-black text-[10px]">© Map information from Lands Department<img src="https://api.hkmapservice.gov.hk/mapapi/landsdlogo.jpg" alt="地政總署" className="h-6"/></a>}
+      </div>
+      <p className="text-xs" aria-live="polite">{picked||photo||'點選樓宇查名稱、頂部標高及距離，點選山坡查地形高度。'}</p>
+      <div className="grid grid-cols-2 gap-3">
+        <label>樓層 · {floor} 樓<input className="block w-full" type="range" min={0} max={floors.length-1} value={floors.indexOf(floor)} aria-valuetext={floor+' 樓'} onChange={e=>{
+          if(props.selected===null)props.select(block,unit);
+          props.setFloor(floors[+e.target.value]);
+        }}/></label>
+        <label>左右望 · {Math.round(pan)}°<input className="block w-full" type="range" min={-89} max={89} value={pan} onChange={e=>setPan(+e.target.value)}/></label>
+        <label>俯仰 · {Math.round(pitch)}°<input className="block w-full" type="range" min={-65} max={85} value={pitch} onChange={e=>setPitch(+e.target.value)}/></label>
+        <button className="pick-btn" onClick={()=>{setPan(0);setPitch(3)}}>返回正面窗景</button>
+      </div>
+      <div className="rounded-xl border border-slate-400/40 p-3 space-y-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <strong>日照 · 香港時間</strong>
+          <input type="date" className="pick-input" value={day} onChange={e=>{if(/^\d{4}-\d\d-\d\d$/.test(e.target.value))setDay(e.target.value)}}/>
+          {['06-21','12-21'].map(md=><button key={md} className="pick-btn" onClick={()=>setDay(day.slice(0,5)+md)}>{md==='06-21'?'夏季 6/21':'冬季 12/21'}</button>)}
+          <button className="pick-btn" onClick={()=>setMinute(rise)}>日出 {clock(rise)}</button>
+          <button className="pick-btn" onClick={()=>setMinute(set)}>日落 {clock(set)}</button>
+        </div>
+        <label className="flex items-center gap-2">{clock(minute)}
+          <input className="flex-1 min-w-0" aria-label="香港時間" type="range" min={300} max={1200} value={minute} onChange={e=>setMinute(+e.target.value)}/>
+          <button className="pick-btn" disabled={Math.cos((solar.az-normal)*Math.PI/180)<=0} onClick={focus}>望向太陽</button>
         </label>
-      </details>
-      <a className="underline" href="https://www.openstreetmap.org/copyright">周邊樓宇資料 © OpenStreetMap contributors · ODbL</a>
-    </div>
+        <p>太陽方位 {solar.az.toFixed(1)}° · 仰角 {solar.alt.toFixed(1)}° · <strong>{check?.(solar)}</strong></p>
+        <p>午後可能直射　{!check?'計算中…':spans.map(([a,b])=>clock(a)+'–'+clock(b)).join('、')||'未見直射'}</p>
+        <p className="text-xs">每 5 分鐘檢查一次窗外視點。日出日落按天文時間，山脊或樓宇可提早遮住太陽。未計窗框、簷篷、玻璃及天氣，不能推算室溫。</p>
+      </div>
+      <p>樓面 {level(block,floor).toFixed(3)} mPD · 模擬眼高 {eye.toFixed(3)} mPD</p>
+    </>}
+    <details className="text-xs leading-5"><summary className="cursor-pointer">模型範圍、資料來源及限制</summary>
+      <p><a className="underline" href={props.estate.salesBrochureUrl+'#page=87'} target="_blank" rel="noreferrer">樓書第 85 頁</a> A 座 2 樓 +57.550、B 座 3 樓 +63.050 mPD。每層 2.75 米，頂層至天台 2.79 米。眼高 1.55 米。苑內用標準層輪廓，未計平台、核心筒及天台設施。</p>
+      <p>地政總署 5 米數碼地形模型（約 ±5 米，可含樹冠及橋樑），中心以外 1 公里改用 25 米取樣，延伸約 9 公里。CSDI 建築物按輪廓及標高拉成立體，約 2.4 公里內，1.1 公里外略去頂部低於 60 mPD 的樓宇，缺高度者未建模。外牆、窗格及水面為示意，航空影像可能含舊建築及屋頂。</p>
+      <p>Map and Aerial Photograph from Lands Department · Image ©2002, 2016, 2024 NASA/USGS · SunCalc</p>
+    </details>
   </section>;
 }

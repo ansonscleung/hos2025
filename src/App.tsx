@@ -111,9 +111,13 @@ export function App() {
   const [saved, setSaved, savedFailed] = useLocal<Saved[]>('hos2025.saved.v1', []);
   const [removed, setRemoved] = useState<{ item: Saved; index: number } | null>(null);
   const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
-  const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(null);
+  const initialWindow = useMemo(() => {
+    const n = Number(new URLSearchParams(window.location.search).get('window'));
+    return initialParams.estate === 'ying-fai' && !initialParams.deepLink && Number.isInteger(n) && n > 0 ? n : null;
+  }, [initialParams]);
+  const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(initialWindow);
   const [focusMap, setFocusMap] = useState(false);
-  const [windowView, setWindowView] = useState(false);
+  const [windowView, setWindowView] = useState(initialWindow !== null);
   const [floorOnly, setFloorOnly] = useState(false);
   const patch = (change: Partial<Filters>) => setFilters(prev => ({ ...prev, ...change }));
   function toggleSaved(u: MergedUnit) {
@@ -165,6 +169,7 @@ export function App() {
 
   function syncUrl(slug: EstateSlug, unit: MergedUnit | null) {
     const url = new URL(window.location.href);
+    url.searchParams.delete('window');
     url.searchParams.set('estate', slug);
     if (unit) {
       url.searchParams.set('block', unit.block);

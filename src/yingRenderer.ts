@@ -1,0 +1,142 @@
+import * as T from 'three';
+import {height,rad,type World,type Building,type Viewpoint} from './yingScene';
+
+function mountains(world:World){
+  const axis:number[]=[];
+  for(let x=-9000;x<=9000;x+=x>=-1000&&x<1000?5:25)axis.push(x);
+  const n=axis.length,geo=new T.PlaneGeometry(1,1,n-1,n-1);
+  const pos=geo.attributes.position,uv=geo.attributes.uv;
+  const colors=new Float32Array(pos.count*3);
+  const c=new T.Color();
+  for(let i=0;i<pos.count;i++){
+    const x=axis[i%n],y=-axis[Math.floor(i/n)],z=height(world,x,y);
+    pos.setXYZ(i,x,z,-y);
+    c.set(z===0?'#528ca2':z<12?'#839784':z<90?'#6d915e':'#487a55').toArray(colors,i*3);
+    // Central 3x3 Web Mercator tiles at zoom 14; white margin outside imagery.
+    const u=(26784.70565/2-13391+x/2263)/3;
+    const v=(14298.543095/2-7148-y/2263)/3;
+    uv.setXY(i,T.MathUtils.clamp(u,.001,.999),1-T.MathUtils.clamp(v,.001,.999));
+  }
+  geo.setAttribute('color',new T.BufferAttribute(colors,3));
+  geo.computeVertexNormals();
+  return new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true}));
+}
+
+let photo:Promise<HTMLCanvasElement>|undefined;
+function imagery(){
+  return photo??=(async()=>{
+    const c=document.createElement('canvas');c.width=c.height=3072;
+    const ctx=c.getContext('2d')!;
+    // Same Mercator canvas, with a higher resolution inset for nearby slopes.
+    for(const [zoom,left,top,count] of [[14,13391,7148,3],[16,53568,28596,3]]){
+      const scale=2**(zoom-14),side=1024/scale;
+      for(let i=0;i<count*count;i++){
+        const x=left+i%count,y=top+Math.floor(i/count);
+        const img=new Image();img.crossOrigin='anonymous';
+        img.src='https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/'+zoom+'/'+x+'/'+y+'.png';
+        try{
+          await img.decode();
+          ctx.drawImage(img,(x-13391*scale)*side,(y-7148*scale)*side,side,side);
+        }catch(e){if(zoom===14)throw e}
+      }
+    }
+    ctx.strokeStyle='#607f63';ctx.lineWidth=16;ctx.strokeRect(0,0,3072,3072);
+    return c;
+  })().catch(e=>{photo=undefined;throw e});
+}
+
+function towers(blocks:Building[]){
+  const uv:number[]=[],vertices:number[]=[],colors:number[]=[],owners:Building[]=[];
+  for(const b of blocks){
+    const ring=b.points.map(([x,y])=>new T.Vector2(x,-y));
+    if(ring.length<3)continue;
+    const tint=new T.Color(b.local?'#aec7d4':b.top-b.base>55?'#eee7dc':'#c5c4bd');
+    const point=(i:number,h:number)=>[ring[i].x,h,ring[i].y];
+    function triangle(a:number[],b1:number[],c:number[]){
+      vertices.push(...a,...b1,...c);
+      for(let i=0;i<3;i++)colors.push(tint.r,tint.g,tint.b);
+      owners.push(b);
+      const horizontal=a[1]===b1[1] && b1[1]===c[1];
+      const step=b.floors?(b.top-b.base)/b.floors:3;
+      for(const p of [a,b1,c]){
+        uv.push(horizontal||!b.floors?0:Math.hypot(p[0]-a[0],p[2]-a[2])/2.5,(p[1]-b.base)/step);
+      }
+    }
+    for(const [a,j,k] of T.ShapeUtils.triangulateShape(ring,[]))triangle(point(a,b.top),point(k,b.top),point(j,b.top));
+    for(let i=0;i<ring.length;i++){
+      const j=(i+1)%ring.length;
+      const a=point(i,b.base),q=point(j,b.base),r=point(j,b.top),s=point(i,b.top);
+      triangle(a,q,r);triangle(a,r,s);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.computeVertexNormals();
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  // Stylised floor bands for scale, never interpreted as actual window locations.
+  const pattern=document.createElement('canvas');pattern.width=pattern.height=64;
+  const ctx=pattern.getContext('2d')!;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,64,64);
+  ctx.fillStyle='#9cabb5';ctx.fillRect(10,11,44,30);
+  ctx.fillStyle='#dbe0e5';ctx.fillRect(31,11,2,30);ctx.fillRect(0,61,64,3);
+  const map=new T.CanvasTexture(pattern);map.colorSpace=T.SRGBColorSpace;
+  map.wrapS=map.wrapT=T.RepeatWrapping;
+  const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map});
+  return {mesh:new T.Mesh(g,material),owners};
+}
+
+export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building[]){
+  const renderer=new T.WebGLRenderer({canvas,antialias:true});
+  renderer.setSize(1080,580,false);
+  const camera=new T.PerspectiveCamera(2*Math.atan(580/1080)/rad,1080/580,.35,15000);
+  const scene=new T.Scene(),terrain=mountains(world),{mesh,owners}=towers(blocks);
+  const light=new T.DirectionalLight(),ambient=new T.HemisphereLight(0xffffff,0x99959a);
+  const disc=new T.Mesh(new T.SphereGeometry(65,24,16),new T.MeshBasicMaterial({color:0xffefab,fog:false}));
+  scene.add(terrain,mesh,ambient,light,disc);
+  let request=0,disposed=false,texture:T.CanvasTexture|undefined;
+  const draw=()=>renderer.render(scene,camera);
+  return {
+    update(v:Viewpoint,angle:number,pitch:number,solar:{az:number;alt:number}){
+      camera.position.set(v.x,v.eye,-v.y);
+      camera.rotation.set(pitch*rad,-angle*rad,0,'YXZ');
+      const a=solar.az*rad,h=solar.alt*rad;
+      light.position.set(Math.sin(a)*Math.cos(h),Math.sin(h),-Math.cos(a)*Math.cos(h));
+      disc.position.copy(camera.position).addScaledVector(light.position,8000);
+      disc.visible=solar.alt>0 && Math.cos((solar.az-v.normal)*rad)>0;
+      const day=T.MathUtils.clamp((solar.alt+6)/18,0,1);
+      const sky=new T.Color('#20314c').lerp(new T.Color('#ffd39c'),Math.min(1,day*3)).lerp(new T.Color('#acd9f3'),day**2);
+      scene.background=sky;scene.fog=new T.FogExp2(sky,0.00026);
+      ambient.intensity=.38+day*1.6;
+      light.intensity=solar.alt>0?2.1:0;
+      light.color.set(solar.alt<12?'#ffbc78':'#fff4df');
+      draw();
+    },
+    async aerial(show:boolean){
+      const token=++request;
+      if(show && !texture){
+        const img=await imagery();
+        if(disposed||token!==request)return;
+        texture=new T.CanvasTexture(img);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+      }
+      if(disposed||token!==request)return;
+      terrain.material.map=show?texture!:null;
+      terrain.material.vertexColors=!show;
+      terrain.material.needsUpdate=true;draw();
+    },
+    pick(x:number,y:number){
+      const ray=new T.Raycaster();
+      ray.setFromCamera(new T.Vector2(x,y),camera);
+      const hit=ray.intersectObjects([mesh,terrain],false)[0];
+      if(!hit)return '天空或模型範圍外';
+      const b=hit.object===mesh?owners[hit.faceIndex!]:null;
+      const dist=Math.round(Math.hypot(hit.point.x-camera.position.x,hit.point.z-camera.position.z));
+      return (b?(b.name||'未具名建築')+' · 頂部 '+b.top.toFixed(1)+' mPD'+(b.floors?' · '+b.floors+' 層':''):'地形 · '+hit.point.y.toFixed(1)+' mPD')+' · 水平距離約 '+dist+' 米';
+    },
+    dispose(){
+      disposed=true;
+      for(const item of [terrain,mesh,disc]){item.geometry.dispose();item.material.dispose()}
+      mesh.material.map?.dispose();texture?.dispose();renderer.dispose();
+    }
+  };
+}
