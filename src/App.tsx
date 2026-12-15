@@ -67,6 +67,7 @@ import { Shortlist } from './components/Shortlist';
 import { EstatePlan } from './components/EstatePlan';
 
 const LocationMap = lazy(() => import('./components/LocationMap'));
+const WindowView = lazy(() => import('./components/WindowView'));
 
 const views = [
   ['plan', '平面圖', MapIcon],
@@ -112,6 +113,7 @@ export function App() {
   const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
   const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(null);
   const [focusMap, setFocusMap] = useState(false);
+  const [windowView, setWindowView] = useState(false);
   const [floorOnly, setFloorOnly] = useState(false);
   const patch = (change: Partial<Filters>) => setFilters(prev => ({ ...prev, ...change }));
   function toggleSaved(u: MergedUnit) {
@@ -200,6 +202,7 @@ export function App() {
   function handleOpenUnit(u: MergedUnit) {
     if (view === 'plan') {
       setActiveBlock(u.block);
+      if (windowView) setSelectedUnitStack(u.unit);
       setSelectedFloorState(u.floor);
     }
     setActiveDialogUnit(u);
@@ -411,7 +414,7 @@ export function App() {
           </section>}
 
           <FilterBar
-            originalPlan={originalPlan} toggleOriginal={()=>setOriginalPlan(v=>!v)}
+            originalPlan={originalPlan} toggleOriginal={()=>{setWindowView(false);setOriginalPlan(v=>!v)}}
             cross={view === 'search'}
             filters={filters} patch={patch}
             floorOnly={restrictFloor} setFloorOnly={setFloorOnly}
@@ -421,7 +424,7 @@ export function App() {
             onSelectBlock={handleSelectBlock}
             statusData={statusData}
             floorplanMode={floorplanMode}
-            onChangeFloorplanMode={setFloorplanMode}
+            onChangeFloorplanMode={mode=>{setWindowView(false);setFloorplanMode(mode)}}
             selectedFloor={selectedFloor}
             availableFloors={availableFloors}
             floorVariants={floorplanCoords.blocks[safeActiveBlock]?.floorVariants}
@@ -438,7 +441,17 @@ export function App() {
 
           <main className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {view === 'plan' && <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
-              {floorplanMode !== 'floor' && !originalPlan ? (
+              {activeEstateSlug === 'ying-fai' && <div className="flex gap-2 mb-3">
+                <button className="pick-btn" aria-pressed={!windowView} onClick={()=>setWindowView(false)}>圖則／地圖</button>
+                <button className="pick-btn" aria-pressed={windowView} onClick={()=>setWindowView(true)}>模擬窗景 · 試用</button>
+              </div>}
+              {windowView && activeEstateSlug === 'ying-fai' ? (
+                <Suspense fallback={<p>正在載入窗景…</p>}>
+                  <WindowView estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
+                    block={safeActiveBlock} selected={selectedUnitStack} floor={selectedFloor}
+                    units={mergedUnits} select={selectEstateUnit} setFloor={setSelectedFloorState}/>
+                </Suspense>
+              ) : floorplanMode !== 'floor' && !originalPlan ? (
                 <Suspense fallback={<p role="status">正在載入互動熱圖…</p>}>
                   <LocationMap key={activeEstateSlug + (overview ? 'estate' : safeActiveBlock)}
                     estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
@@ -501,6 +514,7 @@ export function App() {
               setActiveBlock(u.block);
               setSelectedFloorState(u.floor);
               setSelectedUnitStack(u.unit);
+              setWindowView(false);
               setFocusMap(true);
             }}
             showPlan={view === 'plan' ? undefined : u => {
