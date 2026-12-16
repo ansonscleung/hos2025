@@ -170,11 +170,13 @@ export function UnitTable({
                     </td>
                     <td className="col-status">
                       <span
-                        className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold"
-                        style={{
-                          backgroundColor: isAvail ? 'var(--avail-bg)' : 'var(--sold-bg)',
-                          color: isAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
-                        }}
+                        className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                          u.status === 'selected'
+                            ? 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200'
+                            : isAvail
+                              ? 'bg-[var(--avail-bg)] text-[var(--avail-fg)]'
+                              : 'bg-[var(--sold-bg)] text-[var(--sold-fg)]'
+                        }`}
                       >
                         <span aria-hidden="true">{isAvail ? '✓' : u.status === 'selected' ? '◷' : '✕'}</span>
                         <span>{isAvail ? '未售' : u.status === 'selected' ? '已選' : '已售'}</span>
