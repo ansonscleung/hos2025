@@ -3,14 +3,33 @@ import {maps} from '../mapProjection';
 import {useEstatePlan,type EstateProps} from './EstatePlan';
 import type {UnitPriceRecord} from '../types';
 import {clock,court,daylight,exposure,level,loadWorld,sun,xy,sections,type World} from '../windowScene';
-import {createScene,landmarkDirection} from '../windowRenderer';
+import {getLandmarks,groups,type Landmark} from '../windowLandmarks';
+import {createScene} from '../windowRenderer';
 
 type Props=Pick<EstateProps,'estate'|'coords'|'stacks'|'block'|'selected'|'select'> & {
   floor:number; units:UnitPriceRecord[]; setFloor:(n:number)=>void;
 };
 
 
-const airportNames=['旅檢大樓','亞洲國際博覽館','香港國際機場二號客運大樓','香港國際機場一號客運大樓','航空交通控制塔','中場客運廊','國泰城','國泰總部大樓','國泰飛行培訓中心'];
+function distance(m:number){
+  return m<1000?Math.round(m)+' 米':(m/1000).toFixed(2)+' 公里';
+}
+
+function DirectionMap({target,x,y,angle}:{target:Landmark;x:number;y:number;angle:number}){
+  const scale=50/Math.max(80,target.distance);
+  const project=([east,north]:number[])=>[(east-x)*scale,(y-north)*scale];
+  const [tx,ty]=project([target.x,target.y]);
+  return <svg viewBox="-70 -70 140 140" width="140" height="140" className="shrink-0 rounded-xl bg-slate-950" role="img" aria-label={'北向上，橙色為'+target.name+'，藍色為目前視角'}>
+    <circle r="50" fill="none" stroke="#475569" strokeDasharray="2 3"/>
+    <path d="M0 0 L-55 -55 A78 78 0 0 1 55 -55Z" fill="#38bdf8" opacity=".22" transform={`rotate(${angle})`}/>
+    {target.paths?.map((path,i)=><polyline key={i} points={path.map(p=>project(p).join(',')).join(' ')} fill="none" stroke="#fb923c" strokeWidth="2" strokeLinejoin="round"/>)}
+    <line x2={tx} y2={ty} stroke="white" strokeDasharray="3 3"/>
+    <circle r="4" fill="#38bdf8" stroke="white"/>
+    <circle cx={tx} cy={ty} r="4" fill="#fb923c" stroke="white"/>
+    <text y="-55" fill="white" fontSize="11" textAnchor="middle">北</text>
+  </svg>;
+}
+
 export default function WindowView(props:Props){
   const plan=useEstatePlan(props);
   const slug=props.estate.slug;
@@ -46,12 +65,9 @@ export default function WindowView(props:Props){
   const normal=coord?.windowBearing??0;
   const eye=level(section,floor)+1.55;
   const v=useMemo(()=>({x,y,normal,eye}),[x,y,normal,eye]);
-  const [landmark,setLandmark]=useState('');
-  const landmarks=useMemo(()=>slug==='yu-fung'&&world?airportNames.flatMap(name=>{
-    const b=world.buildings.find(row=>row.name===name);
-    return b?[{b,...landmarkDirection(b,v)}]:[];
-  }):[],[world,slug,v]);
-  const target=landmarks.find(t=>t.b.name===landmark);
+  const [landmark,setLandmark]=useState(()=>new URLSearchParams(window.location.search).get('landmark')??'');
+  const landmarks=useMemo(()=>world?getLandmarks(world,v):[],[world,v]);
+  const target=landmarks.find(t=>t.name===landmark);
   const aimed=target&&Math.abs(target.pan-pan)<.001&&Math.abs(target.pitch-pitch)<.001;
   const angle=(normal+pan+360)%360;
   const solar=sun(slug,day,minute);
@@ -105,7 +121,7 @@ export default function WindowView(props:Props){
         {flats.map(u=><option key={u.unit} value={u.unit}>{u.unit} 室{listed.has(u.unit)?'':'（圖則模擬）'}</option>)}
       </select>
       {valid&&<strong>{coord.windowDir}</strong>}
-      {valid&&<a className="underline text-xs" href={`?estate=${slug}&block=${block}&floor=${floor}&window=${unit}`}>此單位窗景連結</a>}
+      {valid&&<a className="underline text-xs" href={`?estate=${slug}&block=${block}&floor=${floor}&window=${unit}${target?'&landmark='+encodeURIComponent(target.name):''}`}>此單位窗景連結</a>}
       <label className="ml-auto"><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> 航空影像</label>
     </div>
     {slug==='yu-fung'&&<p className="text-xs leading-5">東涌填海區部分地形資料仍顯示為水面，附近新建樓宇可能未有收錄。請勿據此判斷海景。</p>}
@@ -113,19 +129,32 @@ export default function WindowView(props:Props){
     {error&&<p role="alert">{error}</p>}
     {!valid?<p>請選擇本層有窗向資料的單位。</p>:<>
       {landmarks.length>0&&<div className="flex flex-wrap items-center gap-2 text-xs">
-        <label>機場及口岸　<select className="pick-btn" aria-label="機場及口岸地標" value={landmark} onChange={e=>{setPicked('');setLandmark(e.target.value)}}>
-          <option value="">選擇地標</option>
-          {landmarks.map(({b})=><option key={b.name} value={b.name}>{b.name==='旅檢大樓'?'香港口岸旅檢大樓':b.name==='國泰總部大樓'?'國泰總部大樓（平台）':b.name} · {b.top.toFixed(1)} mPD</option>)}
-        </select></label>
-        {target&&<>
-          {Math.abs(target.pan)<=89?<button className="pick-btn" onClick={()=>{setPan(target.pan);setPitch(target.pitch)}}>對準地標</button>:<span>超出此窗轉向範圍</span>}
-          <p className="w-full">頂部 {target.b.top.toFixed(1)} mPD · 底部 {target.b.base.toFixed(1)} mPD · {target.b.name==='國泰城'?'塔樓高':'樓高'}約 {(target.b.top-target.b.base).toFixed(1)} 米 · 方位 {target.bearing.toFixed(1)}° · 約 {(target.distance/1000).toFixed(2)} 公里</p>
-        </>}
+        <label className="flex min-w-0 items-center gap-2 flex-1">
+          <span className="shrink-0">噪音來源及地標</span>
+          <select className="pick-btn w-full min-w-0" aria-label="噪音來源及地標" value={landmark} onChange={e=>{setPicked('');setLandmark(e.target.value)}}>
+            <option value="">選擇附近地點</option>
+            {groups.map(group=><optgroup key={group} label={group}>
+              {landmarks.filter(t=>t.group===group).map(t=><option key={t.name} value={t.name}>{t.name} · {distance(t.distance)}</option>)}
+            </optgroup>)}
+          </select>
+        </label>
+        {target&&Math.abs(target.pan)<=89&&<button className="pick-btn" onClick={()=>{setPan(target.pan);setPitch(target.pitch)}}>對準地標</button>}
+        {target&&<div className="w-full flex flex-wrap items-center gap-3">
+          <DirectionMap target={target} x={x} y={y} angle={angle}/>
+          <div className="flex-1 min-w-36 leading-5 space-y-1">
+            <strong className="text-sm">{target.name} · {target.bearing.toFixed(1)}°</strong>
+            <p>{target.paths?'至最近路段':target.b?'至樓頂參考點':'至定位點'}水平距離約 {distance(target.distance)}{Math.abs(target.pan)>89?' · 超出此窗轉向範圍':''}</p>
+            {target.b?<p>頂部 {target.b.top.toFixed(1)} mPD · 底部 {target.b.base.toFixed(1)} mPD · {target.b.name==='國泰城'?'塔樓高':'樓高'}約 {(target.b.top-target.b.base).toFixed(1)} 米</p>
+              :<p>{target.paths?'橙線為已收錄走線，橙點為最近點。':'橙點為位置參考。'}視角按地形高度估算，未核實{target.paths?'路面或橋面':'建築物'}高度。</p>}
+            <p>藍色扇形代表目前視角。距離及遮擋不能推算實際噪音。</p>
+            <a href="https://www.openstreetmap.org/copyright" className="underline" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a>
+          </div>
+        </div>}
       </div>}
       <div className="relative overflow-hidden rounded-xl bg-slate-800 text-white">
         {aimed&&<div className="absolute pointer-events-none inset-0 flex items-center justify-center">
           <span className="relative rounded-full border-2 border-white bg-orange-600 w-3 h-3 shadow">
-            <span className="absolute left-1/2 -translate-x-1/2 bottom-5 whitespace-nowrap rounded bg-slate-900/85 px-2 py-1 text-xs">{target.b.name}方向 · {target.b.top.toFixed(1)} mPD</span>
+            <span className="absolute left-1/2 -translate-x-1/2 bottom-5 whitespace-nowrap rounded bg-slate-900/85 px-2 py-1 text-xs">{target.name}方向 · {distance(target.distance)}</span>
           </span>
         </div>}
         <canvas ref={canvas} width={1080} height={580} className="w-full block cursor-crosshair" aria-label="點選樓宇或山坡查看資料" onClick={e=>{
@@ -163,7 +192,8 @@ export default function WindowView(props:Props){
     </>}
     <details className="text-xs leading-5"><summary className="cursor-pointer">模型範圍、資料來源及限制</summary>
       <p><a className="underline" href={props.estate.salesBrochureUrl+'#page='+section.page} target="_blank" rel="noreferrer">樓書橫截面圖（PDF 第 {section.page} 頁）</a> {block} 座 {section.first} 樓 +{section.base.toFixed(3)} mPD。每層 2.75 米，頂層至天台按 {section.roof.toFixed(2)} 米估算。{slug==='wui-hei'&&'匯熙苑部分頂層高度為 2.965 米。'}眼高 1.55 米。苑內用標準層輪廓，未計平台、核心筒及天台設施。</p>
-      <p>地政總署 5 米數碼地形模型（約 ±5 米，可含樹冠及橋樑），中心以外 1 公里改用 25 米取樣，延伸約 9 公里。CSDI 建築物按輪廓及標高拉成立體，約 2.4 公里內，1.1 公里外略去頂部低於 60 mPD 的樓宇，缺高度者未建模。{slug==='yu-fung'&&'赤鱲角機場及香港口岸一帶另行納入，豁免上述距離及高度限制。'}外牆、窗格及水面為示意，航空影像可能含舊建築及屋頂。</p>
+      <p>地政總署 5 米數碼地形模型（約 ±5 米，可含樹冠及橋樑），中心以外 1 公里改用 25 米取樣，延伸約 9 公里。CSDI 建築物按輪廓及標高拉成立體，約 1.2 公里內保留有高度資料的樓宇，至 2.4 公里選取較高或大型樓宇，至 4 公里另收錄主要地標及部分高樓。缺高度者未建模。{slug==='yu-fung'&&'赤鱲角機場及香港口岸一帶另行納入，豁免上述距離及高度限制。'}外牆、窗格及水面為示意，航空影像可能含舊建築及屋頂。</p>
+      <p>參考點來自地政總署、九巴及 OpenStreetMap。小圖只顯示已收錄的附近路段，未計交通流量、列車班次、航道、噪音屏障、隔音窗或聲音反射。地下路軌不作露天噪音來源標示。</p>
       <p>Map and Aerial Photograph from Lands Department · Image ©2002, 2016, 2024 NASA/USGS · SunCalc</p>
     </details>
   </section>;

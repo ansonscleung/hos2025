@@ -5,7 +5,7 @@ import type { useEstatePlan } from './components/EstatePlan';
 export type Building={name:string;base:number;top:number;floors:number|null;points:number[][];local?:boolean};
 import centres from './sceneCentres.json';
 import type {EstateSlug, EstateIndexEntry} from './types';
-export type World={slug:EstateSlug;near:Uint16Array;far:Uint16Array;buildings:Building[]};
+export type World={slug:EstateSlug;routes:Record<string,number[][][]>;near:Uint16Array;far:Uint16Array;buildings:Building[]};
 type Section={first:number;base:number;last:number;roof:number;page:number;short?:Record<number,number>};
 function section(first:number,base:number,last:number,roof:number,page:number,short?:Record<number,number>):Section{
   return {first,base,last,roof,page,short};
@@ -44,8 +44,8 @@ export async function loadWorld(slug:EstateSlug,signal:AbortSignal):Promise<Worl
     if(a.length!==size*size)throw Error('grid');
     return a;
   }
-  const [near,far,buildings]=await Promise.all([grid(5,401),grid(25,721),read('buildings.json').then(r=>r.json())]);
-  return {slug,near,far,buildings};
+  const [near,far,buildings,routes]=await Promise.all([grid(5,401),grid(25,721),read('buildings.json').then(r=>r.json()),read('routes.json').then(r=>r.json())]);
+  return {slug,near,far,buildings,routes};
 }
 export function height(w:World,x:number,y:number){
   const close=Math.max(Math.abs(x),Math.abs(y))<=1000;

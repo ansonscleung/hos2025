@@ -6,7 +6,7 @@ from shapely.geometry import shape
 from pathlib import Path
 
 # https://www.landsd.gov.hk/landsd_psi_data/SMO/data/Whole_HK_DTM_5m.zip
-import sys
+import sys, re
 cache=Path(sys.argv[1] if len(sys.argv)>1 else '.cache')
 centres=json.loads(Path('src/sceneCentres.json').read_text())
 root=Path('public/data/estates')
@@ -36,6 +36,9 @@ for slug,(lat,lng) in centres.items():
 z=zipfile.ZipFile(cache/'bld.zip')
 names={p['BuildingCSUID']:p['BuildingNameTC'] for f in json.load(z.open(next(n for n in z.namelist() if '_BuildingName_' in n)))['features'] if (p:=f['properties'])['NameStatus']=='Default'}
 rows={slug:[] for slug in centres}
+# Keep lower transport and civic landmarks beyond the local detail radius.
+landmark=re.compile(r'車站|鐵路站|巴士|車廠|港鐵|站$|商場|商業中心|購物|廣場|體育|球場|碼頭|隧道|交匯處|醫院|博覽館|法院|會展|郵輪|展覽|大學|機場|客運|旅檢')
+utility=re.compile(r'變電站|垃圾|泵站|電訊|收集站|抽水|污水|食水|中轉站|監測站|接收站')
 for f in json.load(z.open(max(z.infolist(),key=lambda i:i.file_size)))['features']:
     g,p=f['geometry'],f['properties']
     if not g or p['Status']!='Active': continue
@@ -51,11 +54,15 @@ for f in json.load(z.open(max(z.infolist(),key=lambda i:i.file_size)))['features
         airport = slug=='yu-fung' and 113.887<=point[0]<=113.972 and (
             22.300<=point[1]<=22.348 or (point[0]<=113.941 and 22.285<=point[1]<22.300)
         )
-        if not airport and dist>2400:continue
+        if not airport and dist>4000:continue
         top,base=p['TopHeight'],p['BaseHeight']
         name=p['BuildingNameTC'] or names.get(p['BuildingCSUID']) or (p['BuildingNameEN'] if airport else '') or ''
         if top is None or base is None or top<=base or top<=0 or estate['name'] in name:continue
-        if not airport and dist>1100 and top<60:continue
+        major=landmark.search(name) and not utility.search(name)
+        if not airport and not major:
+            if dist>2400 and top<100:continue
+            if dist>1200 and top<60 and p['Shape_Area']<2500:continue
+        if dist>2400 and not airport and not major and p['Shape_Area']<120:continue
         geom=shape(g).simplify(.000003 if dist<600 else .000018)
         for part in getattr(geom,'geoms',[geom]):
             points=[[round((a-lng)*102930,1),round((b-lat)*110750,1)] for a,b,*_ in part.exterior.coords[:-1]]

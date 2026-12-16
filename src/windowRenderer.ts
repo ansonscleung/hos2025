@@ -112,10 +112,13 @@ export function landmarkDirection(b:Building,v:Viewpoint){
       target.copy(ring[i]).add(ring[j]).add(ring[k]).divideScalar(3);
     }
   }
-  const dx=target.x-v.x,dy=target.y-v.y;
+  return direction(target.x,target.y,b.top,v);
+}
+export function direction(x:number,y:number,z:number,v:Viewpoint){
+  const dx=x-v.x,dy=y-v.y;
   const distance=Math.hypot(dx,dy);
   const bearing=(Math.atan2(dx,dy)/rad+360)%360;
-  return {bearing,distance,pan:(bearing-v.normal+540)%360-180,pitch:Math.atan2(b.top-v.eye,distance)/rad};
+  return {x,y,bearing,distance,pan:(bearing-v.normal+540)%360-180,pitch:Math.atan2(z-v.eye,distance)/rad};
 }
 
 export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building[]){

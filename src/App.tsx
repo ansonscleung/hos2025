@@ -170,6 +170,7 @@ export function App() {
   function syncUrl(slug: EstateSlug, unit: MergedUnit | null) {
     const url = new URL(window.location.href);
     url.searchParams.delete('window');
+    url.searchParams.delete('landmark');
     url.searchParams.set('estate', slug);
     if (unit) {
       url.searchParams.set('block', unit.block);
