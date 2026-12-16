@@ -7,7 +7,7 @@ import { InteractiveFloorplan } from './InteractiveFloorplan';
 const pages = { 'kai-yeung': 23, 'wui-hei': 19, 'ying-fai': 23, 'long-fung': 20, 'yu-fung': 26 };
 
 export interface EstateProps {
-  soldOnly: boolean;
+  measure: string;
   filtered: boolean;
   estate: EstateIndexEntry;
   coords: FloorplanCoordsData;
@@ -60,12 +60,12 @@ export function useEstatePlan({estate,coords,stacks}: Pick<EstateProps,'estate'|
 
 }
 
-export function EstatePlan({ soldOnly, filtered, estate, coords, stacks, northUp, toggleNorth, expanded, toggleExpanded, block, selected, select }: EstateProps) {
+export function EstatePlan({ measure, filtered, estate, coords, stacks, northUp, toggleNorth, expanded, toggleExpanded, block, selected, select }: EstateProps) {
   const plan = useEstatePlan({estate,coords,stacks});
   return (
     <InteractiveFloorplan
       estateSlug={estate.slug} estateName={estate.name} block={block}
-      config={plan.config} mode="estate" soldOnly={soldOnly} filtered={filtered} overview={plan}
+      config={plan.config} mode="estate" measure={measure} filtered={filtered} overview={plan}
       northUp={northUp} onToggleNorthUp={toggleNorth}
       expanded={expanded} onToggleExpanded={toggleExpanded}
       stackSummary={plan.summary}

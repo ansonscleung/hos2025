@@ -233,7 +233,9 @@ export function App() {
     (filters.status === 'all' || u.status === filters.status) &&
     (!restrictFloor || u.floor === selectedFloor)).map(u => u.id)),
     [mergedUnits, matches, filters.status, restrictFloor, selectedFloor]);
-  const heatFiltered = filters.status === 'sold' || Object.keys(defaults).some(k =>
+  const heatStatus = filters.status === 'all' ? 'available' : filters.status;
+  const measure = {available:'剩餘', selected:'已選', sold:'已售'}[heatStatus];
+  const heatFiltered = heatStatus !== 'available' || Object.keys(defaults).some(k =>
     k !== 'status' && k !== 'estates' && Boolean(filters[k as keyof Filters]));
   const displayStacks = useMemo(() => {
     if (!heatFiltered) return stackSummaryByBlock;
@@ -242,13 +244,13 @@ export function App() {
       result[id] = new Map(Array.from(stacks, ([n, stack]) => [n, {...stack, available: 0}]));
     }
     for (const u of mergedUnits) {
-      if (u.status !== (filters.status === 'sold' ? 'sold' : 'available') || !planMatches.has(u.id)) continue;
+      if (u.status !== heatStatus || !planMatches.has(u.id)) continue;
       const stack = result[u.block].get(u.unit)!;
       if (!stack.available || stack.minPrice > u.price) stack.minPrice = u.price;
       stack.available++;
     }
     return result;
-  }, [heatFiltered, stackSummaryByBlock, mergedUnits, planMatches, filters.status]);
+  }, [heatFiltered, stackSummaryByBlock, mergedUnits, planMatches, heatStatus]);
 
   const filteredAndSortedUnits = useMemo(() => {
     if (view === 'saved') return [];
@@ -442,7 +444,7 @@ export function App() {
                 <Suspense fallback={<p role="status">正在載入互動熱圖…</p>}>
                   <LocationMap key={activeEstateSlug + (overview ? 'estate' : safeActiveBlock)}
                     estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
-                    soldOnly={filters.status === 'sold'} filtered={heatFiltered}
+                    measure={measure} filtered={heatFiltered}
                     block={safeActiveBlock} selected={selectedUnitStack} select={selectEstateUnit}
                     focusMap={focusMap} onFocused={()=>setFocusMap(false)}
                     overview={overview} onList={()=>document.getElementById('matching-units')?.scrollIntoView({block:'start'})}/>
@@ -450,7 +452,7 @@ export function App() {
               ) : floorplanMode === 'estate' ? (
                 <EstatePlan key={activeEstateSlug} estate={activeEstateMeta}
                   expanded={floorplanExpanded} toggleExpanded={() => setFloorplanExpanded(v => !v)}
-                  coords={floorplanCoords} stacks={displayStacks} soldOnly={filters.status === 'sold'} filtered={heatFiltered}
+                  coords={floorplanCoords} stacks={displayStacks} measure={measure} filtered={heatFiltered}
                   northUp={northUp} toggleNorth={() => setNorthUp(v => !v)}
                   block={safeActiveBlock} selected={selectedUnitStack}
                   select={selectEstateUnit}
@@ -468,7 +470,7 @@ export function App() {
                   onToggleExpanded={() => setFloorplanExpanded((v) => !v)}
                   selectedFloor={selectedFloor}
                   unitsByKey={unitsByKey}
-                  soldOnly={filters.status === 'sold'} filtered={heatFiltered} matching={planMatches} saved={savedKeys}
+                  measure={measure} filtered={heatFiltered} matching={planMatches} saved={savedKeys}
                   stackSummary={displayStacks[safeActiveBlock] ?? new Map()}
                   selectedUnitStack={selectedUnitStack}
                   onSelectUnit={handleOpenUnit}
@@ -512,7 +514,7 @@ export function App() {
               setFloorplanMode('floor');
               setSelectedUnitStack(u.unit);
               setFloorOnly(true);
-              patch({status:u.status === 'selected' ? 'all' : u.status, query:'', salePeriod:'', saleFrom:'', saleTo:''});
+              patch({status:u.status, query:'', salePeriod:'', saleFrom:'', saleTo:''});
               syncUrl(u.slug, null);
             }}
             toggle={toggleSaved} saved={savedKeys}

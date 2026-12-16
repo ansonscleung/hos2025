@@ -1,15 +1,17 @@
 const high = { fill: '#10b981', stroke: '#047857', pillBg: '#ecfdf5', opacity: .62 };
 const low = { fill: '#f97316', stroke: '#c2410c', pillBg: '#fff7ed', opacity: .64 };
+const selected = { fill: '#8b5cf6', stroke: '#6d28d9', pillBg: '#f5f3ff', opacity: .68 };
 const empty = { fill: '#94a3b8', stroke: '#64748b', pillBg: '#f1f5f9', opacity: .3 };
 const threshold = 40;
 
-export function heatStyle(count: number, total: number) {
+export function heatStyle(count: number, total: number, measure: string) {
   if (!count || !total) return empty;
+  if (measure === '已選') return selected;
   return count * 100 >= total * threshold ? high : low;
 }
 
 export function HeatLegend({measure, filtered}: {measure: string; filtered?: boolean}) {
-  const levels = [
+  const levels = measure === '已選' ? [[selected, '有已選單位'], [empty, '0 伙']] as const : [
     [high, '較多（≥ ' + threshold + '%）'],
     [low, '較少（不足 ' + threshold + '%）'],
     [empty, '0 伙'],

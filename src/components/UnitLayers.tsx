@@ -17,7 +17,7 @@ function destination(origin: L.LatLng, degrees: number, metres: number) {
 }
 
 export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: L.Map; toolbar: ReactNode; settings: ReactNode}) {
-  const {block, selected, select, filtered, soldOnly, onList} = props;
+  const {block, selected, select, filtered, measure, onList} = props;
   const plan = useEstatePlan(props);
   const geo = maps[props.estate.slug];
   const {position} = geo;
@@ -35,7 +35,6 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
   const stack = plan.summary.get(index);
   const bearing = coord?.windowBearing;
   const origin = coord?.windowPoint && position(...coord.windowPoint);
-  const measure = soldOnly ? '已售' : '尚餘';
 
   useEffect(() => {
     const update = () => setZoom(map.getZoom());
@@ -93,7 +92,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
       const data = plan.summary.get(i);
       if (!data || !unit.labelPoint) return;
       const {available:n,total} = data;
-      const {stroke: color, fill, opacity} = heatStyle(n, total);
+      const {stroke: color, fill, opacity} = heatStyle(n, total, measure);
       const shape = L.polygon(unit.points.map(pt => position(...pt)), {
         color: active ? '#dc2626' : color, weight:active ? 3 : 1,
         fillColor: fill, fillOpacity: opacity,
@@ -161,7 +160,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
       {settings && <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[var(--surface-muted)] p-2">
         {settings}
       <label><input type="checkbox" checked={layout} onChange={e=>setLayout(e.target.checked)}/> 屋苑布局圖</label>
-      <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {soldOnly?'已售':'剩餘'}熱圖</label>
+      <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {measure}熱圖</label>
       <label><input type="checkbox" checked={fan} onChange={e=>setFan(e.target.checked)}/> 窗戶朝向</label>
       <a href={plan.brochure} target="_blank" rel="noreferrer" className="text-[var(--accent)]">布局圖原頁 ↗</a>
       </div>}

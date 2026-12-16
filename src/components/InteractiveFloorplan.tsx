@@ -27,7 +27,7 @@ type InteractiveFloorplanProps = ({
   estateName: string;
   block: BlockId;
   config: BlockFloorplanConfig;
-  soldOnly?: boolean;
+  measure: string;
   filtered?: boolean;
   matching?: Set<string>;
   saved?: Set<string>;
@@ -54,7 +54,7 @@ function centroid(points: [number, number][]): [number, number] {
 }
 
 export function InteractiveFloorplan({
-  soldOnly, filtered, matching, saved,
+  measure, filtered, matching, saved,
   overview,
   estateSlug,
   estateName,
@@ -88,7 +88,6 @@ export function InteractiveFloorplan({
   const showHeat = mode === 'floor' || overlay;
   const steps = overview ? [...ZOOM_STEPS, 3.5, 4] : ZOOM_STEPS;
   const zoom = steps[zoomIndex];
-  const measure = soldOnly ? '已售' : '剩餘';
   const planName = estateName + (overview ? '屋苑總圖' : block + '座');
   const base = import.meta.env.BASE_URL;
 
@@ -566,7 +565,7 @@ export function InteractiveFloorplan({
               const stack = stackSummary.get(unitNum);
               const avail = stack?.available ?? 0;
               const total = stack?.total ?? 0;
-              const {fill, stroke, pillBg, opacity} = heatStyle(avail, total);
+              const {fill, stroke, pillBg, opacity} = heatStyle(avail, total, measure);
 
               return (
                 <g
@@ -626,7 +625,7 @@ export function InteractiveFloorplan({
                       fontWeight="700"
                       fill={avail > 0 ? '#065f46' : '#475569'}
                     >
-                      {!overview && (soldOnly ? '售 ' : '餘 ')}{avail}/{total}
+                      {!overview && (measure === '剩餘' ? '餘 ' : measure + ' ')}{avail}/{total}
                     </text>}
                   </g>
                 </g>

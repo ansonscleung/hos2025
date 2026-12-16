@@ -165,6 +165,11 @@ export function UnitDetailDialog({
               <h1 id="unit-dialog-title" className="mt-1.5 text-xl font-bold">
                 {estateName} {unit.block}座 {unit.floor}樓 {unit.unit}室
               </h1>
+              {unit.status === 'selected' && (
+                <p className="mt-1 max-w-md text-sm text-[var(--text-muted)]">
+                  此單位已獲揀選，尚未確認售出。如申請人在簽訂買賣協議前放棄，單位有機會重新開放選購。
+                </p>
+              )}
             </div>
             <div className="flex items-center gap-2">
               <button
