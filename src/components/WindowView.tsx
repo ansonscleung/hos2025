@@ -25,12 +25,22 @@ export default function WindowView(props:Props){
   const canvas=useRef<HTMLCanvasElement>(null);
   const scene=useRef<ReturnType<typeof createScene>|null>(null);
   const {block,floor,units}=props;
-  const flats=units.filter(u=>u.block===block && u.floor===floor).sort((a,b)=>a.unit-b.unit);
-  const unit=props.selected??flats[0]?.unit;
+  // The price list omits some flats on otherwise standard residential floors.
+  const lastFloor=(n:number)=>section.short?.[n]??section.last;
+  const flats=plan.targets.filter(t=>t.block===block && floor>=section.first && floor<=lastFloor(t.unit));
+  const listed=new Set(units.filter(u=>u.block===block&&u.floor===floor).map(u=>u.unit));
+  const unit=props.selected??flats.find(t=>listed.has(t.unit))?.unit??flats[0]?.unit;
   const index=plan.targets.findIndex(t=>t.block===block&&t.unit===unit);
   const coord=plan.config.units[index];
-  const valid=flats.some(u=>u.unit===unit)&&!!coord?.windowPoint&&coord.windowBearing!==undefined;
-  const floors=units.filter(u=>u.block===block&&u.unit===unit).map(u=>u.floor).sort((a,b)=>a-b);
+  const valid=flats.some(t=>t.unit===unit)&&!!coord?.windowPoint&&coord.windowBearing!==undefined;
+  const floors=Array.from({length:section.last-section.first+1},(_,i)=>section.last-i);
+  function changeFloor(next:number){
+    if(next>lastFloor(unit)){
+      // Keep the requested floor and clear the stack above a stepped roof.
+      if(props.selected!==null)props.select(block,unit);
+    }else if(props.selected===null&&valid)props.select(block,unit);
+    props.setFloor(next);
+  }
   const [x,y]=coord?.windowPoint?xy(slug,maps[slug].position(...coord.windowPoint)):[0,0];
   const normal=coord?.windowBearing??0;
   const eye=level(section,floor)+1.55;
@@ -79,15 +89,19 @@ export default function WindowView(props:Props){
   return <section className="pick-panel space-y-3 text-sm">
     <div className="flex items-center gap-3 flex-wrap">
       <strong>{props.estate.name} · {block} 座</strong>
+      <select className="pick-btn" aria-label="窗景樓層" value={floor} onChange={e=>changeFloor(+e.target.value)}>
+        {floors.map(n=><option key={n} value={n}>{n} 樓{valid&&n>lastFloor(unit)?'（轉室）':''}</option>)}
+      </select>
       <select className="pick-btn" aria-label="窗景單位" value={valid?unit:''} onChange={e=>props.select(block,+e.target.value)}>
         {!valid&&<option disabled value="">選擇單位</option>}
-        {flats.map(u=><option key={u.unit} value={u.unit}>{u.unit} 室</option>)}
+        {flats.map(u=><option key={u.unit} value={u.unit}>{u.unit} 室{listed.has(u.unit)?'':'（圖則模擬）'}</option>)}
       </select>
-      {valid&&<strong>{floor} 樓 · {coord.windowDir}</strong>}
+      {valid&&<strong>{coord.windowDir}</strong>}
       {valid&&<a className="underline text-xs" href={`?estate=${slug}&block=${block}&floor=${floor}&window=${unit}`}>此單位窗景連結</a>}
       <label className="ml-auto"><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> 航空影像</label>
     </div>
     {slug==='yu-fung'&&<p className="text-xs leading-5">東涌填海區部分地形資料仍顯示為水面，附近新建樓宇可能未有收錄。請勿據此判斷海景。</p>}
+    {valid&&!listed.has(unit)&&<p role="status" className="text-xs leading-5">價單未列出 {block} 座 {floor} 樓 {unit} 室。窗景及日照按標準層圖則推算，未能確認該位置的實際用途或可售狀態。</p>}
     {error&&<p role="alert">{error}</p>}
     {!valid?<p>請選擇本層有窗向資料的單位。</p>:<>
       <div className="relative overflow-hidden rounded-xl bg-slate-800 text-white">
@@ -100,13 +114,9 @@ export default function WindowView(props:Props){
       </div>
       <p className="text-xs" aria-live="polite">{picked||photo||'點選樓宇查名稱、頂部標高及距離，點選山坡查地形高度。'}</p>
       <div className="grid grid-cols-2 gap-3">
-        <label>樓層 · {floor} 樓<input className="block w-full" type="range" min={0} max={floors.length-1} value={floors.indexOf(floor)} aria-valuetext={floor+' 樓'} onChange={e=>{
-          if(props.selected===null)props.select(block,unit);
-          props.setFloor(floors[+e.target.value]);
-        }}/></label>
         <label>左右望 · {Math.round(pan)}°<input className="block w-full" type="range" min={-89} max={89} value={pan} onChange={e=>setPan(+e.target.value)}/></label>
         <label>俯仰 · {Math.round(pitch)}°<input className="block w-full" type="range" min={-65} max={85} value={pitch} onChange={e=>setPitch(+e.target.value)}/></label>
-        <button className="pick-btn" onClick={()=>{setPan(0);setPitch(3)}}>返回正面窗景</button>
+        <button className="pick-btn col-span-2" onClick={()=>{setPan(0);setPitch(3)}}>返回正面窗景</button>
       </div>
       <div className="rounded-xl border border-slate-400/40 p-3 space-y-2">
         <div className="flex items-center gap-2 flex-wrap">
