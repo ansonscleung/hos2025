@@ -6,7 +6,8 @@ function tileOrigin({slug}:World){
   const [lat,lng]=centres[slug];
   const u=(lng+180)/360*16384;
   const v=(1-Math.asinh(Math.tan(lat*rad))/Math.PI)*8192;
-  return {u,v,left:Math.floor(u)-1,top:Math.floor(v)-1,metres:40075016.686*Math.cos(lat*rad)/16384};
+  const span=slug==='yu-fung'?4:3;
+  return {u,v,span,left:Math.floor(u)-span+2,top:Math.floor(v)-span+2,metres:40075016.686*Math.cos(lat*rad)/16384};
 }
 function mountains(world:World){
   const tile=tileOrigin(world);
@@ -20,9 +21,9 @@ function mountains(world:World){
     const x=axis[i%n],y=-axis[Math.floor(i/n)],z=height(world,x,y);
     pos.setXYZ(i,x,z,-y);
     c.set(z===0?'#528ca2':z<12?'#839784':z<90?'#6d915e':'#487a55').toArray(colors,i*3);
-    // Central 3x3 Web Mercator tiles at zoom 14; white margin outside imagery.
-    const u=(tile.u-tile.left+x/tile.metres)/3;
-    const v=(tile.v-tile.top-y/tile.metres)/3;
+    // Extend the Yu Fung image to the northwest for the airport and port.
+    const u=(tile.u-tile.left+x/tile.metres)/tile.span;
+    const v=(tile.v-tile.top-y/tile.metres)/tile.span;
     uv.setXY(i,T.MathUtils.clamp(u,.001,.999),1-T.MathUtils.clamp(v,.001,.999));
   }
   geo.setAttribute('color',new T.BufferAttribute(colors,3));
@@ -39,8 +40,8 @@ function imagery(world:World){
     const c=document.createElement('canvas');c.width=c.height=3072;
     const ctx=c.getContext('2d')!;
     // Same Mercator canvas, with a higher resolution inset for nearby slopes.
-    for(const [zoom,left,top,count] of [[14,tile.left,tile.top,3],[16,Math.floor(tile.u*4)-1,Math.floor(tile.v*4)-1,3]]){
-      const scale=2**(zoom-14),side=1024/scale;
+    for(const [zoom,left,top,count] of [[14,tile.left,tile.top,tile.span],[16,Math.floor(tile.u*4)-1,Math.floor(tile.v*4)-1,3]]){
+      const scale=2**(zoom-14),side=c.width/tile.span/scale;
       for(let i=0;i<count*count;i++){
         const x=left+i%count,y=top+Math.floor(i/count);
         const img=new Image();img.crossOrigin='anonymous';
@@ -99,6 +100,24 @@ function towers(blocks:Building[]){
   return {mesh:new T.Mesh(g,material),owners};
 }
 
+// Aim inside the largest roof triangle, even on concave terminal footprints.
+export function landmarkDirection(b:Building,v:Viewpoint){
+  const ring=b.points.map(([x,y])=>new T.Vector2(x,y));
+  let area=0;
+  const target=ring[0].clone();
+  for(const [i,j,k] of T.ShapeUtils.triangulateShape(ring,[])){
+    const size=Math.abs(T.ShapeUtils.area([ring[i],ring[j],ring[k]]));
+    if(size>area){
+      area=size;
+      target.copy(ring[i]).add(ring[j]).add(ring[k]).divideScalar(3);
+    }
+  }
+  const dx=target.x-v.x,dy=target.y-v.y;
+  const distance=Math.hypot(dx,dy);
+  const bearing=(Math.atan2(dx,dy)/rad+360)%360;
+  return {bearing,distance,pan:(bearing-v.normal+540)%360-180,pitch:Math.atan2(b.top-v.eye,distance)/rad};
+}
+
 export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building[]){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setSize(1080,580,false);
@@ -119,7 +138,7 @@ export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building
       disc.visible=solar.alt>0 && Math.cos((solar.az-v.normal)*rad)>0;
       const day=T.MathUtils.clamp((solar.alt+6)/18,0,1);
       const sky=new T.Color('#20314c').lerp(new T.Color('#ffd39c'),Math.min(1,day*3)).lerp(new T.Color('#acd9f3'),day**2);
-      scene.background=sky;scene.fog=new T.FogExp2(sky,0.00026);
+      scene.background=sky;scene.fog=new T.FogExp2(sky,world.slug==='yu-fung'?0.00015:0.00026);
       ambient.intensity=.38+day*1.6;
       light.intensity=solar.alt>0?2.1:0;
       light.color.set(solar.alt<12?'#ffbc78':'#fff4df');
@@ -144,7 +163,7 @@ export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building
       if(!hit)return '天空或模型範圍外';
       const b=hit.object===mesh?owners[hit.faceIndex!]:null;
       const dist=Math.round(Math.hypot(hit.point.x-camera.position.x,hit.point.z-camera.position.z));
-      return (b?(b.name||'未具名建築')+' · 頂部 '+b.top.toFixed(1)+' mPD'+(b.floors?' · '+b.floors+' 層':''):'地形 · '+hit.point.y.toFixed(1)+' mPD')+' · 水平距離約 '+dist+' 米';
+      return (b?(b.name||'未具名建築')+' · 頂部 '+b.top.toFixed(1)+' mPD · 樓高約 '+(b.top-b.base).toFixed(1)+' 米'+(b.floors?' · '+b.floors+' 層':''):'地形 · '+hit.point.y.toFixed(1)+' mPD')+' · 水平距離約 '+dist+' 米';
     },
     dispose(){
       disposed=true;

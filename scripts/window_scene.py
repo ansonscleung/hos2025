@@ -45,11 +45,13 @@ for f in json.load(z.open(max(z.infolist(),key=lambda i:i.file_size)))['features
         slug=estate["slug"]
         lat,lng=centres[slug]
         dist=math.hypot((point[0]-lng)*102930,(point[1]-lat)*110750)
-        if dist>2400:continue
+        # Include Chek Lap Kok and the HZMB Hong Kong Port across the channel.
+        airport = slug=='yu-fung' and 113.887<=point[0]<=113.972 and 22.300<=point[1]<=22.348
+        if not airport and dist>2400:continue
         top,base=p['TopHeight'],p['BaseHeight']
-        name=p['BuildingNameTC'] or names.get(p['BuildingCSUID']) or ''
+        name=p['BuildingNameTC'] or names.get(p['BuildingCSUID']) or (p['BuildingNameEN'] if airport else '') or ''
         if top is None or base is None or top<=base or top<=0 or estate['name'] in name:continue
-        if dist>1100 and top<60:continue
+        if not airport and dist>1100 and top<60:continue
         geom=shape(g).simplify(.000003 if dist<600 else .000018)
         for part in getattr(geom,'geoms',[geom]):
             points=[[round((a-lng)*102930,1),round((b-lat)*110750,1)] for a,b,*_ in part.exterior.coords[:-1]]
