@@ -4,7 +4,7 @@ import {useEstatePlan,type EstateProps} from './EstatePlan';
 import type {UnitPriceRecord} from '../types';
 import {clock,court,daylight,exposure,level,loadWorld,sun,xy,sections,type World} from '../windowScene';
 import {getLandmarks,groups,type Landmark} from '../windowLandmarks';
-import {createScene} from '../windowRenderer';
+import {createScene,projectLandmark} from '../windowRenderer';
 
 type Props=Pick<EstateProps,'estate'|'coords'|'stacks'|'block'|'selected'|'select'> & {
   floor:number; units:UnitPriceRecord[]; setFloor:(n:number)=>void;
@@ -68,7 +68,8 @@ export default function WindowView(props:Props){
   const [landmark,setLandmark]=useState(()=>new URLSearchParams(window.location.search).get('landmark')??'');
   const landmarks=useMemo(()=>world?getLandmarks(world,v):[],[world,v]);
   const target=landmarks.find(t=>t.name===landmark);
-  const aimed=target&&Math.abs(target.pan-pan)<.001&&Math.abs(target.pitch-pitch)<.001;
+  const marker=target&&projectLandmark(target,pan,pitch);
+  const reachable=target&&Math.abs(target.pan)<=89;
   const angle=(normal+pan+360)%360;
   const solar=sun(slug,day,minute);
   const [rise,set]=daylight(slug,day);
@@ -138,12 +139,12 @@ export default function WindowView(props:Props){
             </optgroup>)}
           </select>
         </label>
-        {target&&Math.abs(target.pan)<=89&&<button className="pick-btn" onClick={()=>{setPan(target.pan);setPitch(target.pitch)}}>對準地標</button>}
+        {target&&<button disabled={!reachable} className="pick-btn" onClick={()=>{setPan(target.pan);setPitch(target.pitch)}}>對準地標</button>}
         {target&&<div className="w-full flex flex-wrap items-center gap-3">
           <DirectionMap target={target} x={x} y={y} angle={angle}/>
           <div className="flex-1 min-w-36 leading-5 space-y-1">
             <strong className="text-sm">{target.name} · {target.bearing.toFixed(1)}°</strong>
-            <p>{target.paths?'至最近路段':target.b?'至樓頂參考點':'至定位點'}水平距離約 {distance(target.distance)}{Math.abs(target.pan)>89?' · 超出此窗轉向範圍':''}</p>
+            <p>{target.paths?'至最近路段':target.b?'至樓頂參考點':'至定位點'}水平距離約 {distance(target.distance)}{!reachable?' · 超出此窗轉向範圍':''}</p>
             {target.b?<p>頂部 {target.b.top.toFixed(1)} mPD · 底部 {target.b.base.toFixed(1)} mPD · {target.b.name==='國泰城'?'塔樓高':'樓高'}約 {(target.b.top-target.b.base).toFixed(1)} 米</p>
               :<p>{target.paths?'橙線為已收錄走線，橙點為最近點。':'橙點為位置參考。'}視角按地形高度估算，未核實{target.paths?'路面或橋面':'建築物'}高度。</p>}
             <p>藍色扇形代表目前視角。距離及遮擋不能推算實際噪音。</p>
@@ -152,21 +153,29 @@ export default function WindowView(props:Props){
         </div>}
       </div>}
       <div className="relative overflow-hidden rounded-xl bg-slate-800 text-white">
-        {aimed&&<div className="absolute pointer-events-none inset-0 flex items-center justify-center">
-          <span className="relative rounded-full border-2 border-white bg-orange-600 w-3 h-3 shadow">
-            <span className="absolute left-1/2 -translate-x-1/2 bottom-5 whitespace-nowrap rounded bg-slate-900/85 px-2 py-1 text-xs">{target.name}方向 · {distance(target.distance)}</span>
-          </span>
+        {target&&marker&&<div className="absolute inset-0 pointer-events-none z-10">
+          <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{
+            left:`clamp(9px, ${50+50*marker.x}%, 100% - 9px)`,
+            top:`clamp(9px, ${50-50*marker.y}%, 100% - 9px)`
+          }}>
+            <span className={`block rounded-full border-2 border-white bg-orange-600 shadow ${marker.arrow?'w-5 h-5 text-center font-bold leading-4':'w-3 h-3'}`}>{marker.arrow}</span>
+          </div>
+          <span className="absolute w-max max-w-[90%] -translate-x-1/2 rounded bg-slate-900/85 px-2 py-1 text-xs" style={{
+            left:`clamp(min(45%, 8rem), ${50+50*marker.x}%, 100% - min(45%, 8rem))`,
+            top:marker.y>.25?`calc(${50-50*marker.y}% + 21px)`:undefined,
+            bottom:marker.y<=.25?`calc(${50+50*marker.y}% + 16px)`:undefined
+          }}>{target.name}方向 · {distance(target.distance)}</span>
         </div>}
         <canvas ref={canvas} width={1080} height={580} className="w-full block cursor-crosshair" aria-label="點選樓宇或山坡查看資料" onClick={e=>{
           const r=e.currentTarget.getBoundingClientRect();
           const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
-          const snap=aimed&&Math.hypot(dx,dy)<=9;
-          setPicked(scene.current?.pick(snap?0:2*dx/r.width,snap?0:-2*dy/r.height)??'');
+          const snap=marker&&!marker.arrow&&Math.hypot(dx-marker.x*r.width/2,dy+marker.y*r.height/2)<=12;
+          setPicked(scene.current?.pick(snap?marker.x:2*dx/r.width,snap?marker.y:-2*dy/r.height)??'');
         }}/>
         <div className="absolute top-2 left-2 bg-slate-900/75 rounded px-2 py-1 text-xs pointer-events-none">{world?Math.round(angle)%360+'° · '+clock(minute):'載入地形及樓宇中…'}</div>
         {aerial&&<a href="https://mapapiportal.hkmapservice.gov.hk/disclaimer" target="_blank" rel="noreferrer" className="absolute bottom-0 right-0 flex items-center bg-white/90 text-black text-[10px]">© Map information from Lands Department<img src="https://api.hkmapservice.gov.hk/mapapi/landsdlogo.jpg" alt="地政總署" className="h-6"/></a>}
       </div>
-      <p className="text-xs" aria-live="polite">{picked||(aimed?'標記表示地標方向，可能受遮擋。點擊標記查看視線最先遇到的建築或地形。':'')||photo||'點選樓宇查名稱、頂部標高及距離，點選山坡查地形高度。'}</p>
+      <p className="text-xs" aria-live="polite">{picked||(marker?.arrow?'箭嘴指向畫面外的地標。':marker?'標記表示地標方向，可能受遮擋。點擊標記查看視線最先遇到的建築或地形。':'')||photo||'點選樓宇查名稱、頂部標高及距離，點選山坡查地形高度。'}</p>
       <div className="grid grid-cols-2 gap-3">
         <label>左右望 · {Math.round(pan)}°<input className="block w-full" type="range" min={-89} max={89} value={pan} onChange={e=>setPan(+e.target.value)}/></label>
         <label>俯仰 · {Math.round(pitch)}°<input className="block w-full" type="range" min={-65} max={85} value={pitch} onChange={e=>setPitch(+e.target.value)}/></label>

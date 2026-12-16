@@ -121,10 +121,30 @@ export function direction(x:number,y:number,z:number,v:Viewpoint){
   return {x,y,bearing,distance,pan:(bearing-v.normal+540)%360-180,pitch:Math.atan2(z-v.eye,distance)/rad};
 }
 
+function windowCamera(){
+  return new T.PerspectiveCamera(2*Math.atan(580/1080)/rad,1080/580,.35,15000);
+}
+
+// Project a direction with the same lens and rotation order as the scene.
+export function projectLandmark(target:{pan:number;pitch:number},pan:number,pitch:number){
+  const camera=windowCamera();
+  camera.rotation.set(pitch*rad,-pan*rad,0,'YXZ');
+  camera.updateMatrixWorld();
+  const point=new T.Vector3(0,0,-1)
+    .applyEuler(new T.Euler(target.pitch*rad,-target.pan*rad,0,'YXZ'))
+    .applyMatrix4(camera.matrixWorldInverse);
+  const delta=(target.pan-pan+540)%360-180;
+  if(point.z>=0)return {x:Math.sign(delta),y:0,arrow:delta<0?'←':'→'};
+  const {x,y}=point.applyMatrix4(camera.projectionMatrix);
+  const scale=Math.max(1,Math.abs(x),Math.abs(y));
+  const arrow=scale===1?'':Math.abs(x)>Math.abs(y)?(x<0?'←':'→'):(y<0?'↓':'↑');
+  return {x:x/scale,y:y/scale,arrow};
+}
+
 export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building[]){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setSize(1080,580,false);
-  const camera=new T.PerspectiveCamera(2*Math.atan(580/1080)/rad,1080/580,.35,15000);
+  const camera=windowCamera();
   const scene=new T.Scene(),terrain=mountains(world),{mesh,owners}=towers(blocks);
   const light=new T.DirectionalLight(),ambient=new T.HemisphereLight(0xffffff,0x99959a);
   const disc=new T.Mesh(new T.SphereGeometry(65,24,16),new T.MeshBasicMaterial({color:0xffefab,fog:false}));
