@@ -125,7 +125,7 @@ export default function WindowView(props:Props){
       {valid&&<a className="underline text-xs" href={`?estate=${slug}&block=${block}&floor=${floor}&window=${unit}${target?'&landmark='+encodeURIComponent(target.name):''}`}>此單位窗景連結</a>}
       <label className="ml-auto"><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> 航空影像</label>
     </div>
-    {slug==='yu-fung'&&<p className="text-xs leading-5">東涌填海區部分地形資料仍顯示為水面，附近新建樓宇可能未有收錄。請勿據此判斷海景。</p>}
+    {slug==='yu-fung'&&<p className="text-xs leading-5">地政總署 5 米地形檔仍將裕豐苑一帶記為 0 米。航空影像可顯示填海陸地，但地面高度未更新，關閉影像時部分陸地會顯示為水面。請勿據此判斷海景。</p>}
     {valid&&!listed.has(unit)&&<p role="status" className="text-xs leading-5">價單未列出 {block} 座 {floor} 樓 {unit} 室。窗景及日照按標準層圖則推算，未能確認該位置的實際用途或可售狀態。</p>}
     {error&&<p role="alert">{error}</p>}
     {!valid?<p>請選擇本層有窗向資料的單位。</p>:<>
@@ -202,7 +202,7 @@ export default function WindowView(props:Props){
     </>}
     <details className="text-xs leading-5"><summary className="cursor-pointer">模型範圍、資料來源及限制</summary>
       <p><a className="underline" href={props.estate.salesBrochureUrl+'#page='+section.page} target="_blank" rel="noreferrer">樓書橫截面圖（PDF 第 {section.page} 頁）</a> {block} 座 {section.first} 樓 +{section.base.toFixed(3)} mPD。每層 2.75 米，頂層至天台按 {section.roof.toFixed(2)} 米估算。{slug==='wui-hei'&&'匯熙苑部分頂層高度為 2.965 米。'}眼高 1.55 米。苑內用標準層輪廓，未計平台、核心筒及天台設施。</p>
-      <p>地政總署 5 米數碼地形模型（約 ±5 米，可含樹冠及橋樑），中心以外 1 公里改用 25 米取樣，延伸約 9 公里。CSDI 建築物按輪廓及標高拉成立體，約 1.2 公里內保留有高度資料的樓宇，至 2.4 公里選取較高或大型樓宇，至 4 公里另收錄主要地標及部分高樓。缺高度者未建模。{slug==='yu-fung'&&'赤鱲角機場及香港口岸一帶另行納入，豁免上述距離及高度限制。'}外牆、窗格及水面為示意，航空影像可能含舊建築及屋頂。</p>
+      <p>地政總署 5 米數碼地形模型（約 ±5 米，可含樹冠及橋樑），中心以外 1 公里改用 25 米取樣，延伸約 9 公里。CSDI 建築物按輪廓及標高拉成立體，約 1.2 公里內保留有高度資料的樓宇，至 2.4 公里選取較高或大型樓宇，至 4 公里另收錄主要地標及部分高樓。缺高度者未建模。{slug==='yu-fung'&&'赤鱲角機場及香港口岸一帶另行納入，豁免上述距離及高度限制。'}航空影像覆蓋地面及範圍內的現有樓頂。外牆參考屋頂顏色，窗格及水面為示意。拍攝日期及視差可能令屋頂影像與模型不吻合。</p>
       <p>參考點來自地政總署、九巴及 OpenStreetMap。小圖只顯示已收錄的附近路段，未計交通流量、列車班次、航道、噪音屏障、隔音窗或聲音反射。地下路軌不作露天噪音來源標示。</p>
       <p>Map and Aerial Photograph from Lands Department · Image ©2002, 2016, 2024 NASA/USGS · SunCalc</p>
     </details>
