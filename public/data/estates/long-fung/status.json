@@ -2,32 +2,32 @@
   "slug": "long-fung",
   "estate": "朗風苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月15日 19:16",
-  "lastUpdatedIso": "2026-12-15T19:16:00+08:00",
-  "fetchedAtIso": "2026-12-15T23:32:55+08:00",
+  "lastUpdatedText": "2026年12月16日 12:02",
+  "lastUpdatedIso": "2026-12-16T12:02:00+08:00",
+  "fetchedAtIso": "2026-12-16T14:44:19+08:00",
   "totalUnits": 1730,
-  "totalSelected": 9,
-  "totalAvailable": 10,
+  "totalSelected": 19,
+  "totalAvailable": 0,
   "totalSold": 1711,
   "quotas": {
-    "一人申請者": 10
+    "一人申請者": 0
   },
   "blocks": {
     "A": {
-      "selected": 3,
-      "available": 8,
+      "selected": 11,
+      "available": 0,
       "sold": 406,
       "total": 417,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-a-text.pdf",
-      "lastUpdatedIso": "2026-12-15T19:16:00+08:00"
+      "lastUpdatedIso": "2026-12-16T12:02:00+08:00"
     },
     "B": {
-      "selected": 3,
-      "available": 1,
+      "selected": 4,
+      "available": 0,
       "sold": 499,
       "total": 503,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-b-text.pdf",
-      "lastUpdatedIso": "2026-12-15T19:16:00+08:00"
+      "lastUpdatedIso": "2026-12-16T12:02:00+08:00"
     },
     "C": {
       "selected": 0,
@@ -35,15 +35,15 @@
       "sold": 343,
       "total": 343,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-c-text.pdf",
-      "lastUpdatedIso": "2026-12-15T19:16:00+08:00"
+      "lastUpdatedIso": "2026-12-16T12:02:00+08:00"
     },
     "D": {
-      "selected": 3,
-      "available": 1,
+      "selected": 4,
+      "available": 0,
       "sold": 463,
       "total": 467,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-d-text.pdf",
-      "lastUpdatedIso": "2026-12-15T19:16:00+08:00"
+      "lastUpdatedIso": "2026-12-16T12:02:00+08:00"
     }
   },
   "units": {
@@ -56,7 +56,7 @@
     "A-10-4": "sold",
     "A-10-6": "sold",
     "A-10-7": "sold",
-    "A-10-8": "available",
+    "A-10-8": "selected",
     "A-10-9": "sold",
     "A-11-1": "sold",
     "A-11-10": "sold",
@@ -76,13 +76,13 @@
     "A-12-2": "sold",
     "A-12-4": "sold",
     "A-12-5": "sold",
-    "A-12-6": "available",
+    "A-12-6": "selected",
     "A-12-7": "sold",
     "A-12-8": "sold",
     "A-12-9": "sold",
     "A-13-1": "sold",
     "A-13-11": "sold",
-    "A-13-2": "available",
+    "A-13-2": "selected",
     "A-13-3": "sold",
     "A-13-4": "sold",
     "A-13-5": "sold",
@@ -100,7 +100,7 @@
     "A-14-5": "sold",
     "A-14-6": "sold",
     "A-14-7": "sold",
-    "A-14-9": "available",
+    "A-14-9": "selected",
     "A-15-1": "sold",
     "A-15-10": "sold",
     "A-15-11": "sold",
@@ -126,7 +126,7 @@
     "A-17-10": "sold",
     "A-17-11": "sold",
     "A-17-12": "sold",
-    "A-17-2": "available",
+    "A-17-2": "selected",
     "A-17-3": "sold",
     "A-17-4": "sold",
     "A-17-5": "sold",
@@ -166,7 +166,7 @@
     "A-2-6": "sold",
     "A-2-7": "selected",
     "A-2-8": "sold",
-    "A-2-9": "available",
+    "A-2-9": "selected",
     "A-20-1": "sold",
     "A-20-10": "sold",
     "A-20-11": "sold",
@@ -429,7 +429,7 @@
     "A-6-4": "sold",
     "A-6-5": "sold",
     "A-6-6": "sold",
-    "A-6-8": "available",
+    "A-6-8": "selected",
     "A-6-9": "sold",
     "A-7-1": "sold",
     "A-7-10": "sold",
@@ -461,7 +461,7 @@
     "A-9-4": "sold",
     "A-9-5": "sold",
     "A-9-6": "sold",
-    "A-9-7": "available",
+    "A-9-7": "selected",
     "A-9-8": "sold",
     "A-9-9": "sold",
     "B-10-1": "sold",
@@ -598,7 +598,7 @@
     "B-18-7": "sold",
     "B-18-8": "sold",
     "B-18-9": "sold",
-    "B-19-1": "available",
+    "B-19-1": "selected",
     "B-19-10": "sold",
     "B-19-11": "sold",
     "B-19-12": "sold",
@@ -1698,7 +1698,7 @@
     "D-4-5": "sold",
     "D-4-6": "sold",
     "D-4-7": "sold",
-    "D-4-8": "available",
+    "D-4-8": "selected",
     "D-4-9": "sold",
     "D-40-1": "sold",
     "D-40-10": "sold",
@@ -1809,6 +1809,10 @@
       {
         "status": "available",
         "asOf": "2026-12-15T19:16:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
       }
     ],
     "A-10-9": [
@@ -1859,6 +1863,10 @@
       {
         "status": "available",
         "asOf": "2026-12-15T19:16:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
       }
     ],
     "A-12-7": [
@@ -1887,6 +1895,10 @@
       {
         "status": "available",
         "asOf": "2026-12-15T19:16:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
       }
     ],
     "A-13-6": [
@@ -2251,6 +2263,10 @@
       {
         "status": "available",
         "asOf": "2026-12-15T19:16:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
       }
     ],
     "B-19-16": [
@@ -2565,6 +2581,10 @@
       {
         "status": "available",
         "asOf": "2026-12-15T19:16:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
       }
     ],
     "D-4-9": [
@@ -3141,6 +3161,36 @@
       {
         "status": "sold",
         "asOf": "2026-12-15T19:16:00+08:00"
+      }
+    ],
+    "A-14-9": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
+      }
+    ],
+    "A-17-2": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
+      }
+    ],
+    "A-2-9": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
+      }
+    ],
+    "A-6-8": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
+      }
+    ],
+    "A-9-7": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-16T12:02:00+08:00"
       }
     ]
   }
