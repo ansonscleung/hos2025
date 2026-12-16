@@ -1,3 +1,4 @@
+import centres from './sceneCentres.json';
 import L from 'leaflet';
 import transforms from './estateTransforms.json';
 import type { EstateSlug } from './types';
@@ -23,14 +24,14 @@ function projection(slug: EstateSlug, centre: L.LatLngTuple, scale: number,
 }
 
 export const maps = {
-  'kai-yeung': projection('kai-yeung',[22.326195,114.19356],4.76,14,[22.326225,114.193653],676,
+  'kai-yeung': projection('kai-yeung',centres['kai-yeung'] as L.LatLngTuple,4.76,14,[22.326225,114.193653],676,
     '16% 26%,87% 26%,87% 64%,16% 64%'),
-  'wui-hei': projection('wui-hei',[22.433477,114.066413],5.6,14,[22.433517,114.066562],664,
+  'wui-hei': projection('wui-hei',centres['wui-hei'] as L.LatLngTuple,5.6,14,[22.433517,114.066562],664,
     '2% 50%,8% 28%,65% 6%,65% 10%,83% 5%,92% 8%,99% 34%,86% 72%,11% 72%,4% 65%'),
-  'ying-fai': projection('ying-fai',[22.324233,114.265565],4.05,14,[22.324158,114.266057],782,
+  'ying-fai': projection('ying-fai',centres['ying-fai'] as L.LatLngTuple,4.05,14,[22.324158,114.266057],782,
     '36% 54%,40% 29%,49% 7%,67% 13%,73% 28%,98% 46%,98% 51%,74% 52%,57% 72%,54% 95%,43% 85%'),
-  'long-fung': projection('long-fung',[22.450007,114.018734],3.436,16,[22.449896,114.018821],768,
+  'long-fung': projection('long-fung',centres['long-fung'] as L.LatLngTuple,3.436,16,[22.449896,114.018821],768,
     '18.7% 18.5%,35.4% 15.5%,39% 20%,46% 22%,40% 29%,36% 44%,38% 56%,42% 51%,41% 39%,45% 29%,63% 22%,72% 24%,83% 35%,88% 39%,84% 51%,78% 57%,71% 57%,66% 67%,56% 59%,50% 61%,44% 79%,42% 85%,36% 83%,30% 75%,33% 58%,30% 43%'),
-  'yu-fung': projection('yu-fung',[22.298464,113.951845],4.05,17,[22.298555,113.951733],742,
+  'yu-fung': projection('yu-fung',centres['yu-fung'] as L.LatLngTuple,4.05,17,[22.298555,113.951733],742,
     '6% 23%,88% 22%,91% 29%,91% 64%,85% 64%,64% 56%,6% 56%'),
 };
