@@ -113,7 +113,7 @@ export function App() {
   const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
   const initialWindow = useMemo(() => {
     const n = Number(new URLSearchParams(window.location.search).get('window'));
-    return initialParams.estate === 'ying-fai' && !initialParams.deepLink && Number.isInteger(n) && n > 0 ? n : null;
+    return !initialParams.deepLink && Number.isInteger(n) && n > 0 ? n : null;
   }, [initialParams]);
   const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(initialWindow);
   const [focusMap, setFocusMap] = useState(false);
@@ -446,13 +446,13 @@ export function App() {
 
           <main className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {view === 'plan' && <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
-              {activeEstateSlug === 'ying-fai' && <div className="flex gap-2 mb-3">
+              <div className="flex gap-2 mb-3">
                 <button className="pick-btn" aria-pressed={!windowView} onClick={()=>setWindowView(false)}>圖則／地圖</button>
                 <button className="pick-btn" aria-pressed={windowView} onClick={()=>setWindowView(true)}>模擬窗景 · 試用</button>
-              </div>}
-              {windowView && activeEstateSlug === 'ying-fai' ? (
+              </div>
+              {windowView ? (
                 <Suspense fallback={<p>正在載入窗景…</p>}>
-                  <WindowView estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
+                  <WindowView key={activeEstateSlug} estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
                     block={safeActiveBlock} selected={selectedUnitStack} floor={selectedFloor}
                     units={mergedUnits} select={selectEstateUnit} setFloor={setSelectedFloorState}/>
                 </Suspense>

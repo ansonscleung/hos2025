@@ -1,7 +1,15 @@
+import centres from './sceneCentres.json';
 import * as T from 'three';
-import {height,rad,type World,type Building,type Viewpoint} from './yingScene';
+import {height,rad,type World,type Building,type Viewpoint} from './windowScene';
 
+function tileOrigin({slug}:World){
+  const [lat,lng]=centres[slug];
+  const u=(lng+180)/360*16384;
+  const v=(1-Math.asinh(Math.tan(lat*rad))/Math.PI)*8192;
+  return {u,v,left:Math.floor(u)-1,top:Math.floor(v)-1,metres:40075016.686*Math.cos(lat*rad)/16384};
+}
 function mountains(world:World){
+  const tile=tileOrigin(world);
   const axis:number[]=[];
   for(let x=-9000;x<=9000;x+=x>=-1000&&x<1000?5:25)axis.push(x);
   const n=axis.length,geo=new T.PlaneGeometry(1,1,n-1,n-1);
@@ -13,8 +21,8 @@ function mountains(world:World){
     pos.setXYZ(i,x,z,-y);
     c.set(z===0?'#528ca2':z<12?'#839784':z<90?'#6d915e':'#487a55').toArray(colors,i*3);
     // Central 3x3 Web Mercator tiles at zoom 14; white margin outside imagery.
-    const u=(26784.70565/2-13391+x/2263)/3;
-    const v=(14298.543095/2-7148-y/2263)/3;
+    const u=(tile.u-tile.left+x/tile.metres)/3;
+    const v=(tile.v-tile.top-y/tile.metres)/3;
     uv.setXY(i,T.MathUtils.clamp(u,.001,.999),1-T.MathUtils.clamp(v,.001,.999));
   }
   geo.setAttribute('color',new T.BufferAttribute(colors,3));
@@ -22,13 +30,16 @@ function mountains(world:World){
   return new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true}));
 }
 
-let photo:Promise<HTMLCanvasElement>|undefined;
-function imagery(){
-  return photo??=(async()=>{
+const photos=new WeakMap<World,Promise<HTMLCanvasElement>>();
+function imagery(world:World){
+  const cached=photos.get(world);
+  if(cached)return cached;
+  const tile=tileOrigin(world);
+  const photo=(async()=>{
     const c=document.createElement('canvas');c.width=c.height=3072;
     const ctx=c.getContext('2d')!;
     // Same Mercator canvas, with a higher resolution inset for nearby slopes.
-    for(const [zoom,left,top,count] of [[14,13391,7148,3],[16,53568,28596,3]]){
+    for(const [zoom,left,top,count] of [[14,tile.left,tile.top,3],[16,Math.floor(tile.u*4)-1,Math.floor(tile.v*4)-1,3]]){
       const scale=2**(zoom-14),side=1024/scale;
       for(let i=0;i<count*count;i++){
         const x=left+i%count,y=top+Math.floor(i/count);
@@ -36,13 +47,15 @@ function imagery(){
         img.src='https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/'+zoom+'/'+x+'/'+y+'.png';
         try{
           await img.decode();
-          ctx.drawImage(img,(x-13391*scale)*side,(y-7148*scale)*side,side,side);
+          ctx.drawImage(img,(x-tile.left*scale)*side,(y-tile.top*scale)*side,side,side);
         }catch(e){if(zoom===14)throw e}
       }
     }
     ctx.strokeStyle='#607f63';ctx.lineWidth=16;ctx.strokeRect(0,0,3072,3072);
     return c;
-  })().catch(e=>{photo=undefined;throw e});
+  })().catch(e=>{photos.delete(world);throw e});
+  photos.set(world,photo);
+  return photo;
 }
 
 function towers(blocks:Building[]){
@@ -115,7 +128,7 @@ export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building
     async aerial(show:boolean){
       const token=++request;
       if(show && !texture){
-        const img=await imagery();
+        const img=await imagery(world);
         if(disposed||token!==request)return;
         texture=new T.CanvasTexture(img);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
       }

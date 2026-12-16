@@ -3,14 +3,39 @@ import { maps } from './mapProjection';
 import type { useEstatePlan } from './components/EstatePlan';
 
 export type Building={name:string;base:number;top:number;floors:number|null;points:number[][];local?:boolean};
-export type World={near:Uint16Array;far:Uint16Array;buildings:Building[]};
-const lat=22.324233, lng=114.265565;
-export const xy=({lat:y,lng:x}:{lat:number;lng:number})=>[(x-lng)*102930,(y-lat)*110750];
-export const level=(block:string,floor:number)=>block==='A'?57.55+(floor-2)*2.75:63.05+(floor-3)*2.75;
+import centres from './sceneCentres.json';
+import type {EstateSlug, EstateIndexEntry} from './types';
+export type World={slug:EstateSlug;near:Uint16Array;far:Uint16Array;buildings:Building[]};
+type Section={first:number;base:number;last:number;roof:number;page:number;short?:Record<number,number>};
+function section(first:number,base:number,last:number,roof:number,page:number,short?:Record<number,number>):Section{
+  return {first,base,last,roof,page,short};
+}
+// PDF page numbers include the cover. Short wings use the final residential
+// floor specified in the brochure, independent of gaps in the price list.
+export const sections:Record<EstateSlug,Record<string,Section>>={
+  'kai-yeung':{A:section(1,14.94,40,2.79,83),B:section(1,14.94,40,2.79,84)},
+  'wui-hei':{A:section(2,20.95,16,2.79,79),B:section(2,20.95,16,2.79,80)},
+  'ying-fai':{A:section(2,57.55,39,2.79,87),B:section(3,63.05,38,2.79,87)},
+  'long-fung':{
+    A:section(2,28.35,39,2.79,100),
+    B:section(3,34.95,40,2.79,103,{3:23,4:23,8:24,9:24}),
+    C:section(3,34.95,40,2.79,104,{3:25,4:25,5:23}),
+    D:section(3,34.95,40,2.79,105,{7:32,11:32,12:25})
+  },
+  'yu-fung':{
+    A:section(2,18.85,15,2.8,127),B:section(2,19.65,38,2.8,128),
+    C:section(2,19.65,39,2.8,129,{17:28,18:28,19:28}),D:section(2,17.9,29,2.8,130)
+  }
+};
+export function xy(slug:EstateSlug,{lat:y,lng:x}:{lat:number;lng:number}){
+  const [lat,lng]=centres[slug];
+  return [(x-lng)*102930,(y-lat)*110750];
+}
+export const level=(s:Section,floor:number)=>s.base+(floor-s.first)*2.75;
 export const rad=Math.PI/180;
-export async function loadWorld():Promise<World>{
+export async function loadWorld(slug:EstateSlug,signal:AbortSignal):Promise<World>{
   async function read(name:string){
-    const r=await fetch(import.meta.env.BASE_URL+'data/estates/ying-fai/'+name);
+    const r=await fetch(import.meta.env.BASE_URL+'data/estates/'+slug+'/'+name,{signal});
     if(!r.ok) throw Error(name);
     return r;
   }
@@ -20,27 +45,35 @@ export async function loadWorld():Promise<World>{
     return a;
   }
   const [near,far,buildings]=await Promise.all([grid(5,401),grid(25,721),read('buildings.json').then(r=>r.json())]);
-  return {near,far,buildings};
+  return {slug,near,far,buildings};
 }
 export function height(w:World,x:number,y:number){
   const close=Math.max(Math.abs(x),Math.abs(y))<=1000;
   const [grid,n,s]=close?[w.near,200,5] as const:[w.far,360,25] as const;
   return grid[(n-Math.round(y/s))*(2*n+1)+n+Math.round(x/s)]??0;
 }
-export function court(plan:ReturnType<typeof useEstatePlan>,current:number):Building[]{
-  return plan.targets.flatMap(({block,unit},i)=>i===current?[]:[{
-    local:true,name:'影輝苑 '+block+' 座 '+unit+' 室樓翼',base:level(block,block==='A'?2:3),
-    top:level(block,block==='A'?39:38)+2.79,floors:block==='A'?38:36,
-    points:plan.config.units[i].points.map(([x,y])=>xy(maps['ying-fai'].position(x,y)))
-  }]);
+export function court(estate:EstateIndexEntry,plan:ReturnType<typeof useEstatePlan>,current:number):Building[]{
+  const slug=estate.slug;
+  return plan.targets.flatMap(({block,unit},i)=>{
+    if(i===current)return [];
+    const s=sections[slug][block];
+    const last=s.short?.[unit]??s.last;
+    return [{
+      local:true,name:estate.name+' '+block+' 座 '+unit+' 室樓翼',base:s.base,
+      top:level(s,last)+s.roof,floors:last-s.first+1,
+      points:plan.config.units[i].points.map(([x,y])=>xy(slug,maps[slug].position(x,y)))
+    }];
+  });
 }
-export function sun(day:string,minute:number){
+export function sun(slug:EstateSlug,day:string,minute:number){
+  const [lat,lng]=centres[slug];
   const t=new Date(Date.parse(day+'T00:00:00+08:00')+minute*60000);
   const p=SunCalc.getPosition(t,lat,lng);
   return {az:p.azimuth/rad+180,alt:p.altitude/rad};
 }
 export const clock=(m:number)=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-export function daylight(day:string){
+export function daylight(slug:EstateSlug,day:string){
+  const [lat,lng]=centres[slug];
   const times=SunCalc.getTimes(new Date(day+'T12:00:00+08:00'),lat,lng);
   const minute=(d:Date)=>Math.round((d.getTime()-Date.parse(day+'T00:00:00+08:00'))/60000);
   return [minute(times.sunrise),minute(times.sunset)];
@@ -72,7 +105,7 @@ export function exposure(world:World,blocks:Building[],v:Viewpoint){
         }
       }
     }
-    for(let d=5;d<limit && v.eye+d*slope<610;d+=d<1100?5:20){
+    for(let d=5;d<limit && v.eye+d*slope<1000;d+=d<1100?5:20){
       if(height(world,v.x+d*dx,v.y+d*dy)>v.eye+d*slope)return '地形遮擋';
     }
     return reason;

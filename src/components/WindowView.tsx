@@ -2,16 +2,18 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {maps} from '../mapProjection';
 import {useEstatePlan,type EstateProps} from './EstatePlan';
 import type {UnitPriceRecord} from '../types';
-import {clock,court,daylight,exposure,level,loadWorld,sun,xy,type World} from '../yingScene';
-import {createScene} from '../yingRenderer';
+import {clock,court,daylight,exposure,level,loadWorld,sun,xy,sections,type World} from '../windowScene';
+import {createScene} from '../windowRenderer';
 
 type Props=Pick<EstateProps,'estate'|'coords'|'stacks'|'block'|'selected'|'select'> & {
   floor:number; units:UnitPriceRecord[]; setFloor:(n:number)=>void;
 };
-let pending:Promise<World>|undefined;
+
 
 export default function WindowView(props:Props){
   const plan=useEstatePlan(props);
+  const slug=props.estate.slug;
+  const section=sections[slug][props.block];
   const [world,setWorld]=useState<World>();
   const [error,setError]=useState('');
   const [pan,setPan]=useState(0),[pitch,setPitch]=useState(3);
@@ -29,28 +31,30 @@ export default function WindowView(props:Props){
   const coord=plan.config.units[index];
   const valid=flats.some(u=>u.unit===unit)&&!!coord?.windowPoint&&coord.windowBearing!==undefined;
   const floors=units.filter(u=>u.block===block&&u.unit===unit).map(u=>u.floor).sort((a,b)=>a-b);
-  const [x,y]=coord?.windowPoint?xy(maps['ying-fai'].position(...coord.windowPoint)):[0,0];
+  const [x,y]=coord?.windowPoint?xy(slug,maps[slug].position(...coord.windowPoint)):[0,0];
   const normal=coord?.windowBearing??0;
-  const eye=level(block,floor)+1.55;
+  const eye=level(section,floor)+1.55;
   const v=useMemo(()=>({x,y,normal,eye}),[x,y,normal,eye]);
   const angle=(normal+pan+360)%360;
-  const solar=sun(day,minute);
-  const [rise,set]=daylight(day);
-  const blocks=useMemo(()=>world?[...court(plan,index),...world.buildings]:[],[world,plan,index]);
+  const solar=sun(slug,day,minute);
+  const [rise,set]=daylight(slug,day);
+  const blocks=useMemo(()=>world?[...court(props.estate,plan,index),...world.buildings]:[],[world,plan,index,props.estate]);
   const check=useMemo(()=>world&&exposure(world,blocks,v),[world,blocks,v]);
   const spans=useMemo(()=>{
     const ranges:number[][]=[];
     if(check)for(let m=720;m<set;m+=5){
-      if(check(sun(day,m))!=='可直射')continue;
+      if(check(sun(slug,day,m))!=='可直射')continue;
       const prev=ranges[ranges.length-1];
       if(prev?.[1]===m)prev[1]=Math.min(m+5,set);
       else ranges.push([m,Math.min(m+5,set)]);
     }
     return ranges;
-  },[check,day,set]);
+  },[check,day,set,slug]);
   useEffect(()=>{
-    (pending??=loadWorld()).then(setWorld).catch(()=>{pending=undefined;setError('未能載入地形及樓宇，請重新開啟窗景。')});
-  },[]);
+    const controller=new AbortController();
+    loadWorld(slug,controller.signal).then(setWorld).catch(()=>{if(controller.signal.aborted)return;setError('未能載入地形及樓宇，請重新開啟窗景。')});
+    return ()=>controller.abort();
+  },[slug]);
   useEffect(()=>{
     if(!canvas.current||!valid||!world)return;
     try{scene.current=createScene(canvas.current,world,blocks)}
@@ -59,7 +63,7 @@ export default function WindowView(props:Props){
   },[world,blocks,valid]);
   useEffect(()=>{
     setPicked('');
-    scene.current?.update(v,angle,pitch,sun(day,minute));
+    scene.current?.update(v,angle,pitch,sun(slug,day,minute));
   },[world,blocks,v,angle,pitch,day,minute,valid]);
   useEffect(()=>{
     if(!scene.current)return;
@@ -74,15 +78,16 @@ export default function WindowView(props:Props){
   };
   return <section className="pick-panel space-y-3 text-sm">
     <div className="flex items-center gap-3 flex-wrap">
-      <strong>影輝苑 · {block} 座</strong>
+      <strong>{props.estate.name} · {block} 座</strong>
       <select className="pick-btn" aria-label="窗景單位" value={valid?unit:''} onChange={e=>props.select(block,+e.target.value)}>
         {!valid&&<option disabled value="">選擇單位</option>}
         {flats.map(u=><option key={u.unit} value={u.unit}>{u.unit} 室</option>)}
       </select>
       {valid&&<strong>{floor} 樓 · {coord.windowDir}</strong>}
-      {valid&&<a className="underline text-xs" href={`?estate=ying-fai&block=${block}&floor=${floor}&window=${unit}`}>此單位窗景連結</a>}
+      {valid&&<a className="underline text-xs" href={`?estate=${slug}&block=${block}&floor=${floor}&window=${unit}`}>此單位窗景連結</a>}
       <label className="ml-auto"><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> 航空影像</label>
     </div>
+    {slug==='yu-fung'&&<p className="text-xs leading-5">東涌填海區部分地形資料仍顯示為水面，附近新建樓宇可能未有收錄。請勿據此判斷海景。</p>}
     {error&&<p role="alert">{error}</p>}
     {!valid?<p>請選擇本層有窗向資料的單位。</p>:<>
       <div className="relative overflow-hidden rounded-xl bg-slate-800 text-white">
@@ -119,10 +124,10 @@ export default function WindowView(props:Props){
         <p>午後可能直射　{!check?'計算中…':spans.map(([a,b])=>clock(a)+'–'+clock(b)).join('、')||'未見直射'}</p>
         <p className="text-xs">每 5 分鐘檢查一次窗外視點。日出日落按天文時間，山脊或樓宇可提早遮住太陽。未計窗框、簷篷、玻璃及天氣，不能推算室溫。</p>
       </div>
-      <p>樓面 {level(block,floor).toFixed(3)} mPD · 模擬眼高 {eye.toFixed(3)} mPD</p>
+      <p>樓面 {level(section,floor).toFixed(3)} mPD · 模擬眼高 {eye.toFixed(3)} mPD</p>
     </>}
     <details className="text-xs leading-5"><summary className="cursor-pointer">模型範圍、資料來源及限制</summary>
-      <p><a className="underline" href={props.estate.salesBrochureUrl+'#page=87'} target="_blank" rel="noreferrer">樓書第 85 頁</a> A 座 2 樓 +57.550、B 座 3 樓 +63.050 mPD。每層 2.75 米，頂層至天台 2.79 米。眼高 1.55 米。苑內用標準層輪廓，未計平台、核心筒及天台設施。</p>
+      <p><a className="underline" href={props.estate.salesBrochureUrl+'#page='+section.page} target="_blank" rel="noreferrer">樓書橫截面圖（PDF 第 {section.page} 頁）</a> {block} 座 {section.first} 樓 +{section.base.toFixed(3)} mPD。每層 2.75 米，頂層至天台按 {section.roof.toFixed(2)} 米估算。{slug==='wui-hei'&&'匯熙苑部分頂層高度為 2.965 米。'}眼高 1.55 米。苑內用標準層輪廓，未計平台、核心筒及天台設施。</p>
       <p>地政總署 5 米數碼地形模型（約 ±5 米，可含樹冠及橋樑），中心以外 1 公里改用 25 米取樣，延伸約 9 公里。CSDI 建築物按輪廓及標高拉成立體，約 2.4 公里內，1.1 公里外略去頂部低於 60 mPD 的樓宇，缺高度者未建模。外牆、窗格及水面為示意，航空影像可能含舊建築及屋頂。</p>
       <p>Map and Aerial Photograph from Lands Department · Image ©2002, 2016, 2024 NASA/USGS · SunCalc</p>
     </details>
