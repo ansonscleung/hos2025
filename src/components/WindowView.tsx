@@ -10,7 +10,7 @@ type Props=Pick<EstateProps,'estate'|'coords'|'stacks'|'block'|'selected'|'selec
 };
 
 
-const airportNames=['旅檢大樓','亞洲國際博覽館','香港國際機場二號客運大樓','香港國際機場一號客運大樓','航空交通控制塔','中場客運廊'];
+const airportNames=['旅檢大樓','亞洲國際博覽館','香港國際機場二號客運大樓','香港國際機場一號客運大樓','航空交通控制塔','中場客運廊','國泰城','國泰總部大樓','國泰飛行培訓中心'];
 export default function WindowView(props:Props){
   const plan=useEstatePlan(props);
   const slug=props.estate.slug;
@@ -115,11 +115,11 @@ export default function WindowView(props:Props){
       {landmarks.length>0&&<div className="flex flex-wrap items-center gap-2 text-xs">
         <label>機場及口岸　<select className="pick-btn" aria-label="機場及口岸地標" value={landmark} onChange={e=>{setPicked('');setLandmark(e.target.value)}}>
           <option value="">選擇地標</option>
-          {landmarks.map(({b})=><option key={b.name} value={b.name}>{b.name==='旅檢大樓'?'香港口岸旅檢大樓':b.name} · {b.top.toFixed(1)} mPD</option>)}
+          {landmarks.map(({b})=><option key={b.name} value={b.name}>{b.name==='旅檢大樓'?'香港口岸旅檢大樓':b.name==='國泰總部大樓'?'國泰總部大樓（平台）':b.name} · {b.top.toFixed(1)} mPD</option>)}
         </select></label>
         {target&&<>
           {Math.abs(target.pan)<=89?<button className="pick-btn" onClick={()=>{setPan(target.pan);setPitch(target.pitch)}}>對準地標</button>:<span>超出此窗轉向範圍</span>}
-          <p className="w-full">頂部 {target.b.top.toFixed(1)} mPD · 樓高約 {(target.b.top-target.b.base).toFixed(1)} 米 · 方位 {target.bearing.toFixed(1)}° · 約 {(target.distance/1000).toFixed(2)} 公里</p>
+          <p className="w-full">頂部 {target.b.top.toFixed(1)} mPD · 底部 {target.b.base.toFixed(1)} mPD · {target.b.name==='國泰城'?'塔樓高':'樓高'}約 {(target.b.top-target.b.base).toFixed(1)} 米 · 方位 {target.bearing.toFixed(1)}° · 約 {(target.distance/1000).toFixed(2)} 公里</p>
         </>}
       </div>}
       <div className="relative overflow-hidden rounded-xl bg-slate-800 text-white">

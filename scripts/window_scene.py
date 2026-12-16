@@ -46,7 +46,11 @@ for f in json.load(z.open(max(z.infolist(),key=lambda i:i.file_size)))['features
         lat,lng=centres[slug]
         dist=math.hypot((point[0]-lng)*102930,(point[1]-lat)*110750)
         # Include Chek Lap Kok and the HZMB Hong Kong Port across the channel.
-        airport = slug=='yu-fung' and 113.887<=point[0]<=113.972 and 22.300<=point[1]<=22.348
+        # The southern airport campus (including Cathay City and its podium)
+        # extends below 22.300. Keep the extension west of Tung Chung town.
+        airport = slug=='yu-fung' and 113.887<=point[0]<=113.972 and (
+            22.300<=point[1]<=22.348 or (point[0]<=113.941 and 22.285<=point[1]<22.300)
+        )
         if not airport and dist>2400:continue
         top,base=p['TopHeight'],p['BaseHeight']
         name=p['BuildingNameTC'] or names.get(p['BuildingCSUID']) or (p['BuildingNameEN'] if airport else '') or ''
