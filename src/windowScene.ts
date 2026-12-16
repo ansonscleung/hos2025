@@ -2,7 +2,7 @@ import SunCalc from 'suncalc';
 import { maps } from './mapProjection';
 import type { useEstatePlan } from './components/EstatePlan';
 
-export type Building={name:string;base:number;top:number;floors:number|null;points:number[][];local?:boolean};
+export type Building={name:string;base:number;top:number;floors:number|null;points:number[][];local?:boolean;estimated?:boolean};
 import centres from './sceneCentres.json';
 import type {EstateSlug, EstateIndexEntry} from './types';
 export type World={slug:EstateSlug;routes:Record<string,number[][][]>;near:Uint16Array;far:Uint16Array;buildings:Building[]};
@@ -45,6 +45,17 @@ export async function loadWorld(slug:EstateSlug,signal:AbortSignal):Promise<Worl
     return a;
   }
   const [near,far,buildings,routes]=await Promise.all([grid(5,401),grid(25,721),read('buildings.json').then(r=>r.json()),read('routes.json').then(r=>r.json())]);
+  if(slug==='yu-fung'){
+    // CSDI merges The Headland into the 10-storey office outline. Approximate
+    // its southwest wing from LandsD imagery and the Cathay City footprint.
+    // https://www.building.com.hk/plibrary/cathay/cpc.html confirms 23 storeys.
+    // Assume 3.4 m per storey from the campus ground, not from the office roof.
+    const hotel:Building={
+      name:'逸泰居（國泰城）',estimated:true,base:5.1,top:5.1+23*3.4,floors:23,
+      points:[[-1876,-126],[-1833,-117],[-1828,-140],[-1871,-149]]
+    };
+    buildings.push(hotel);
+  }
   return {slug,near,far,buildings,routes};
 }
 export function height(w:World,x:number,y:number){

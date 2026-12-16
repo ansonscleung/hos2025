@@ -145,7 +145,8 @@ export default function WindowView(props:Props){
           <div className="flex-1 min-w-36 leading-5 space-y-1">
             <strong className="text-sm">{target.name} · {target.bearing.toFixed(1)}°</strong>
             <p>{target.paths?'至最近路段':target.b?'至樓頂參考點':'至定位點'}水平距離約 {distance(target.distance)}{!reachable?' · 超出此窗轉向範圍':''}</p>
-            {target.b?<p>頂部 {target.b.top.toFixed(1)} mPD · 底部 {target.b.base.toFixed(1)} mPD · {target.b.name==='國泰城'?'塔樓高':'樓高'}約 {(target.b.top-target.b.base).toFixed(1)} 米</p>
+            {target.b?.estimated?<p>估算樓頂約 {target.b.top.toFixed(1)} mPD。按 <a className="underline" href="https://www.building.com.hk/plibrary/cathay/cpc.html" target="_blank" rel="noreferrer">23 層</a>、假設每層 3.4 米及地面 5.1 mPD 推算，輪廓及高度未經實測。</p>
+              :target.b?<p>頂部 {target.b.top.toFixed(1)} mPD · 底部 {target.b.base.toFixed(1)} mPD · {target.b.name==='國泰城'||target.b.name==='菜鳥智慧港'?'塔樓高':'樓高'}約 {(target.b.top-target.b.base).toFixed(1)} 米</p>
               :<p>{target.paths?'橙線為已收錄走線，橙點為最近點。':'橙點為位置參考。'}視角按地形高度估算，未核實{target.paths?'路面或橋面':'建築物'}高度。</p>}
             <p>藍色扇形代表目前視角。距離及遮擋不能推算實際噪音。</p>
             <a href="https://www.openstreetmap.org/copyright" className="underline" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a>
