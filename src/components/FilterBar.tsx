@@ -58,7 +58,7 @@ export function FilterBar({
   const extraCount = [filters.minPrice, filters.minArea, filters.maxArea, filters.minFloor,
     filters.maxFloor, filters.maxPsf, filters.exclude].filter(Boolean).length;
   const summary = [
-    statusFilter === 'available' ? '只看未售' : statusFilter === 'sold' ? '只看已售' : '全部單位',
+    statusFilter === 'available' ? '只看未售' : statusFilter === 'selected' ? '只看已選' : statusFilter === 'sold' ? '只看已售' : '全部單位',
     {all:'', studio:'開放式', oneBed:'一房', twoBed:'兩房'}[areaCategory],
     maxPriceWan && '≤ ' + maxPriceWan + ' 萬', searchQuery, floorOnly && '本層',
     filters.salePeriod && {today:'今日成交', week:'近七日成交', custom:'自訂成交日期'}[filters.salePeriod],
@@ -129,7 +129,7 @@ export function FilterBar({
                 if (originalPlan) toggleOriginal();
                 if (!overview) onChangeFloorplanMode('heatmap');
               }}>
-              <Layers size={14}/>{statusFilter === 'sold' ? '已售' : '剩餘'}熱圖
+              <Layers size={14}/>{statusFilter === 'selected' ? '已選' : statusFilter === 'sold' ? '已售' : '剩餘'}熱圖
             </button>
             <button type="button" className="plan-mode"
               aria-pressed={originalPlan && floorplanMode !== 'floor'}
@@ -210,8 +210,9 @@ export function FilterBar({
           {(
             [
               ['available', '只看未售'],
-              ['all', '全部單位'],
+              ['selected', '只看已選'],
               ['sold', '只看已售'],
+              ['all', '全部單位'],
             ] as [StatusFilter, string][]
           ).map(([val, label]) => (
             <button
