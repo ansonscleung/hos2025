@@ -29,7 +29,7 @@ export function switchLanguage() {
 }
 
 export function t(key: keyof typeof messages): string {
-  return english ? messages[key] : key;
+  return messages[key][language];
 }
 
 export function blockName(block: string) {

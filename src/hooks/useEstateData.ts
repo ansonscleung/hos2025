@@ -59,9 +59,9 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     async function loadIndex() {
       try {
         const res = await fetch(import.meta.env.BASE_URL + 'data/estates.json', {cache:'no-store'});
-        if (!res.ok) throw new Error(t("無法讀取屋苑總覽資料。"));
+        if (!res.ok) throw new Error(t('overviewLoadFailed'));
         const json: EstatesIndexData = await res.json();
-        if (!json.estates?.length) throw new Error(t("屋苑總覽不完整"));
+        if (!json.estates?.length) throw new Error(t('overviewIncomplete'));
         if (cancelled) return;
         if (english) {
           const locations: Record<string, [string, string]> = {
@@ -83,7 +83,7 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
       } catch {
         if (!cancelled) {
           setRefreshFailed(true);
-          setError(t("屋苑總覽更新失敗"));
+          setError(t('overviewRefreshFailed'));
         }
       } finally {
         if (!cancelled) {
@@ -110,7 +110,7 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     }).catch(() => {
       if (cancelled) return;
       setRefreshFailed(true);
-      setError(t("無法更新屋苑資料，稍後自動重試"));
+      setError(t('refreshRetry'));
     }).finally(() => { if (!cancelled) setEstateLoading(false); });
     return () => { cancelled = true; };
   }, [activeEstateMeta, hasCurrent, poll]);
@@ -168,7 +168,7 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
   if (english) unitsData.estate = unitsData.estateEn;
   applyWindowNormals(activeSlug, floorplanCoords);
   if (statusData.slug !== activeSlug || unitsData.units.some(u => !statusData.units[u.id])) {
-    throw new Error(t("銷售資料不完整"));
+    throw new Error(t('salesIncomplete'));
   }
   const register: Register | null = registerRes?.ok ? await registerRes.json().catch(() => null) : null;
   if (!register) bundles.delete(activeSlug);
@@ -209,7 +209,7 @@ function mergeBundle(bundle: EstateBundle | null) {
         status,
         positionDir: coord?.positionDir || '',
         windowDir: coord?.windowDir || '',
-        orientation: coord?.orientation || t("待標註"),
+        orientation: coord?.orientation || t('pendingAnnotation'),
         viewNote: coord?.viewNote || '',
       };
       map.set(u.id, item);

@@ -58,7 +58,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
     image.style.clipPath = 'polygon('+geo.clip+')';
     svg.append(image);
     const layer = L.svgOverlay(svg, geo.layout, {
-      className: 'estate-lines', pane:'layout', attribution:t("房委會 ·")+props.estate.name+t("布局圖"),
+      className: 'estate-lines', pane:'layout', attribution:t('authorityAttribution')+props.estate.name+t('layoutPlanSuffix'),
     }).addTo(map);
     return () => { layer.remove(); };
   }, [layout,map,geo,plan.config.image,props.estate.name]);
@@ -100,7 +100,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
         smoothFactor: .2, bubblingMouseEvents:false,
       }).addTo(group);
       const name = blockName(target.block) + ' ' + flatName(target.unit);
-      const label = name + ' · ' + measure + ' ' + n + '/' + total + t("伙 · 窗向") + unit.windowDir;
+      const label = name + ' · ' + measure + ' ' + n + '/' + total + t('windowDirectionPrefix') + unit.windowDir;
       const pick = () => select(target.block,target.unit);
       shape.on('click',pick);
       shape.bindTooltip(label,{sticky:true, direction:'top'});
@@ -149,10 +149,10 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
 
   return <div className="space-y-2">
     <div className="flex flex-wrap items-center gap-2">
-      <select className="pick-input" aria-label={t("選擇座數及室號")} value={index}
+      <select className="pick-input" aria-label={t('chooseBlockAndFlat')} value={index}
         onChange={e=>{const t=plan.targets[+e.target.value]; if(t) select(t.block,t.unit); else if(selected) select(block,selected);}}>
-        <option value="-1">{t("選擇座室查看窗向")}</option>
-        {plan.targets.map((item,i)=>visible(item.block) && <option key={i} value={i}>{blockName(item.block)} {flatName(item.unit)} · {measure} {plan.summary.get(i)?.available} {t("伙")}</option>)}
+        <option value="-1">{t('chooseFlatForDirection')}</option>
+        {plan.targets.map((item,i)=>visible(item.block) && <option key={i} value={i}>{blockName(item.block)} {flatName(item.unit)} · {measure} {plan.summary.get(i)?.available} {t('flats')}</option>)}
       </select>
       {toolbar}
       {heat && <div className="sm:ml-auto"><HeatLegend measure={measure} filtered={filtered}/></div>}
@@ -160,27 +160,27 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
     <div id="map-layers" hidden={!settings}>
       {settings && <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[var(--surface-muted)] p-2">
         {settings}
-      <label><input type="checkbox" checked={layout} onChange={e=>setLayout(e.target.checked)}/> {t("屋苑布局圖")}</label>
-      <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {measure}{t("熱圖")}</label>
-      <label><input type="checkbox" checked={fan} onChange={e=>setFan(e.target.checked)}/> {t("窗戶朝向")}</label>
-      <a href={plan.brochure} target="_blank" rel="noreferrer" className="text-[var(--accent)]">{t("布局圖原頁 ↗")}</a>
+      <label><input type="checkbox" checked={layout} onChange={e=>setLayout(e.target.checked)}/> {t('courtLayout')}</label>
+      <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {measure}{t('heatMap')}</label>
+      <label><input type="checkbox" checked={fan} onChange={e=>setFan(e.target.checked)}/> {t('windowDirection')}</label>
+      <a href={plan.brochure} target="_blank" rel="noreferrer" className="text-[var(--accent)]">{t('layoutPlanPage')}</a>
       </div>}
     </div>
     {coord && stack ? <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--surface-muted)] p-2">
-      <strong>{blockName(block)} {flatName(selected!)} · {stack.areaSqft} {t("呎 ·")} {filtered?t("符合篩選 ·"):''}{measure} {stack.available}/{stack.total} {t("伙")}</strong>
-      <span>{t("客飯廳主窗 ·")} {coord.windowDir}</span>
+      <strong>{blockName(block)} {flatName(selected!)} · {stack.areaSqft} {t('areaSeparator')} {filtered?t('matchingSeparator'):''}{measure} {stack.available}/{stack.total} {t('flats')}</strong>
+      <span>{t('mainWindows')} {coord.windowDir}</span>
       {fan && origin && bearing !== undefined && <>
-        <select className="pick-input" aria-label={t("視野角度")} value={angle} onChange={e=>setAngle(+e.target.value)}>
+        <select className="pick-input" aria-label={t('fieldOfView')} value={angle} onChange={e=>setAngle(+e.target.value)}>
           {[30,60,90].map(a=><option key={a} value={a}>{a}°</option>)}
         </select>
-        <select className="pick-input" aria-label={t("延伸距離")} value={distance} onChange={e=>setDistance(+e.target.value)}>
-          {[100,250,500].map(r=><option key={r} value={r}>{r} {t("米")}</option>)}
+        <select className="pick-input" aria-label={t('range')} value={distance} onChange={e=>setDistance(+e.target.value)}>
+          {[100,250,500].map(r=><option key={r} value={r}>{r} {t('metres')}</option>)}
         </select>
-        <label><input type="checkbox" checked={rings} onChange={e=>setRings(e.target.checked)}/> {t("距離圈")}</label>
-        <button className="pick-btn" onClick={()=>map.fitBounds(L.latLngBounds([origin,...[-.5,0,.5].map(k=>destination(origin,bearing+angle*k,distance))]),{padding:[32,32]})}>{t("看完整扇形")}</button>
+        <label><input type="checkbox" checked={rings} onChange={e=>setRings(e.target.checked)}/> {t('distanceRings')}</label>
+        <button className="pick-btn" onClick={()=>map.fitBounds(L.latLngBounds([origin,...[-.5,0,.5].map(k=>destination(origin,bearing+angle*k,distance))]),{padding:[32,32]})}>{t('fitSector')}</button>
       </>}
-      <button className="pick-btn" onClick={onList}>{t("查看單位列表")}</button>
-      <button className="pick-btn" onClick={()=>select(block,selected!)}>{t("清除選取")}</button>
+      <button className="pick-btn" onClick={onList}>{t('viewFlats')}</button>
+      <button className="pick-btn" onClick={()=>select(block,selected!)}>{t('clearSelection')}</button>
     </div> : null}
   </div>;
 }

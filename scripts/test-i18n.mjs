@@ -8,6 +8,11 @@ for (const lang of ['zh-HK', 'en']) {
   try {
     globalThis.document = { documentElement: {} };
     globalThis.location = new URL('https://example.org/?estate=kai-yeung&lang=' + lang);
+    const { messages } = await server.ssrLoadModule('/src/messages.ts');
+    for (const [key, translations] of Object.entries(messages)) {
+      assert.match(key, /^[a-z][a-zA-Z0-9]*$/);
+      assert.equal(typeof translations[lang], 'string', key);
+    }
     const { Shortlist } = await server.ssrLoadModule('/src/components/Shortlist.tsx');
     const { defaults, makeFilter } = await server.ssrLoadModule('/src/selection.ts');
     const { switchLanguage } = await server.ssrLoadModule('/src/i18n.ts');

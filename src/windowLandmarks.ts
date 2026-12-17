@@ -2,8 +2,8 @@ import type {EstateSlug} from './types';
 import {xy,height, type Building, type Viewpoint, type World} from './windowScene';
 import {direction,landmarkDirection} from './windowRenderer';
 
-type Group='交通及活動噪音參考'|'車站及交匯處'|'商場及主要地標';
-export const groups:Group[]=['交通及活動噪音參考','車站及交匯處','商場及主要地標'];
+type Group='transportNoise'|'stationsAndInterchanges'|'shoppingAndLandmarks';
+export const groups:Group[]=['transportNoise','stationsAndInterchanges','shoppingAndLandmarks'];
 type Place=[string,number,number,Group];
 const [traffic,transit]=groups;
 // Lat/lon reference points only. Stations are from LandsD locationSearch.

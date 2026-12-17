@@ -71,7 +71,7 @@ export function court(estate:EstateIndexEntry,plan:ReturnType<typeof useEstatePl
     const s=sections[slug][block];
     const last=s.short?.[unit]??s.last;
     return [{
-      local:true,name:estate.name+' '+blockName(block)+" "+unit+t("室樓翼"),base:s.base,
+      local:true,name:estate.name+' '+blockName(block)+" "+unit+t('wingSuffix'),base:s.base,
       top:level(s,last)+s.roof,floors:last-s.first+1,
       points:plan.config.units[i].points.map(([x,y])=>xy(slug,maps[slug].position(x,y)))
     }];
@@ -99,10 +99,10 @@ export function exposure(world:World,blocks:Building[],v:Viewpoint){
     return {b,x:x-v.x,y:y-v.y,radius};
   });
   return ({az,alt}:ReturnType<typeof sun>)=>{
-    if(alt<=0)return t("太陽在地平線下");
-    if(Math.cos((az-v.normal)*rad)<=0)return t("太陽在窗背");
+    if(alt<=0)return t('sunBelowHorizon');
+    if(Math.cos((az-v.normal)*rad)<=0)return t('sunBehindWindow');
     const dx=Math.sin(az*rad),dy=Math.cos(az*rad),slope=Math.tan(alt*rad);
-    let limit=8900,reason=t("可直射");
+    let limit=8900,reason=t('directSunlight');
     for(const {b,x,y,radius} of candidates){
       if(Math.abs(x*dy-y*dx)>radius || x*dx+y*dy < -radius)continue;
       for(let i=0;i<b.points.length;i++){
@@ -113,12 +113,12 @@ export function exposure(world:World,blocks:Building[],v:Viewpoint){
         if(f<0||f>1)continue;
         const d=((a-v.x)*(w-c)-(c-v.y)*(u-a))/det;
         if(d>.5 && d<limit && v.eye+d*slope<=b.top && v.eye+d*slope>=b.base){
-          limit=d;reason=(b.name||t("樓宇"))+t("遮擋");
+          limit=d;reason=(b.name||t('blockingBuilding'))+t('blocksSunlight');
         }
       }
     }
     for(let d=5;d<limit && v.eye+d*slope<1000;d+=d<1100?5:20){
-      if(height(world,v.x+d*dx,v.y+d*dy)>v.eye+d*slope)return t("地形遮擋");
+      if(height(world,v.x+d*dx,v.y+d*dy)>v.eye+d*slope)return t('terrainObstruction');
     }
     return reason;
   };
