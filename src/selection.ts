@@ -1,11 +1,11 @@
-import { english } from './i18n';
+import { formatAddress } from './i18n';
 import { useEffect, useState } from 'react';
 import type { AreaCategory, EstateSlug, MergedUnit, StatusFilter } from './types';
 import { unitType } from './unitType';
 
 export type View = 'plan' | 'search' | 'saved';
 export const keyOf = (u: MergedUnit) => u.slug + '/' + u.id;
-export const address = (u: MergedUnit) => english ? `${u.estate} · Block ${u.block}, ${u.floor}/F, Flat ${u.unit}` : u.estate + ' ' + u.block + '座 ' + u.floor + '樓 ' + u.unit + '室';
+export const address = (u: MergedUnit) => formatAddress(u);
 export const defaults = {
   status: 'available' as StatusFilter, category: 'all' as AreaCategory,
   minPrice: '', maxPrice: '', minArea: '', maxArea: '', minFloor: '', maxFloor: '',
@@ -30,8 +30,12 @@ export function useLocal<T>(key: string, fallback: T) {
   return [value, setValue, failed] as const;
 }
 
-const normalize = (q: string) => q.normalize('NFKC').toUpperCase().replace(/BLOCK\s*/g, '').replace(/FLAT\s*(\d+)/g, '$1室').replace(/\s+/g, '');
-export const queryBlock = (q: string) => normalize(q).match(/^[A-D]/)?.[0];
+const normalize = (q: string) => q.normalize('NFKC').trim().toUpperCase()
+  // Accept a copied English address as well as the original block-first syntax.
+  .replace(/^FLAT\s*(\d+),?\s*(?:(\d+)\/F,?\s*)?(?:BLOCK\s*([A-D]),?\s*)?(.*)$/,
+    (_, flat, floor, block, estate) => estate + (block || '') + (floor ? floor + '樓' : '') + flat + '室')
+  .replace(/BLOCK\s*/g, '').replace(/FLAT\s*(\d+)/g, '$1室').replace(/\s+/g, '');
+export const queryBlock = (q: string) => normalize(q).match(/(?:^|COURT|苑)([A-D])/)?.[1];
 
 function matches(u: MergedUnit, raw: string) {
   let q = raw.replace(normalize(u.estate), '').replace(/^([A-D])座?/, (_, b) => b === u.block ? '' : '!');

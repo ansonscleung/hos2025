@@ -1,4 +1,4 @@
-import { t, updateTime } from '../i18n';
+import { t, english, flatCount, updateTime } from '../i18n';
 import { Building2, Clock, ExternalLink, Info, X } from 'lucide-react';
 import { useState } from 'react';
 import type { EstateIndexEntry, StatusData, UnitsData } from '../types';
@@ -38,10 +38,10 @@ export function HeaderStats({
               <span>{estateMeta.address}</span>
             </div>
             <div>
-              <div>{t('remainingFlats')} <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} {t('flatSharePrefix')}{remainPct}%）</div>
+              <div>{t('remainingFlats')} <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} {t('flatSharePrefix')}{remainPct}%{english ? ')' : '）'}</div>
               <span>{t('onePersonQuota')} <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> {t('quotaSuffix')}</span>
             </div>
-            {Boolean(estateMeta.totalSelected) && <span>{t('selected')} {estateMeta.totalSelected} {t('selectedExcludingSales')}</span>}
+            {Boolean(estateMeta.totalSelected) && <span>{english ? `${flatCount(estateMeta.totalSelected ?? 0)} selected` : `已選 ${estateMeta.totalSelected} 伙`}{t('selectedExcludingSales')}</span>}
             <span>{t('schemeScope')}</span>
           </div>
           <div className="flex flex-col gap-1 sm:items-end">
@@ -63,7 +63,7 @@ export function HeaderStats({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
             >
-              {t('priceList')} {unitsData.priceListNo}（{unitsData.priceListDate}） <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              {t('priceList')} {unitsData.priceListNo}{english ? ' (' : '（'}{unitsData.priceListDate}{english ? ')' : '）'} <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
             <a
               href={estateMeta.salesBrochureUrl}
