@@ -1,4 +1,4 @@
-import { t, english, updateTime } from './i18n';
+import { t, english, flatCount, updateTime } from './i18n';
 import { lazy, Suspense } from 'react';
 import { Map as MapIcon, Search, Star } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -324,8 +324,12 @@ export function App() {
 
     setSortColumn(col);
     setSortDirection(nextDir);
+    const sortLabel = {
+      floor: t('floor'), unit: t('flat'), areaSqft: t('saleableArea'),
+      price: t('price'), pricePerSqft: t('pricePerSqFt'), status: t('status'), saleDate: t('transactionDate'),
+    }[col];
     setSortAnnouncement(
-      english ? `Sorted by ${col}, ${nextDir}. ${filteredAndSortedUnits.length} flats` : `已按 ${col === 'saleDate' ? t('transactionDate') : col} ${nextDir === 'ascending' ? t('ascending') : t('descending')}排序，共 ${filteredAndSortedUnits.length} 個單位`,
+      english ? `Sorted by ${sortLabel}, ${nextDir}. ${flatCount(filteredAndSortedUnits.length)}` : `已按 ${sortLabel} ${nextDir === 'ascending' ? t('ascending') : t('descending')}排序，共 ${filteredAndSortedUnits.length} 個單位`,
     );
   }
 

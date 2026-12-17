@@ -47,3 +47,25 @@ export function compactPrice(price: number) {
 export function updateTime(value: string) {
   return english ? value.replace(/(\d+)年(\d+)月(\d+)日/, '$1-$2-$3') : value;
 }
+
+type AddressParts = {
+  estate?: string;
+  block?: string;
+  floor?: number;
+  unit?: number;
+};
+
+// Tables and stack views omit the parts already shown in their headings.
+export function formatAddress({ estate, block, floor, unit }: AddressParts) {
+  const parts = [
+    estate,
+    block && blockName(block),
+    floor != null && floor + t('floorSuffix'),
+    unit != null && flatName(unit),
+  ].filter(Boolean);
+  return english ? parts.reverse().join(', ') : parts.join(' ');
+}
+
+export function flatCount(count: number) {
+  return count + ' ' + (english && count === 1 ? 'flat' : t('flats'));
+}

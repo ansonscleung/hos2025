@@ -1,4 +1,4 @@
-import { t, blockName } from './i18n';
+import { t, formatAddress } from './i18n';
 import SunCalc from 'suncalc';
 import { maps } from './mapProjection';
 import type { useEstatePlan } from './components/EstatePlan';
@@ -71,7 +71,7 @@ export function court(estate:EstateIndexEntry,plan:ReturnType<typeof useEstatePl
     const s=sections[slug][block];
     const last=s.short?.[unit]??s.last;
     return [{
-      local:true,name:estate.name+' '+blockName(block)+" "+unit+t('wingSuffix'),base:s.base,
+      local:true,name:formatAddress({ estate: estate.name, block, unit })+t('wingSuffix'),base:s.base,
       top:level(s,last)+s.roof,floors:last-s.first+1,
       points:plan.config.units[i].points.map(([x,y])=>xy(slug,maps[slug].position(x,y)))
     }];

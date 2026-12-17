@@ -1,4 +1,4 @@
-import { t, blockName, flatName } from '../i18n';
+import { t, formatAddress } from '../i18n';
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
 import { useState } from 'react';
@@ -54,7 +54,7 @@ export function UnitTable({
     <section aria-label={t('priceAndStatus')} className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="unit-table-heading" className="text-sm font-bold">
-          {t('matchingFlatsPrefix')}{units.length} {t('flatCountEnd')}
+          {t('matchingFlatsPrefix')}{units.length}{t('flatCountEnd')}
         </h2>
 
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t('quickSort')}>
@@ -140,10 +140,13 @@ export function UnitTable({
                     }}
                     className="cursor-pointer"
                   >
-                    <th scope="row" aria-label={`${u.estate} ${blockName(u.block)} ${u.floor}${t('floorSuffix')} ${flatName(u.unit)}`}>
+                    <th scope="row" aria-label={formatAddress(u)}>
                       <StarButton unit={u} toggle={toggle} saved={saved.has(keyOf(u))}/>
-                      {(cross || allBlocks) && <span className="ml-1">{cross && u.estate} {blockName(u.block)} </span>}
-                      {u.floor}{t('floorSuffix')} {flatName(u.unit)}
+                      <span className="ml-1">{formatAddress({
+                        unit: u.unit, floor: u.floor,
+                        block: cross || allBlocks ? u.block : undefined,
+                        estate: cross ? u.estate : undefined,
+                      })}</span>
                     </th>
                     <td className="col-area">
                       <span className="unit-size inline-flex items-center gap-2 font-semibold">
@@ -190,7 +193,7 @@ export function UnitTable({
           </tbody>
         </table>
       </div>
-      {cross && limit < units.length && <button className="pick-btn" onClick={()=>setLimit(n=>n+100)}>{t('showMoreFlats')} {limit} {t('flatCountEnd')}</button>}
+      {cross && limit < units.length && <button className="pick-btn" onClick={()=>setLimit(n=>n+100)}>{t('showMoreFlats')} {limit}{t('flatCountEnd')}</button>}
     </section>
   );
 }

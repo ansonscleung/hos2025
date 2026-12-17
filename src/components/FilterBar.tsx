@@ -1,4 +1,4 @@
-import { t, blockName, flatName } from '../i18n';
+import { t, blockName, formatAddress } from '../i18n';
 import type { Filters } from '../selection';
 import { ChevronLeft, ChevronRight, ChevronDown, SlidersHorizontal, FileImage, Layers, Map, Search, X } from 'lucide-react';
 import { useState, type KeyboardEvent } from 'react';
@@ -176,7 +176,7 @@ export function FilterBar({
                       : '';
                 return (
                   <option key={fl} value={fl}>
-                    {fl} {t('floorSuffix')}{suffix}
+                    {fl}{t('floorSuffix')}{suffix}
                   </option>
                 );
               })}
@@ -194,7 +194,7 @@ export function FilterBar({
         )}
         <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
           {!expanded && selectedUnitStack !== null && <button className="pick-btn" onClick={onClearUnitStack}>
-            {blockName(activeBlock)} {flatName(selectedUnitStack)} <X size={13}/>
+            {formatAddress({ block: activeBlock, unit: selectedUnitStack })} <X size={13}/>
           </button>}
           <button type="button" className="pick-btn max-w-full" aria-expanded={expanded} aria-controls="unit-filters"
             onClick={()=>setExpanded(v=>!v)}>
@@ -287,7 +287,7 @@ export function FilterBar({
             onClick={onClearUnitStack}
             className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-semibold text-[var(--accent-text)]"
           >
-            {t('activeFilter')}{blockName(activeBlock)} {flatName(selectedUnitStack)}
+            {t('activeFilter')}{formatAddress({ block: activeBlock, unit: selectedUnitStack })}
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         )}
