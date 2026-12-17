@@ -5,7 +5,7 @@ export default {
     if (!env.GH_DISPATCH_TOKEN) throw new Error('Missing GH_DISPATCH_TOKEN');
     const response = await fetch(endpoint, {
       method: 'POST',
-      redirect: 'error',
+      redirect: 'manual',
       headers: {
         Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`,
         Accept: 'application/vnd.github+json',
