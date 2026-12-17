@@ -1,4 +1,4 @@
-import { t, english, blockName, flatName, compactPrice } from '../i18n';
+import { t, english, formatAddress, compactPrice } from '../i18n';
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
 import { unitType } from '../unitType';
@@ -164,7 +164,7 @@ export function UnitDetailDialog({
               {showPlan && <button className="pick-btn mx-1" onClick={()=>showPlan(unit)}>{t('viewFloorPlan')}</button>}
               <StarButton unit={unit} saved={saved.has(keyOf(unit))} toggle={toggle}/>
               <h1 id="unit-dialog-title" className="mt-1.5 text-xl font-bold">
-                {estateName} {blockName(unit.block)} {unit.floor}{t('floorSuffix')} {flatName(unit.unit)}
+                {formatAddress({ ...unit, estate: estateName })}
               </h1>
               {unit.status === 'selected' && (
                 <p className="mt-1 max-w-md text-sm text-[var(--text-muted)]">
@@ -247,7 +247,9 @@ export function UnitDetailDialog({
               {lastChange?.status === 'sold' && unit.status === 'sold' &&
                 <p className="text-xs">{t('firstRecordedSold')}　{lastChange.asOf.slice(0,16).replace('T',' ')}{t('hongKongTimeSuffix')}</p>}
               {unit.transactions?.filter(t=>t.cancelled).map(row=>
-                <p key={row.date + '-' + row.cancelled} className="text-xs">{row.date} {t('cancellationPrefix')} {row.cancelled} {t('cancellationSuffix')}</p>)}
+                <p key={row.date + '-' + row.cancelled} className="text-xs">{
+                  t('cancelledAgreement', { date: row.date, cancelled: row.cancelled! })
+                }</p>)}
               {!!unit.history?.length && <details className="text-xs text-[var(--text-muted)]">
                 <summary className="cursor-pointer">{t('statusHistory')}</summary>
                 {unit.history.map((event,i)=><p key={i}>{event.asOf.slice(0,16).replace('T',' ')}　
@@ -309,7 +311,7 @@ export function UnitDetailDialog({
           {/* Same Stack Floor Comparison */}
           <div className="mt-4">
             <h2 className="text-xs font-bold text-[var(--text-muted)]">
-              {t('otherFloorsPrefix')}{blockName(unit.block)} {unit.unit}{t('otherFloorsSuffix')}
+              {t('otherFloorsPrefix')}{formatAddress({ block: unit.block, unit: unit.unit })}{t('otherFloorsSuffix')}
             </h2>
             <div className="mt-2 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto pr-1">
               {sameStackUnits.map((other) => {

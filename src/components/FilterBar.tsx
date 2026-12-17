@@ -1,4 +1,4 @@
-import { t, blockName, flatName } from '../i18n';
+import { t, heatMapLabel, statusCount, blockName, formatAddress } from '../i18n';
 import type { Filters } from '../selection';
 import { ChevronLeft, ChevronRight, ChevronDown, SlidersHorizontal, FileImage, Layers, Map, Search, X } from 'lucide-react';
 import { useState, type KeyboardEvent } from 'react';
@@ -95,7 +95,7 @@ export function FilterBar({
           <div
             role="tablist"
             aria-label={t('chooseBlock')}
-            className="flex w-full max-w-full sm:w-auto border-b border-[var(--border-subtle)]"
+            className="flex w-full max-w-full overflow-x-auto sm:w-auto border-b border-[var(--border-subtle)]"
           >
             {blocks.map((blk, idx) => {
               const isSelected = (overview ? 'estate' : activeBlock) === blk;
@@ -115,7 +115,8 @@ export function FilterBar({
                   {blk === 'estate' ? t('layoutPlan') : <>
                     {blockName(blk)}
                     <span className="block text-[11px] font-medium tabular-nums sm:ml-1.5 sm:inline">
-                      {t('remaining')} {stats?.available ?? 0}<span className="hidden sm:inline"> / {stats?.total}</span>
+                      <span className="sm:hidden">{statusCount(t('remaining'), stats?.available ?? 0)}</span>
+                      <span className="hidden sm:inline">{statusCount(t('remaining'), stats?.available ?? 0, stats?.total)}</span>
                     </span>
                   </>}
                 </button>
@@ -130,7 +131,7 @@ export function FilterBar({
                 if (originalPlan) toggleOriginal();
                 if (!overview) onChangeFloorplanMode('heatmap');
               }}>
-              <Layers size={14}/>{statusFilter === 'selected' ? t('selected') : statusFilter === 'sold' ? t('sold') : t('available')}{t('heatMap')}
+              <Layers size={14}/>{heatMapLabel(t(statusFilter === 'all' ? 'available' : statusFilter))}
             </button>
             <button type="button" className="plan-mode"
               aria-pressed={originalPlan && floorplanMode !== 'floor'}
@@ -176,7 +177,7 @@ export function FilterBar({
                       : '';
                 return (
                   <option key={fl} value={fl}>
-                    {fl} {t('floorSuffix')}{suffix}
+                    {fl}{t('floorSuffix')}{suffix}
                   </option>
                 );
               })}
@@ -194,7 +195,7 @@ export function FilterBar({
         )}
         <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
           {!expanded && selectedUnitStack !== null && <button className="pick-btn" onClick={onClearUnitStack}>
-            {blockName(activeBlock)} {flatName(selectedUnitStack)} <X size={13}/>
+            {formatAddress({ block: activeBlock, unit: selectedUnitStack })} <X size={13}/>
           </button>}
           <button type="button" className="pick-btn max-w-full" aria-expanded={expanded} aria-controls="unit-filters"
             onClick={()=>setExpanded(v=>!v)}>
@@ -287,7 +288,7 @@ export function FilterBar({
             onClick={onClearUnitStack}
             className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-semibold text-[var(--accent-text)]"
           >
-            {t('activeFilter')}{blockName(activeBlock)} {flatName(selectedUnitStack)}
+            {t('activeFilter')}{formatAddress({ block: activeBlock, unit: selectedUnitStack })}
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         )}

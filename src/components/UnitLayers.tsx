@@ -1,4 +1,4 @@
-import { t, blockName, flatName } from '../i18n';
+import { t, heatMapLabel, formatAddress, statusCount } from '../i18n';
 import { HeatLegend, heatStyle } from './HeatLegend';
 import { useEffect, useState, type ReactNode } from 'react';
 import L from 'leaflet';
@@ -99,8 +99,8 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
         fillColor: fill, fillOpacity: opacity,
         smoothFactor: .2, bubblingMouseEvents:false,
       }).addTo(group);
-      const name = blockName(target.block) + ' ' + flatName(target.unit);
-      const label = name + ' · ' + measure + ' ' + n + '/' + total + t('windowDirectionPrefix') + unit.windowDir;
+      const name = formatAddress(target);
+      const label = name + ' · ' + statusCount(measure, n, total) + t('windowDirectionPrefix') + unit.windowDir;
       const pick = () => select(target.block,target.unit);
       shape.on('click',pick);
       shape.bindTooltip(label,{sticky:true, direction:'top'});
@@ -152,7 +152,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
       <select className="pick-input" aria-label={t('chooseBlockAndFlat')} value={index}
         onChange={e=>{const t=plan.targets[+e.target.value]; if(t) select(t.block,t.unit); else if(selected) select(block,selected);}}>
         <option value="-1">{t('chooseFlatForDirection')}</option>
-        {plan.targets.map((item,i)=>visible(item.block) && <option key={i} value={i}>{blockName(item.block)} {flatName(item.unit)} · {measure} {plan.summary.get(i)?.available} {t('flats')}</option>)}
+        {plan.targets.map((item,i)=>visible(item.block) && <option key={i} value={i}>{formatAddress(item)} · {statusCount(measure, plan.summary.get(i)?.available ?? 0)}</option>)}
       </select>
       {toolbar}
       {heat && <div className="sm:ml-auto"><HeatLegend measure={measure} filtered={filtered}/></div>}
@@ -161,13 +161,13 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
       {settings && <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[var(--surface-muted)] p-2">
         {settings}
       <label><input type="checkbox" checked={layout} onChange={e=>setLayout(e.target.checked)}/> {t('courtLayout')}</label>
-      <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {measure}{t('heatMap')}</label>
+      <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {heatMapLabel(measure)}</label>
       <label><input type="checkbox" checked={fan} onChange={e=>setFan(e.target.checked)}/> {t('windowDirection')}</label>
       <a href={plan.brochure} target="_blank" rel="noreferrer" className="text-[var(--accent)]">{t('layoutPlanPage')}</a>
       </div>}
     </div>
     {coord && stack ? <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--surface-muted)] p-2">
-      <strong>{blockName(block)} {flatName(selected!)} · {stack.areaSqft} {t('areaSeparator')} {filtered?t('matchingSeparator'):''}{measure} {stack.available}/{stack.total} {t('flats')}</strong>
+      <strong>{formatAddress({ block, unit: selected! })} · {stack.areaSqft} {t('areaSeparator')} {filtered?t('matchingSeparator'):''}{statusCount(measure, stack.available, stack.total)}</strong>
       <span>{t('mainWindows')} {coord.windowDir}</span>
       {fan && origin && bearing !== undefined && <>
         <select className="pick-input" aria-label={t('fieldOfView')} value={angle} onChange={e=>setAngle(+e.target.value)}>
