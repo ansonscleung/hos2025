@@ -2,9 +2,9 @@
   "slug": "kai-yeung",
   "estate": "啟陽苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月16日 19:40",
-  "lastUpdatedIso": "2026-12-16T19:40:00+08:00",
-  "fetchedAtIso": "2026-12-16T20:16:38+08:00",
+  "lastUpdatedText": "2026年12月17日 10:29",
+  "lastUpdatedIso": "2026-12-17T10:29:00+08:00",
+  "fetchedAtIso": "2026-12-17T11:39:16+08:00",
   "totalUnits": 1090,
   "totalSelected": 0,
   "totalAvailable": 0,
@@ -19,7 +19,7 @@
       "sold": 402,
       "total": 402,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-kai-yeung-a-text.pdf",
-      "lastUpdatedIso": "2026-12-16T19:40:00+08:00"
+      "lastUpdatedIso": "2026-12-17T10:29:00+08:00"
     },
     "B": {
       "selected": 0,
@@ -27,7 +27,7 @@
       "sold": 688,
       "total": 688,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-kai-yeung-b-text.pdf",
-      "lastUpdatedIso": "2026-12-16T19:40:00+08:00"
+      "lastUpdatedIso": "2026-12-17T10:29:00+08:00"
     }
   },
   "units": {

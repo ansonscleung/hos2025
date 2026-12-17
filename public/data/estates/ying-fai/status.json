@@ -2,32 +2,32 @@
   "slug": "ying-fai",
   "estate": "影輝苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月16日 19:40",
-  "lastUpdatedIso": "2026-12-16T19:40:00+08:00",
-  "fetchedAtIso": "2026-12-16T20:17:03+08:00",
+  "lastUpdatedText": "2026年12月17日 10:29",
+  "lastUpdatedIso": "2026-12-17T10:29:00+08:00",
+  "fetchedAtIso": "2026-12-17T11:39:38+08:00",
   "totalUnits": 1408,
-  "totalSelected": 13,
-  "totalAvailable": 35,
+  "totalSelected": 45,
+  "totalAvailable": 3,
   "totalSold": 1360,
   "quotas": {
-    "一人申請者": 35
+    "一人申請者": 3
   },
   "blocks": {
     "A": {
-      "selected": 5,
-      "available": 20,
+      "selected": 23,
+      "available": 2,
       "sold": 696,
       "total": 721,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-a-text.pdf",
-      "lastUpdatedIso": "2026-12-16T19:40:00+08:00"
+      "lastUpdatedIso": "2026-12-17T10:29:00+08:00"
     },
     "B": {
-      "selected": 8,
-      "available": 15,
+      "selected": 22,
+      "available": 1,
       "sold": 664,
       "total": 687,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-b-text.pdf",
-      "lastUpdatedIso": "2026-12-16T19:40:00+08:00"
+      "lastUpdatedIso": "2026-12-17T10:29:00+08:00"
     }
   },
   "units": {
@@ -92,7 +92,7 @@
     "A-13-13": "sold",
     "A-13-15": "sold",
     "A-13-16": "sold",
-    "A-13-17": "available",
+    "A-13-17": "selected",
     "A-13-18": "sold",
     "A-13-19": "sold",
     "A-13-2": "sold",
@@ -222,7 +222,7 @@
     "A-2-1": "sold",
     "A-2-10": "sold",
     "A-2-11": "sold",
-    "A-2-12": "available",
+    "A-2-12": "selected",
     "A-2-13": "sold",
     "A-2-14": "sold",
     "A-2-15": "available",
@@ -236,7 +236,7 @@
     "A-2-3": "sold",
     "A-2-4": "sold",
     "A-2-5": "sold",
-    "A-2-6": "available",
+    "A-2-6": "selected",
     "A-2-7": "sold",
     "A-2-8": "sold",
     "A-2-9": "sold",
@@ -437,10 +437,10 @@
     "A-3-12": "sold",
     "A-3-13": "sold",
     "A-3-14": "sold",
-    "A-3-15": "available",
+    "A-3-15": "selected",
     "A-3-16": "sold",
-    "A-3-17": "available",
-    "A-3-18": "available",
+    "A-3-17": "selected",
+    "A-3-18": "selected",
     "A-3-20": "sold",
     "A-3-21": "sold",
     "A-3-22": "sold",
@@ -641,8 +641,8 @@
     "A-4-12": "selected",
     "A-4-13": "sold",
     "A-4-14": "sold",
-    "A-4-15": "available",
-    "A-4-17": "available",
+    "A-4-15": "selected",
+    "A-4-17": "selected",
     "A-4-19": "sold",
     "A-4-2": "sold",
     "A-4-20": "sold",
@@ -658,8 +658,8 @@
     "A-5-11": "sold",
     "A-5-13": "sold",
     "A-5-16": "sold",
-    "A-5-17": "available",
-    "A-5-18": "available",
+    "A-5-17": "selected",
+    "A-5-18": "selected",
     "A-5-19": "sold",
     "A-5-2": "sold",
     "A-5-20": "sold",
@@ -675,10 +675,10 @@
     "A-6-11": "sold",
     "A-6-12": "sold",
     "A-6-14": "sold",
-    "A-6-15": "available",
+    "A-6-15": "selected",
     "A-6-16": "sold",
-    "A-6-17": "available",
-    "A-6-18": "available",
+    "A-6-17": "selected",
+    "A-6-18": "selected",
     "A-6-19": "sold",
     "A-6-2": "sold",
     "A-6-21": "sold",
@@ -696,8 +696,8 @@
     "A-7-14": "sold",
     "A-7-15": "sold",
     "A-7-16": "sold",
-    "A-7-17": "available",
-    "A-7-18": "available",
+    "A-7-17": "selected",
+    "A-7-18": "selected",
     "A-7-19": "sold",
     "A-7-2": "sold",
     "A-7-20": "sold",
@@ -716,8 +716,8 @@
     "A-8-14": "sold",
     "A-8-15": "sold",
     "A-8-16": "sold",
-    "A-8-17": "available",
-    "A-8-18": "available",
+    "A-8-17": "selected",
+    "A-8-18": "selected",
     "A-8-19": "sold",
     "A-8-2": "sold",
     "A-8-20": "sold",
@@ -739,7 +739,7 @@
     "A-9-15": "sold",
     "A-9-16": "sold",
     "A-9-17": "selected",
-    "A-9-18": "available",
+    "A-9-18": "selected",
     "A-9-19": "sold",
     "A-9-2": "sold",
     "A-9-20": "sold",
@@ -1141,19 +1141,19 @@
     "B-3-14": "sold",
     "B-3-15": "sold",
     "B-3-16": "sold",
-    "B-3-17": "available",
+    "B-3-17": "selected",
     "B-3-18": "sold",
-    "B-3-19": "available",
+    "B-3-19": "selected",
     "B-3-2": "available",
-    "B-3-20": "available",
+    "B-3-20": "selected",
     "B-3-21": "sold",
     "B-3-22": "sold",
     "B-3-3": "sold",
     "B-3-4": "sold",
     "B-3-5": "selected",
     "B-3-6": "sold",
-    "B-3-7": "available",
-    "B-3-8": "available",
+    "B-3-7": "selected",
+    "B-3-8": "selected",
     "B-3-9": "sold",
     "B-30-1": "sold",
     "B-30-10": "sold",
@@ -1335,17 +1335,17 @@
     "B-4-14": "sold",
     "B-4-15": "sold",
     "B-4-16": "sold",
-    "B-4-17": "available",
+    "B-4-17": "selected",
     "B-4-18": "sold",
-    "B-4-2": "available",
-    "B-4-20": "available",
+    "B-4-2": "selected",
+    "B-4-20": "selected",
     "B-4-21": "sold",
     "B-4-22": "sold",
     "B-4-3": "sold",
     "B-4-4": "sold",
     "B-4-5": "sold",
     "B-4-6": "sold",
-    "B-4-8": "available",
+    "B-4-8": "selected",
     "B-4-9": "sold",
     "B-5-1": "sold",
     "B-5-11": "sold",
@@ -1355,8 +1355,8 @@
     "B-5-15": "sold",
     "B-5-16": "sold",
     "B-5-18": "sold",
-    "B-5-19": "available",
-    "B-5-2": "available",
+    "B-5-19": "selected",
+    "B-5-2": "selected",
     "B-5-22": "sold",
     "B-5-3": "sold",
     "B-5-4": "sold",
@@ -1387,8 +1387,8 @@
     "B-7-15": "sold",
     "B-7-17": "sold",
     "B-7-18": "sold",
-    "B-7-19": "available",
-    "B-7-2": "available",
+    "B-7-19": "selected",
+    "B-7-2": "selected",
     "B-7-20": "sold",
     "B-7-21": "sold",
     "B-7-22": "sold",
@@ -1425,7 +1425,7 @@
     "B-9-14": "sold",
     "B-9-15": "sold",
     "B-9-16": "sold",
-    "B-9-17": "available",
+    "B-9-17": "selected",
     "B-9-18": "sold",
     "B-9-19": "sold",
     "B-9-2": "selected",
@@ -2847,6 +2847,10 @@
       {
         "status": "available",
         "asOf": "2026-12-16T19:40:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
       }
     ],
     "B-8-17": [
@@ -2979,6 +2983,192 @@
       {
         "status": "sold",
         "asOf": "2026-12-16T19:40:00+08:00"
+      }
+    ],
+    "A-13-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-2-12": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-2-6": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-3-15": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-3-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-3-18": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-4-15": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-4-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-5-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-5-18": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-6-15": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-6-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-6-18": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-7-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-7-18": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-8-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-8-18": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "A-9-18": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-3-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-3-19": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-3-20": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-3-7": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-3-8": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-4-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-4-2": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-4-20": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-4-8": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-5-19": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-5-2": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-7-2": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
+      }
+    ],
+    "B-9-17": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-17T10:29:00+08:00"
       }
     ]
   }
