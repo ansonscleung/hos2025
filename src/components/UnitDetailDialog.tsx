@@ -247,7 +247,9 @@ export function UnitDetailDialog({
               {lastChange?.status === 'sold' && unit.status === 'sold' &&
                 <p className="text-xs">{t('firstRecordedSold')}　{lastChange.asOf.slice(0,16).replace('T',' ')}{t('hongKongTimeSuffix')}</p>}
               {unit.transactions?.filter(t=>t.cancelled).map(row=>
-                <p key={row.date + '-' + row.cancelled} className="text-xs">{row.date} {t('cancellationPrefix')} {row.cancelled} {t('cancellationSuffix')}</p>)}
+                <p key={row.date + '-' + row.cancelled} className="text-xs">{
+                  t('cancelledAgreement', { date: row.date, cancelled: row.cancelled! })
+                }</p>)}
               {!!unit.history?.length && <details className="text-xs text-[var(--text-muted)]">
                 <summary className="cursor-pointer">{t('statusHistory')}</summary>
                 {unit.history.map((event,i)=><p key={i}>{event.asOf.slice(0,16).replace('T',' ')}　

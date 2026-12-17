@@ -1,4 +1,5 @@
-import { t, english, switchLanguage } from '../i18n';
+import { Availability } from './Availability';
+import { t, english, switchLanguage, statusCount } from '../i18n';
 import { Building2 } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
 import { ESTATE_COLORS } from '../estateColors';
@@ -48,9 +49,7 @@ export function EstateSwitcher({
           {english ? '繁體中文' : 'English'}
         </button>
         <span className="text-xs font-semibold">
-          {t('totalAvailable')}{' '}
-          <span className="text-[var(--accent)]">{estatesIndex.totalAvailable.toLocaleString()}</span>{' '}
-          / {estatesIndex.totalUnits.toLocaleString()} {t('flats')}
+          <Availability overall count={estatesIndex.totalAvailable} total={estatesIndex.totalUnits}/>
         </span>
       </div>
 
@@ -97,7 +96,7 @@ export function EstateSwitcher({
                   }}
                 >
                   <span aria-hidden="true">{hasAvail ? '✓' : '✕'}</span>
-                  <span>{hasAvail ? english ? `${est.totalAvailable} left` : `餘 ${est.totalAvailable}` : t('soldOut')}</span>
+                  <span>{hasAvail ? statusCount(t('remaining'), est.totalAvailable) : t('soldOut')}</span>
                 </span>
               </div>
               <span className="mt-0.5 text-base leading-5 font-bold">{est.name}</span>

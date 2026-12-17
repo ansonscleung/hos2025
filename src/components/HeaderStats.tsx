@@ -1,3 +1,4 @@
+import { Availability } from './Availability';
 import { t, english, flatCount, updateTime } from '../i18n';
 import { Building2, Clock, ExternalLink, Info, X } from 'lucide-react';
 import { useState } from 'react';
@@ -38,8 +39,9 @@ export function HeaderStats({
               <span>{estateMeta.address}</span>
             </div>
             <div>
-              <div>{t('remainingFlats')} <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} {t('flatSharePrefix')}{remainPct}%{english ? ')' : '）'}</div>
-              <span>{t('onePersonQuota')} <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> {t('quotaSuffix')}</span>
+              <div><Availability count={statusData.totalAvailable} total={statusData.totalUnits}/>
+                {english ? ` (${remainPct}%)` : `（${remainPct}%）`}</div>
+              <span>{!english && t('onePersonQuota')} <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> {english ? t('onePersonQuota') : t('quotaSuffix')}</span>
             </div>
             {Boolean(estateMeta.totalSelected) && <span>{english ? `${flatCount(estateMeta.totalSelected ?? 0)} selected` : `已選 ${estateMeta.totalSelected} 伙`}{t('selectedExcludingSales')}</span>}
             <span>{t('schemeScope')}</span>

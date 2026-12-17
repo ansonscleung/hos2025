@@ -28,8 +28,9 @@ export function switchLanguage() {
   location.assign(url);
 }
 
-export function t(key: keyof typeof messages): string {
-  return messages[key][language];
+export function t(key: keyof typeof messages, values?: Record<string, string | number>): string {
+  const text = messages[key][language];
+  return values ? text.replace(/\{(\w+)\}/g, (token, name) => String(values[name] ?? token)) : text;
 }
 
 export function blockName(block: string) {
@@ -68,4 +69,19 @@ export function formatAddress({ estate, block, floor, unit }: AddressParts) {
 
 export function flatCount(count: number) {
   return count + ' ' + (english && count === 1 ? 'flat' : t('flats'));
+}
+
+// The status follows the count in English, including when a total is shown.
+export function statusCount(label: string, count: number, total?: number) {
+  if (english) {
+    const amount = total == null ? String(count) : `${count} of ${total}`;
+    return `${amount} ${label.toLowerCase()}`;
+  }
+  return total == null ? `${label} ${count}` : `${label} ${count}/${total}`;
+}
+
+export function heatMapLabel(measure: string) {
+  if (measure === t('sold')) return t('soldHeatMap');
+  if (measure === t('selected')) return t('selectedHeatMap');
+  return t('availabilityHeatMap');
 }

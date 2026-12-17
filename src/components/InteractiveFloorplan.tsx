@@ -1,4 +1,4 @@
-import { t, english, formatAddress, compactPrice } from '../i18n';
+import { t, english, formatAddress, compactPrice, statusCount } from '../i18n';
 import { HeatLegend, heatStyle } from './HeatLegend';
 import { keyOf } from '../selection';
 import { Eye, EyeOff, ExternalLink, Compass, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
@@ -574,7 +574,7 @@ export function InteractiveFloorplan({
                   tabIndex={0}
                   role="button"
                   aria-pressed={isStackSelected}
-                  aria-label={english ? `${formatAddress({ estate: estateName, block: target?.block ?? block, unit: target?.unit ?? unitNum })}, ${measure} ${avail} / ${total}. Select to filter` : `${estateName} ${target?.block ?? block}座 ${target?.unit ?? unitNum}室，${measure} ${avail} / ${total} 伙，點擊篩選`}
+                  aria-label={english ? `${formatAddress({ estate: estateName, block: target?.block ?? block, unit: target?.unit ?? unitNum })}, ${statusCount(measure, avail, total)}. Select to filter` : `${estateName} ${target?.block ?? block}座 ${target?.unit ?? unitNum}室，${measure} ${avail} / ${total} 伙，點擊篩選`}
                   onMouseEnter={() => setHoveredUnitNum(unitNum)}
                   onMouseLeave={() => setHoveredUnitNum(null)}
                   onFocus={() => setHoveredUnitNum(unitNum)}
@@ -626,7 +626,7 @@ export function InteractiveFloorplan({
                       fontWeight="700"
                       fill={avail > 0 ? '#065f46' : '#475569'}
                     >
-                      {!overview && (measure === t('available') ? t('remaining') : measure + ' ')}{avail}/{total}
+                      {!overview && !english && (measure === t('available') ? t('remaining') : measure + ' ')}{avail}/{total}
                     </text>}
                   </g>
                 </g>
@@ -663,8 +663,8 @@ export function InteractiveFloorplan({
               )
             ) : hoveredStack ? (
               <span>
-                {hoveredStack.areaSqft} {t('areaSeparator')} {measure} {hoveredStack.available}/{hoveredStack.total} {t('flatCountSeparator')}
-                {(!filtered || hoveredStack.available > 0) && (t('startingPrice') + hoveredStack.minPrice.toLocaleString())}
+                {hoveredStack.areaSqft} {t('areaSeparator')} {statusCount(measure, hoveredStack.available, hoveredStack.total)}{!english && ' 伙'}
+                {(!filtered || hoveredStack.available > 0) && (' · ' + t('startingPrice') + hoveredStack.minPrice.toLocaleString())}
               </span>
             ) : null}
             {hoveredCoord?.viewNote && (

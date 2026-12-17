@@ -1,4 +1,4 @@
-import { t, formatAddress } from '../i18n';
+import { t, formatAddress, flatCount } from '../i18n';
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
 import { useState } from 'react';
@@ -54,7 +54,7 @@ export function UnitTable({
     <section aria-label={t('priceAndStatus')} className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="unit-table-heading" className="text-sm font-bold">
-          {t('matchingFlatsPrefix')}{units.length}{t('flatCountEnd')}
+          {t('matchingFlats', { count: flatCount(units.length) })}
         </h2>
 
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t('quickSort')}>
@@ -161,7 +161,7 @@ export function UnitTable({
                           {u.positionDir && <span>{t('position')} <strong className="font-medium text-[var(--text-main)]">{t('buildingPrefix')}{u.positionDir}{t('sideSuffix')}</strong></span>}
                         </> : shortOrientation(u.orientation)}
                         {u.status === 'sold' && <span className="tabular-nums">
-                          {u.transaction ? <time dateTime={u.transaction.date}>{u.transaction.date} {t('transaction')}</time> :
+                          {u.transaction ? <time dateTime={u.transaction.date}>{t('saleDateLabel', { date: u.transaction.date })}</time> :
                             u.registerUrl ? t('awaitingTransactionDate') : t('historyUnavailable')}
                         </span>}
                       </span>
@@ -193,7 +193,9 @@ export function UnitTable({
           </tbody>
         </table>
       </div>
-      {cross && limit < units.length && <button className="pick-btn" onClick={()=>setLimit(n=>n+100)}>{t('showMoreFlats')} {limit}{t('flatCountEnd')}</button>}
+      {cross && limit < units.length && <button className="pick-btn" onClick={()=>setLimit(n=>n+100)}>{
+        t('showMoreFlats', { more: Math.min(100, units.length - limit), shown: limit, total: units.length })
+      }</button>}
     </section>
   );
 }
