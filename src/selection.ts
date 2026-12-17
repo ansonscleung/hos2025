@@ -1,10 +1,11 @@
+import { english } from './i18n';
 import { useEffect, useState } from 'react';
 import type { AreaCategory, EstateSlug, MergedUnit, StatusFilter } from './types';
 import { unitType } from './unitType';
 
 export type View = 'plan' | 'search' | 'saved';
 export const keyOf = (u: MergedUnit) => u.slug + '/' + u.id;
-export const address = (u: MergedUnit) => u.estate + ' ' + u.block + '座 ' + u.floor + '樓 ' + u.unit + '室';
+export const address = (u: MergedUnit) => english ? `${u.estate} · Block ${u.block}, ${u.floor}/F, Flat ${u.unit}` : u.estate + ' ' + u.block + '座 ' + u.floor + '樓 ' + u.unit + '室';
 export const defaults = {
   status: 'available' as StatusFilter, category: 'all' as AreaCategory,
   minPrice: '', maxPrice: '', minArea: '', maxArea: '', minFloor: '', maxFloor: '',
@@ -29,11 +30,11 @@ export function useLocal<T>(key: string, fallback: T) {
   return [value, setValue, failed] as const;
 }
 
-const normalize = (q: string) => q.normalize('NFKC').toUpperCase().replace(/\s+/g, '');
+const normalize = (q: string) => q.normalize('NFKC').toUpperCase().replace(/BLOCK\s*/g, '').replace(/FLAT\s*(\d+)/g, '$1室').replace(/\s+/g, '');
 export const queryBlock = (q: string) => normalize(q).match(/^[A-D]/)?.[0];
 
 function matches(u: MergedUnit, raw: string) {
-  let q = raw.replace(u.estate, '').replace(/^([A-D])座?/, (_, b) => b === u.block ? '' : '!');
+  let q = raw.replace(normalize(u.estate), '').replace(/^([A-D])座?/, (_, b) => b === u.block ? '' : '!');
   if (!q) return true;
   q = q.replace(/\/F|F|層/g, '樓');
   const pair = q.match(/^(\d{1,2})(?:樓|[-/])(\d{1,2})室?$/) ?? q.match(/^(\d{1,2})(\d{2})室?$/);

@@ -1,3 +1,4 @@
+import { t, english, blockName, compactPrice } from '../i18n';
 import { HeatLegend, heatStyle } from './HeatLegend';
 import { keyOf } from '../selection';
 import { Eye, EyeOff, ExternalLink, Compass, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
@@ -88,7 +89,7 @@ export function InteractiveFloorplan({
   const showHeat = mode === 'floor' || overlay;
   const steps = overview ? [...ZOOM_STEPS, 3.5, 4] : ZOOM_STEPS;
   const zoom = steps[zoomIndex];
-  const planName = estateName + (overview ? '屋苑總圖' : block + '座');
+  const planName = estateName + (overview ? t("屋苑總圖") : blockName(block));
   const base = import.meta.env.BASE_URL;
 
   const activeVariant =
@@ -107,18 +108,18 @@ export function InteractiveFloorplan({
   const bandSummary = hasVariants
     ? config
         .floorVariants!.map((v) =>
-          v.minFloor === v.maxFloor ? `${v.minFloor}樓` : `${v.minFloor}–${v.maxFloor}樓`,
+          v.minFloor === v.maxFloor ? `${v.minFloor}${t("樓")}` : `${v.minFloor}–${v.maxFloor}${t("樓")}`,
         )
         .join('、')
     : '';
   const variantBadgePrefix =
     activeVariant?.kind === 'podium'
-      ? '最低層平台佈局'
+      ? t("最低層平台佈局")
       : activeVariant?.kind === 'roof'
-        ? '高層縮入佈局'
+        ? t("高層縮入佈局")
         : activeVariant?.kind === 'band'
-          ? '分層專屬佈局'
-          : '樓層專屬佈局';
+          ? t("分層專屬佈局")
+          : t("樓層專屬佈局");
 
   const normalizedCompass = ((activeCompassAngle % 360) + 360) % 360;
   const isAlreadyNorthUp = normalizedCompass === 0;
@@ -206,18 +207,18 @@ export function InteractiveFloorplan({
 
   return (
     <section
-      aria-label={`${planName}互動平面圖`}
+      aria-label={`${planName}${english ? ' interactive floor plan' : '互動平面圖'}`}
       className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-bold">
-            {estateName} {overview ? '屋苑總圖 ·' : block + '座'}
-            {mode === 'floor' ? ` ${selectedFloor} 樓平面圖` : ' 樓書原圖'}
+            {estateName} {overview ? t("屋苑總圖 ·") : blockName(block)}
+            {mode === 'floor' ? ` ${selectedFloor}${t("樓")} ${t("平面圖")}` : t("樓書原圖")}
           </h2>
           {showHeat && <p className="text-xs text-[var(--text-muted)]">
-            {mode === 'floor' ? '點選單位查看售價、首期及同室其他樓層。'
-              : '點選室號篩選列表，放大可查看各室伙數。'}
+            {mode === 'floor' ? t("點選單位查看售價、首期及同室其他樓層。")
+              : t("點選室號篩選列表，放大可查看各室伙數。")}
           </p>}
           {mode === 'floor' && activeVariant && (
             <p className="mt-1 inline-flex items-center rounded-md border border-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]" style={{ backgroundColor: 'var(--accent-soft)' }}>
@@ -226,7 +227,7 @@ export function InteractiveFloorplan({
           )}
           {mode === 'floor' && !activeVariant && hasVariants && (
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-              本座設有分層平面圖（{bandSummary}），切換樓層將自動對應顯示。
+              {t("本座設有分層平面圖（")}{bandSummary}{t("），切換樓層將自動對應顯示。")}
             </p>
           )}
         </div>
@@ -236,21 +237,21 @@ export function InteractiveFloorplan({
             <button type="button" aria-pressed={showHeat} onClick={() => setOverlay(v => !v)}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]">
               {showHeat ? <EyeOff size={14} /> : <Eye size={14} />}
-              {showHeat ? '隱藏熱圖' : '顯示熱圖'}
+              {showHeat ? t("隱藏熱圖") : t("顯示熱圖")}
             </button>
           )}
           {/* Zoom Controls */}
           <div
             role="group"
-            aria-label="平面圖縮放"
+            aria-label={t("平面圖縮放")}
             className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)]"
           >
             <button
               type="button"
               onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
               disabled={zoomIndex === 0}
-              aria-label="縮小平面圖"
-              title="縮小"
+              aria-label={t("縮小平面圖")}
+              title={t("縮小")}
               className="cursor-pointer rounded-l-lg px-2 py-1.5 hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
@@ -258,7 +259,7 @@ export function InteractiveFloorplan({
             <button
               type="button"
               onClick={() => setZoomIndex(0)}
-              title="重設至 100%"
+              title={t("重設至 100%")}
               className="min-w-[3.2rem] cursor-pointer border-x border-[var(--border-subtle)] px-2 py-1 text-center text-xs font-semibold hover:text-[var(--accent)]"
             >
               {Math.round(zoom * 100)}%
@@ -267,8 +268,8 @@ export function InteractiveFloorplan({
               type="button"
               onClick={() => setZoomIndex((i) => Math.min(steps.length - 1, i + 1))}
               disabled={zoomIndex === steps.length - 1}
-              aria-label="放大平面圖"
-              title="放大"
+              aria-label={t("放大平面圖")}
+              title={t("放大")}
               className="cursor-pointer rounded-r-lg px-2 py-1.5 hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
@@ -280,7 +281,7 @@ export function InteractiveFloorplan({
             type="button"
             onClick={onToggleExpanded}
             aria-pressed={expanded}
-            title={expanded ? '還原並排顯示' : '放大平面圖至全寬顯示'}
+            title={expanded ? t("還原並排顯示") : t("放大平面圖至全寬顯示")}
             className={`hidden cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors lg:inline-flex ${
               expanded
                 ? 'border-[var(--accent)] bg-[var(--surface-muted)] text-[var(--accent)]'
@@ -290,12 +291,12 @@ export function InteractiveFloorplan({
             {expanded ? (
               <>
                 <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>還原並排</span>
+                <span>{t("還原並排")}</span>
               </>
             ) : (
               <>
                 <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>放大版面</span>
+                <span>{t("放大版面")}</span>
               </>
             )}
           </button>
@@ -308,10 +309,10 @@ export function InteractiveFloorplan({
             aria-pressed={northUp && !isAlreadyNorthUp}
             title={
               isAlreadyNorthUp
-                ? '此平面圖正上方已為正北'
+                ? t("此平面圖正上方已為正北")
                 : northUp
-                  ? '切換回售樓說明書原圖角度'
-                  : '旋轉平面圖至向上為正北 (0°)'
+                  ? t("切換回售樓說明書原圖角度")
+                  : t("旋轉平面圖至向上為正北 (0°)")
             }
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
               isAlreadyNorthUp
@@ -329,11 +330,11 @@ export function InteractiveFloorplan({
               aria-hidden="true"
             />
             {isAlreadyNorthUp ? (
-              <span>指北 0°（已向上為北）</span>
+              <span>{t("指北 0°（已向上為北）")}</span>
             ) : northUp ? (
-              <span>向上為北 · 切回原圖</span>
+              <span>{t("向上為北 · 切回原圖")}</span>
             ) : (
-              <span>原圖 {normalizedCompass}° · 轉正北</span>
+              <span>{t("原圖")} {normalizedCompass}{t("° · 轉正北")}</span>
             )}
           </button>
         </div>
@@ -346,32 +347,32 @@ export function InteractiveFloorplan({
             <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-emerald-700 bg-emerald-500/35 text-[10px] font-bold text-emerald-900 dark:text-emerald-200">
               ✓
             </span>
-            符合條件的未售單位
+            {t("符合條件的未售單位")}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-slate-500 bg-slate-400/35 text-[10px] font-bold">
               ✕
             </span>
-            已售出（斜線）
+            {t("已售出（斜線）")}
           </span>
-          <span className="inline-flex items-center gap-1"><span className="h-3 w-3 rounded bg-violet-500"/>已選
+          <span className="inline-flex items-center gap-1"><span className="h-3 w-3 rounded bg-violet-500"/>{t("已選")}
           </span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded border border-amber-700 bg-amber-500/25"/>未售但不符條件</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded border border-amber-700 bg-amber-500/25"/>{t("未售但不符條件")}</span>
           <span className="inline-flex items-center gap-1.5">
-            ★ 已收藏
+            {t("★ 已收藏")}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-dashed border-slate-400 text-[10px]">
               —
             </span>
-            非居屋2025推售單位
+            {t("非居屋2025推售單位")}
           </span>
         </div>
       ) : (
         <div className="mb-3 flex flex-wrap gap-3 text-xs">
           {showHeat && <HeatLegend measure={measure} filtered={filtered}/>}
           {overview && <a className="ml-auto inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
-            href={overview.brochure} target="_blank" rel="noreferrer">樓書原頁 <ExternalLink size={13} /></a>}
+            href={overview.brochure} target="_blank" rel="noreferrer">{t("樓書原頁")} <ExternalLink size={13} /></a>}
         </div>
       )}
 
@@ -395,7 +396,7 @@ export function InteractiveFloorplan({
           }}
           className="block h-auto select-none"
           role={overview ? "group" : "img"}
-          aria-label={`${planName}互動單位分佈圖${rotDeg !== 0 ? '（向上為北）' : ''}`}
+          aria-label={`${planName}${english ? ' interactive flat layout' : '互動單位分佈圖'}${rotDeg !== 0 ? t("（向上為北）") : ''}`}
         >
           <defs>
             {/* Exclude coloured brochure headers and footers exposed by rotation. */}
@@ -488,8 +489,8 @@ export function InteractiveFloorplan({
                     role="button"
                     aria-label={
                       unitRec
-                        ? `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(2)} 萬，${isAvail ? '未售' : isSold ? '已售' : '已選'}`
-                        : `${estateName} ${block}座 ${selectedFloor}樓 ${unitNum}室，非居屋2025單位`
+                        ? english ? `${estateName} Block ${block}, ${selectedFloor}/F, Flat ${unitNum}, ${unitRec.areaSqft} sq ft, HK$${unitRec.price}, ${unitRec.status}` : `${estateName} ${block}座 ${selectedFloor}${t("樓")} ${unitNum}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(2)} 萬，${isAvail ? t("未售") : isSold ? t("已售") : t("已選")}`
+                        : english ? `${estateName} Block ${block}, ${selectedFloor}/F, Flat ${unitNum}, outside HOS 2025` : `${estateName} ${block}座 ${selectedFloor}${t("樓")} ${unitNum}室，非居屋2025單位`
                     }
                     onMouseEnter={() => setHoveredUnitNum(unitNum)}
                     onMouseLeave={() => setHoveredUnitNum(null)}
@@ -537,7 +538,7 @@ export function InteractiveFloorplan({
                         fontWeight="800"
                         fill={isAvail ? '#064e3b' : '#334155'}
                       >
-                        {favorite && '★'}{unitNum}室 {isAvail ? excluded ? '–' : '✓' : isSold ? '✕' : unitRec ? '已選' : '—'}
+                        {favorite && '★'}{unitNum}{t("室")} {isAvail ? excluded ? '–' : '✓' : isSold ? '✕' : unitRec ? t("已選") : '—'}
                       </text>
                       {unitRec && (
                         <text
@@ -549,7 +550,7 @@ export function InteractiveFloorplan({
                           fontWeight="700"
                           fill={isAvail ? '#065f46' : '#475569'}
                         >
-                          ${(unitRec.price / 10000).toFixed(2)}萬
+                          {compactPrice(unitRec.price)}
                         </text>
                       )}
                     </g>
@@ -573,7 +574,7 @@ export function InteractiveFloorplan({
                   tabIndex={0}
                   role="button"
                   aria-pressed={isStackSelected}
-                  aria-label={`${estateName} ${target?.block ?? block}座 ${target?.unit ?? unitNum}室，${measure} ${avail} / ${total} 伙，點擊篩選`}
+                  aria-label={english ? `${estateName} Block ${target?.block ?? block}, Flat ${target?.unit ?? unitNum}, ${measure} ${avail} / ${total}. Select to filter` : `${estateName} ${target?.block ?? block}座 ${target?.unit ?? unitNum}室，${measure} ${avail} / ${total} 伙，點擊篩選`}
                   onMouseEnter={() => setHoveredUnitNum(unitNum)}
                   onMouseLeave={() => setHoveredUnitNum(null)}
                   onFocus={() => setHoveredUnitNum(unitNum)}
@@ -614,7 +615,7 @@ export function InteractiveFloorplan({
                       fontWeight="800"
                       fill="#0f172a"
                     >
-                      {countOnly ? avail : target ? target.block + target.unit : unitNum + '室'}
+                      {countOnly ? avail : target ? target.block + target.unit : unitNum + t("室")}
                     </text>
                     {!countOnly && <text
                       x={cx}
@@ -625,7 +626,7 @@ export function InteractiveFloorplan({
                       fontWeight="700"
                       fill={avail > 0 ? '#065f46' : '#475569'}
                     >
-                      {!overview && (measure === '剩餘' ? '餘 ' : measure + ' ')}{avail}/{total}
+                      {!overview && (measure === t("剩餘") ? t("餘") : measure + ' ')}{avail}/{total}
                     </text>}
                   </g>
                 </g>
@@ -640,27 +641,27 @@ export function InteractiveFloorplan({
         {hoveredUnitNum !== null ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold">
-              {estateName} {hoveredTarget?.block ?? block}座 {mode === 'floor' ? `${selectedFloor}樓 ` : ''}
-              {hoveredTarget?.unit ?? hoveredUnitNum}室
+              {estateName} {blockName(hoveredTarget?.block ?? block)} {mode === 'floor' ? `${selectedFloor}${t("樓")} ` : ''}
+              {hoveredTarget?.unit ?? hoveredUnitNum}{t("室")}
               {hoveredCoord?.windowDir && hoveredCoord?.positionDir
-                ? `（窗向${hoveredCoord.windowDir} · 大廈${hoveredCoord.positionDir}面）`
+                ? english ? `(Windows ${hoveredCoord.windowDir} · ${hoveredCoord.positionDir} side)` : `（窗向${hoveredCoord.windowDir} · 大廈${hoveredCoord.positionDir}面）`
                 : hoveredCoord?.orientation
-                  ? `（座向：${hoveredCoord.orientation}）`
+                  ? english ? hoveredCoord.orientation : `（座向：${hoveredCoord.orientation}）`
                   : ''}
             </span>
             {mode === 'floor' ? (
               hoveredUnitRecord ? (
                 <span>
-                  {hoveredUnitRecord.areaSqft} 呎 · HK${hoveredUnitRecord.price.toLocaleString()} ·{' '}
-                  <strong>{hoveredUnitRecord.status === 'available' ? '未售' : hoveredUnitRecord.status === 'selected' ? '已選' : '已售'}</strong>
+                  {hoveredUnitRecord.areaSqft} {t("呎 · HK$")}{hoveredUnitRecord.price.toLocaleString()} ·{' '}
+                  <strong>{hoveredUnitRecord.status === 'available' ? t("未售") : hoveredUnitRecord.status === 'selected' ? t("已選") : t("已售")}</strong>
                 </span>
               ) : (
-                <span className="text-[var(--text-muted)]">此樓層該室號不屬居屋2025價單</span>
+                <span className="text-[var(--text-muted)]">{t("此樓層該室號不屬居屋2025價單")}</span>
               )
             ) : hoveredStack ? (
               <span>
-                {hoveredStack.areaSqft} 呎 · {measure} {hoveredStack.available}/{hoveredStack.total} 伙 ·
-                {(!filtered || hoveredStack.available > 0) && ('最低 HK$' + hoveredStack.minPrice.toLocaleString())}
+                {hoveredStack.areaSqft} {t("呎 ·")} {measure} {hoveredStack.available}/{hoveredStack.total} {t("伙 ·")}
+                {(!filtered || hoveredStack.available > 0) && (t("最低 HK$") + hoveredStack.minPrice.toLocaleString())}
               </span>
             ) : null}
             {hoveredCoord?.viewNote && (
@@ -669,9 +670,9 @@ export function InteractiveFloorplan({
           </div>
         ) : (
           <span className="text-[var(--text-muted)]">
-            {!showHeat ? '目前顯示樓書原圖，按「顯示熱圖」查看各室統計。' : zoom > 1
-              ? '已放大顯示：可用滑鼠拖曳或觸控捲動平移平面圖，點按「100%」可重設縮放。'
-              : '將游標移到或聚焦任何單位，即時預覽座向、景觀備註與售價。'}
+            {!showHeat ? t("目前顯示樓書原圖，按「顯示熱圖」查看各室統計。") : zoom > 1
+              ? t("已放大顯示：可用滑鼠拖曳或觸控捲動平移平面圖，點按「100%」可重設縮放。")
+              : t("將游標移到或聚焦任何單位，即時預覽座向、景觀備註與售價。")}
           </span>
         )}
       </div>

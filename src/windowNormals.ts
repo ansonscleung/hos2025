@@ -1,3 +1,4 @@
+import { english } from './i18n';
 import type { EstateSlug, FloorplanCoordsData } from './types';
 
 // [window-bank midpoint x,y, undirected tangent clockwise from horizontal].
@@ -100,7 +101,7 @@ const sheets: Record<EstateSlug,Record<string,Sheet>> = {
   },
 };
 
-const names = ['北','東北','東','東南','南','西南','西','西北'];
+const names = english ? ['N','NE','E','SE','S','SW','W','NW'] : ['北','東北','東','東南','南','西南','西','西北'];
 
 export function applyWindowNormals(slug: EstateSlug, data: FloorplanCoordsData) {
   for (const [block, config] of Object.entries(data.blocks)) {
@@ -117,11 +118,12 @@ export function applyWindowNormals(slug: EstateSlug, data: FloorplanCoordsData) 
       const bearing = (tangent + (inward ? 180 : 0) - sheet.north + 360) % 360;
       unit.windowBearing = bearing;
       unit.windowPoint = [2*x,2*y];
-      unit.windowDir = names[Math.round(bearing/45)%8] + ' 約' + Math.round(bearing)%360 + '°';
-      unit.orientation = '窗向' + unit.windowDir + ' · 大廈' + unit.positionDir + '面';
+      unit.windowDir = names[Math.round(bearing/45)%8] + (english ? ' ≈' : ' 約') + Math.round(bearing)%360 + '°';
+      if (english && unit.positionDir) unit.positionDir = unit.positionDir.replace(/北/g,'N').replace(/南/g,'S').replace(/東/g,'E').replace(/西/g,'W').replace(/([EW])([NS])/,'$2$1');
+      unit.orientation = english ? unit.windowDir : '窗向' + unit.windowDir + ' · 大廈' + unit.positionDir + '面';
       for (const variant of config.floorVariants ?? []) {
         const other = variant.units?.[index+1];
-        if (other) Object.assign(other, {windowDir: unit.windowDir, windowBearing: bearing, orientation: unit.orientation});
+        if (other) Object.assign(other, {positionDir: unit.positionDir, windowDir: unit.windowDir, windowBearing: bearing, orientation: unit.orientation});
       }
     });
   }

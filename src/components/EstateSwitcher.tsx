@@ -1,3 +1,4 @@
+import { t, english, switchLanguage } from '../i18n';
 import { Building2 } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
 import { ESTATE_COLORS } from '../estateColors';
@@ -32,26 +33,30 @@ export function EstateSwitcher({
 
   return (
     <nav
-      aria-label="居屋2025屋苑選擇"
+      aria-label={t("居屋2025屋苑選擇")}
       className="min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2 xl:flex xl:items-center xl:gap-4"
     >
       <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2 xl:mb-0 xl:flex-col xl:items-start xl:gap-1 xl:pl-2">
         <div className="flex items-center gap-2">
           <Building2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
           <span className="text-xs font-bold tracking-wide text-[var(--text-muted)]">
-            居屋 2025 · 五苑總覽
+            {t("居屋 2025 · 五苑總覽")}
           </span>
         </div>
+        <button type="button" onClick={switchLanguage} lang={english ? 'zh-HK' : 'en'}
+          className="rounded-lg border border-[var(--border-subtle)] px-3 py-1 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)] focus-visible:ring-2">
+          {english ? '繁體中文' : 'English'}
+        </button>
         <span className="text-xs font-semibold">
-          總尚餘{' '}
+          {t("總尚餘")}{' '}
           <span className="text-[var(--accent)]">{estatesIndex.totalAvailable.toLocaleString()}</span>{' '}
-          / {estatesIndex.totalUnits.toLocaleString()} 伙
+          / {estatesIndex.totalUnits.toLocaleString()} {t("伙")}
         </span>
       </div>
 
       <div
         role="tablist"
-        aria-label="選擇屋苑"
+        aria-label={t("選擇屋苑")}
         className="flex flex-1 gap-2 overflow-x-auto"
       >
         {estates.map((est, idx) => {
@@ -82,7 +87,7 @@ export function EstateSwitcher({
                     style={{ backgroundColor: brand.hex }}
                     aria-hidden="true"
                   />
-                  {est.district} · {est.blocks.length}座
+                  {est.district} · {est.blocks.length}{t("座")}
                 </span>
                 <span
                   className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold"
@@ -92,7 +97,7 @@ export function EstateSwitcher({
                   }}
                 >
                   <span aria-hidden="true">{hasAvail ? '✓' : '✕'}</span>
-                  <span>{hasAvail ? `餘 ${est.totalAvailable}` : '售罄'}</span>
+                  <span>{hasAvail ? english ? `${est.totalAvailable} left` : `餘 ${est.totalAvailable}` : t("售罄")}</span>
                 </span>
               </div>
               <span className="mt-0.5 text-base leading-5 font-bold">{est.name}</span>

@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import centres from './sceneCentres.json';
 import * as T from 'three';
 import {height,rad,type World,type Building,type Viewpoint} from './windowScene';
@@ -247,10 +248,10 @@ export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building
       const ray=new T.Raycaster();
       ray.setFromCamera(new T.Vector2(x,y),camera);
       const hit=ray.intersectObjects([mesh,terrain],false)[0];
-      if(!hit)return '天空或模型範圍外';
+      if(!hit)return t("天空或模型範圍外");
       const b=hit.object===mesh?owners[hit.faceIndex!]:null;
       const dist=Math.round(Math.hypot(hit.point.x-camera.position.x,hit.point.z-camera.position.z));
-      return (b?(b.name||'未具名建築')+(b.estimated?'（估算模型）':'')+' · 頂部 '+b.top.toFixed(1)+' mPD · '+(b.name==='國泰城'||b.name==='菜鳥智慧港'?'塔樓高約 ':'樓高約 ')+(b.top-b.base).toFixed(1)+' 米'+(b.floors?' · '+b.floors+' 層':''):'地形 · '+hit.point.y.toFixed(1)+' mPD')+' · 水平距離約 '+dist+' 米';
+      return (b?(b.name||t("未具名建築"))+(b.estimated?t("（估算模型）"):'')+t("· 頂部")+b.top.toFixed(1)+' mPD · '+(b.name==='國泰城'||b.name==='菜鳥智慧港'?t("塔樓高約"):t("樓高約"))+(b.top-b.base).toFixed(1)+t("米")+(b.floors?' · '+b.floors+t("層"):''):t("地形 ·")+hit.point.y.toFixed(1)+' mPD')+t("· 水平距離約")+dist+t("米");
     },
     dispose(){
       disposed=true;

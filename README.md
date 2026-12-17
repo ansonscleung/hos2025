@@ -63,3 +63,11 @@ python scripts/parse_price_list.py
 - 只用居屋 2025 各座純文字 PDF 判定未售、已選及已售。每苑獨立核對價單 ID、重複、時間倒退及剩餘數，失敗會重試並沿用舊資料。查看 Actions 摘要及警告，確認後可手動重跑。
 - 成交紀錄按價單 ID 配對，保留官方買賣協議日期、撤銷日期和原頁。首次確認已售是觀察到狀態轉變時該座 PDF 的更新時間，不代表實際選樓或簽約時分。沒有歷史依據的舊單位不補猜。
 - 網頁每五分鐘核對總覽，按版本重新載入資料。網頁檢查時間為瀏覽器最近一次成功讀取總覽的香港時間，與官方發布時間分開。
+
+## 語言設定 / Language
+
+介面預設使用繁體中文。按屋苑選擇列的 English 或繁體中文按鈕可切換語言。瀏覽器會儲存語言設定，網址參數 `?lang=en` 或 `?lang=zh-HK` 可指定顯示語言。
+
+The language switch reloads the current URL. Traditional Chinese is the default. Use `?lang=en` or `?lang=zh-HK` to override the saved preference. The typed catalogue in `src/messages.ts` uses Traditional Chinese source strings as keys. Run `node scripts/test-i18n.mjs` to check both languages.
+
+Terminology follows the Hong Kong Housing Authority’s [English](https://hos.housingauthority.gov.hk/mini-site/hos2025/en/kai-yeung.html) and [繁體中文](https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/kai-yeung.html) HOS 2025 pages. English addresses follow the first page of each court’s price list.
