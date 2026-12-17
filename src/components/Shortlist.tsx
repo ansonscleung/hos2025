@@ -1,5 +1,7 @@
 import { t, english } from '../i18n';
-import { ArrowDown, ArrowUp, Star, Download } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { categoryKeys, columns, readShortlist } from '../shortlistCsv';
+import { Upload, ArrowDown, ArrowUp, Star, Download } from 'lucide-react';
 import { address, keyOf, type Saved } from '../selection';
 import type { MergedUnit } from '../types';
 
@@ -13,7 +15,7 @@ export function StarButton({unit, saved, toggle}: {unit: MergedUnit; saved: bool
 }
 
 // Keep existing browser storage values independent of the displayed labels.
-const categoryKeys = { 首選: 'firstChoice', 後備: 'backup', 排除: 'exclude' } as const;
+
 
 type Props = {
   units: MergedUnit[];
@@ -24,6 +26,24 @@ type Props = {
 };
 
 export function Shortlist({units, saved, update, open, toggle}: Props) {
+  const input = useRef<HTMLInputElement>(null);
+  const [preview,setPreview] = useState<Awaited<ReturnType<typeof readShortlist>>>();
+  const [notice,setNotice] = useState('');
+  const [busy,setBusy] = useState(false);
+  const seen = new Set(saved.map(item => item.key));
+  const additions = preview?.items.filter(item => {
+    if (seen.has(item.key)) return false;
+    seen.add(item.key);
+    return true;
+  }) ?? [];
+  async function importCSV(file: File) {
+    setBusy(true);
+    setPreview(undefined);
+    setNotice('');
+    try { setPreview(await readShortlist(file,units)); }
+    catch { setNotice(t('importFailed')); }
+    finally { setBusy(false); }
+  }
   const lookup = new Map(units.map(u => [keyOf(u), u]));
   function move(i: number, j: number) {
     if (i === j || j < 0 || j >= saved.length || i < 0 || i >= saved.length) return;
@@ -32,7 +52,7 @@ export function Shortlist({units, saved, update, open, toggle}: Props) {
     update(next);
   }
   function exportCSV() {
-    const rows = [[t('priority'),t('flat'),t('status'),t('saleableAreaSqFt'),t('priceHkd'),t('pricePerSqFt'),t('category'),t('notes')],
+    const rows = [columns.map(key => t(key)),
       ...saved.map((s,i) => {
         const u = lookup.get(s.key);
         return [i+1, u ? address(u) : s.key, !u ? t('unconfirmed') : u.status === 'selected' ? t('selected') : u.status === 'sold' ? t('sold') : t('unsold'),
@@ -48,8 +68,26 @@ export function Shortlist({units, saved, update, open, toggle}: Props) {
   return <section className="pick-panel space-y-3">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="font-bold">{t('selectionOrder')} {saved.filter(s => s.category !== '排除' && lookup.get(s.key)?.status === 'available').length} {t('availableExcludingSkipped')}</h2>
-      <button className="pick-btn" disabled={!saved.length} onClick={exportCSV}><Download size={14}/>{t('exportCsv')}</button>
+      <div className="flex gap-2">
+        <input hidden ref={input} type="file" accept=".csv,text/csv" onChange={e=>{
+          const file=e.target.files?.[0];
+          e.target.value='';
+          if(file) void importCSV(file);
+        }}/>
+        <button className="pick-btn" disabled={busy} onClick={()=>input.current?.click()}><Upload size={14}/>{t('importCsv')}</button>
+        <button className="pick-btn" disabled={!saved.length} onClick={exportCSV}><Download size={14}/>{t('exportCsv')}</button>
+      </div>
     </div>
+    {preview && <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span role="status">{t('importSummary',{added:additions.length,duplicates:preview.items.length-additions.length,invalid:preview.invalid})}</span>
+      <button className="pick-btn" disabled={!additions.length} onClick={()=>{
+        update([...saved,...additions]);
+        setNotice(t('importedSaved',{added:additions.length}));
+        setPreview(undefined);
+      }}>{t('appendSaved')}</button>
+      <button className="pick-btn" onClick={()=>setPreview(undefined)}>{t('dismissImport')}</button>
+    </div>}
+    {notice && <p role="status">{notice}</p>}
     <p className="text-xs text-[var(--text-muted)]">{t('shortlistInstructions')}</p>
     {saved.map((s,i) => {
       const u = lookup.get(s.key);

@@ -153,6 +153,7 @@ export interface MergedUnit extends UnitPriceRecord {
   transactions?: Transaction[];
   slug: EstateSlug;
   estate: string;
+  estateNames: { "zh-HK": string; en: string };
   status: UnitStatus;
   positionDir: string;
   windowDir: string;
