@@ -7,6 +7,11 @@ on:
     - cron: '4 11 * * *'
     - cron: '30 13 * * *'
   workflow_dispatch:
+    inputs:
+      skip_unchanged:
+        description: Skip deployment if Pages already has the latest data
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -43,6 +48,8 @@ jobs:
 
       - name: Commit data changes and decide whether to publish
         id: sync
+        env:
+          SKIP_UNCHANGED: ${{ github.event_name == 'schedule' || inputs.skip_unchanged == true }}
         run: |
           git add public/data/
           if ! git diff --cached --quiet; then
@@ -50,7 +57,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "chore(data): sync HOS sales and transaction registers"
             git push origin HEAD:main
-          elif [[ "$GITHUB_EVENT_NAME" == schedule ]] && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/estates.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/estates.json; then
+          elif [[ "$SKIP_UNCHANGED" == true ]] && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/estates.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/estates.json; then
             echo "No changes, Pages is current. Skipping deployment." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
