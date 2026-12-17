@@ -1,3 +1,4 @@
+import { t, english, blockName, flatName, compactPrice } from '../i18n';
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
 import { unitType } from '../unitType';
@@ -158,16 +159,16 @@ export function UnitDetailDialog({
                 }}
               >
                 <span aria-hidden="true">{isAvail ? '✓' : unit.status === 'selected' ? '◷' : '✕'}</span>
-                <span>{isAvail ? '未售可選' : unit.status === 'selected' ? '已選' : '已售出'}</span>
+                <span>{isAvail ? t('availableForSelection') : unit.status === 'selected' ? t('selected') : t('soldFlat')}</span>
               </span>
-              {showPlan && <button className="pick-btn mx-1" onClick={()=>showPlan(unit)}>查看平面圖</button>}
+              {showPlan && <button className="pick-btn mx-1" onClick={()=>showPlan(unit)}>{t('viewFloorPlan')}</button>}
               <StarButton unit={unit} saved={saved.has(keyOf(unit))} toggle={toggle}/>
               <h1 id="unit-dialog-title" className="mt-1.5 text-xl font-bold">
-                {estateName} {unit.block}座 {unit.floor}樓 {unit.unit}室
+                {estateName} {blockName(unit.block)} {unit.floor}{t('floorSuffix')} {flatName(unit.unit)}
               </h1>
               {unit.status === 'selected' && (
                 <p className="mt-1 max-w-md text-sm text-[var(--text-muted)]">
-                  此單位已獲揀選，尚未確認售出。如申請人在簽訂買賣協議前放棄，單位有機會重新開放選購。
+                  {t('selectedFlatNotice')}
                 </p>
               )}
             </div>
@@ -176,17 +177,17 @@ export function UnitDetailDialog({
                 type="button"
                 onClick={handleCopyDeepLink}
                 className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                title="複製此單位直達連結"
+                title={t('copyDirectLink')}
               >
                 {copied ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                    <span className="text-emerald-700 dark:text-emerald-300">已複製連結</span>
+                    <span className="text-emerald-700 dark:text-emerald-300">{t('linkCopied')}</span>
                   </>
                 ) : (
                   <>
                     <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>複製單位連結</span>
+                    <span>{t('copyFlatLink')}</span>
                   </>
                 )}
               </button>
@@ -194,7 +195,7 @@ export function UnitDetailDialog({
                 <button
                   type="submit"
                   value="close"
-                  aria-label="關閉視窗"
+                  aria-label={t('closeDialog')}
                   autoFocus
                   className="cursor-pointer rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 >
@@ -206,22 +207,22 @@ export function UnitDetailDialog({
 
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="rounded-lg bg-[var(--surface-muted)] p-3">
-              <p className="text-xs text-[var(--text-muted)]">單位售價</p>
+              <p className="text-xs text-[var(--text-muted)]">{t('flatPrice')}</p>
               <p className="mt-0.5 text-lg font-bold text-[var(--accent)]">
                 HK${unit.price.toLocaleString()}
               </p>
             </div>
             <div className="rounded-lg bg-[var(--surface-muted)] p-3">
-              <p className="text-xs text-[var(--text-muted)]">實用面積</p>
+              <p className="text-xs text-[var(--text-muted)]">{t('saleableArea')}</p>
               <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-lg font-bold">
-                {unit.areaSqft} 呎
+                {unit.areaSqft} {t('squareFeet')}
                 <span className="text-xs font-medium">{unitType(unit.areaSqft).label}</span>
               </p>
-              <p className="text-xs text-[var(--text-muted)]">{unit.areaSqm} 平方米</p>
+              <p className="text-xs text-[var(--text-muted)]">{unit.areaSqm} {t('squareMetres')}</p>
             </div>
             <div className="col-span-2 rounded-lg bg-[var(--surface-muted)] p-3 sm:col-span-1">
-              <p className="text-xs text-[var(--text-muted)]">平均呎價</p>
-              <p className="mt-0.5 text-lg font-bold">${unit.pricePerSqft.toLocaleString()}/呎</p>
+              <p className="text-xs text-[var(--text-muted)]">{t('averagePricePerSqFt')}</p>
+              <p className="mt-0.5 text-lg font-bold">${unit.pricePerSqft.toLocaleString()}{t('perSqFt')}</p>
               <p className="text-xs text-[var(--text-muted)]">
                 ${unit.pricePerSqm.toLocaleString()}/m²
               </p>
@@ -231,27 +232,27 @@ export function UnitDetailDialog({
           {(unit.status === 'sold' || !!unit.transactions?.length || !!unit.history?.length) && (
             <section className="mt-4 space-y-2 rounded-lg border border-[var(--border-subtle)] p-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-semibold">成交紀錄</h2>
+                <h2 className="font-semibold">{t('transactionHistory')}</h2>
                 {unit.registerUrl && <a className="text-xs text-[var(--accent)] hover:underline"
                   href={unit.registerUrl + '#page=' + (unit.transaction?.page ?? unit.transactions?.at(-1)?.page ?? 1)}
-                  target="_blank" rel="noreferrer">官方成交紀錄冊 ↗</a>}
+                  target="_blank" rel="noreferrer">{t('registerOfTransactions')}</a>}
               </div>
               {unit.status === 'sold' && (unit.transaction ?
                 <dl className="grid grid-cols-2 gap-2">
-                  <div><dt className="text-xs text-[var(--text-muted)]">買賣協議日期</dt>
+                  <div><dt className="text-xs text-[var(--text-muted)]">{t('agreementDate')}</dt>
                     <dd className="font-semibold">{unit.transaction.date}</dd></div>
-                  <div><dt className="text-xs text-[var(--text-muted)]">官方成交金額</dt>
+                  <div><dt className="text-xs text-[var(--text-muted)]">{t('transactionPrice')}</dt>
                     <dd className="font-semibold">HK${unit.transaction.price.toLocaleString()}</dd></div>
-                </dl> : <p>{unit.registerUrl ? '成交日期及金額待官方公布' : '成交紀錄暫未載入'}</p>)}
+                </dl> : <p>{unit.registerUrl ? t('transactionPending') : t('historyUnavailable')}</p>)}
               {lastChange?.status === 'sold' && unit.status === 'sold' &&
-                <p className="text-xs">首次確認已售　{lastChange.asOf.slice(0,16).replace('T',' ')}（香港時間）</p>}
-              {unit.transactions?.filter(t=>t.cancelled).map(t=>
-                <p key={t.date + '-' + t.cancelled} className="text-xs">{t.date} 協議已於 {t.cancelled} 撤銷</p>)}
+                <p className="text-xs">{t('firstRecordedSold')}　{lastChange.asOf.slice(0,16).replace('T',' ')}{t('hongKongTimeSuffix')}</p>}
+              {unit.transactions?.filter(t=>t.cancelled).map(row=>
+                <p key={row.date + '-' + row.cancelled} className="text-xs">{row.date} {t('cancellationPrefix')} {row.cancelled} {t('cancellationSuffix')}</p>)}
               {!!unit.history?.length && <details className="text-xs text-[var(--text-muted)]">
-                <summary className="cursor-pointer">銷售狀態變動（官方快照時間）</summary>
+                <summary className="cursor-pointer">{t('statusHistory')}</summary>
                 {unit.history.map((event,i)=><p key={i}>{event.asOf.slice(0,16).replace('T',' ')}　
-                  {{sold:'已售',selected:'已選',available:'重新可選'}[event.status]}</p>)}
-                <p>時間取自首次觀察到狀態改變的官方資料，並非實際選樓或簽約時間。</p>
+                  {{sold:t('sold'),selected:t('selected'),available:t('availableAgain')}[event.status]}</p>)}
+                <p>{t('statusTimeNote')}</p>
               </details>}
             </section>
           )}
@@ -259,26 +260,26 @@ export function UnitDetailDialog({
           <div className="mt-4 rounded-lg border border-[var(--border-subtle)] p-3 text-sm">
             <div className="flex flex-wrap items-center gap-1.5 font-semibold">
               <Compass className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>座向與位置（依官方平面圖分析）</span>
+              <span>{t('orientationAndPosition')}</span>
               <button type="button" className="pick-btn ml-auto" onClick={() => showMap(unit)}>
-                <MapPin size={14} aria-hidden="true"/>喺地圖查看
+                <MapPin size={14} aria-hidden="true"/>{t('viewOnMap')}
               </button>
             </div>
             <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
-                <dt className="text-[var(--text-muted)]">客飯廳主窗朝向（由單位望出）</dt>
+                <dt className="text-[var(--text-muted)]">{t('livingRoomWindows')}</dt>
                 <dd className="mt-0.5 text-sm font-bold text-[var(--accent)]">
                   {unit.windowDir || unit.orientation}
                 </dd>
               </div>
               <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
-                <dt className="text-[var(--text-muted)]">單位位置（相對升降機大堂）</dt>
+                <dt className="text-[var(--text-muted)]">{t('liftLobbyPosition')}</dt>
                 <dd className="mt-0.5 text-sm font-bold">
-                  {unit.positionDir ? `大廈${unit.positionDir}面` : '—'}
+                  {unit.positionDir ? english ? unit.positionDir + " side" : `大廈${unit.positionDir}面` : '—'}
                 </dd>
               </div>
             </dl>
-            <p className="mt-2 text-xs text-[var(--text-muted)]">按標準層主窗線向外垂直方向估算，由正北順時針量度。個別樓層以樓書圖則為準。</p>
+            <p className="mt-2 text-xs text-[var(--text-muted)]">{t('orientationNote')}</p>
             {unit.viewNote && (
               <p className="mt-2 text-xs text-[var(--text-muted)]">{unit.viewNote}</p>
             )}
@@ -287,19 +288,19 @@ export function UnitDetailDialog({
           {/* Quick Mortgage Estimator */}
           <div className="mt-4 rounded-lg border border-[var(--border-subtle)] p-3">
             <h2 className="text-xs font-bold text-[var(--text-muted)]">
-              按揭首期與月供估算（以 3.5% 年利率、30 年還款期作參考）
+              {t('mortgageEstimate')}
             </h2>
             <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
-                <p className="font-semibold">綠表（9成半按揭 · 5% 首期）</p>
+                <p className="font-semibold">{t('greenFormMortgage')}</p>
                 <p className="mt-0.5 text-[var(--text-muted)]">
-                  首期：HK${greenDown.toLocaleString()} · 月供約 HK${greenMonthly.toLocaleString()}
+                  {t('downPayment')}{greenDown.toLocaleString()} {t('monthlyPayment')}{greenMonthly.toLocaleString()}
                 </p>
               </div>
               <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
-                <p className="font-semibold">白表（9成按揭 · 10% 首期）</p>
+                <p className="font-semibold">{t('whiteFormMortgage')}</p>
                 <p className="mt-0.5 text-[var(--text-muted)]">
-                  首期：HK${whiteDown.toLocaleString()} · 月供約 HK${whiteMonthly.toLocaleString()}
+                  {t('downPayment')}{whiteDown.toLocaleString()} {t('monthlyPayment')}{whiteMonthly.toLocaleString()}
                 </p>
               </div>
             </div>
@@ -308,7 +309,7 @@ export function UnitDetailDialog({
           {/* Same Stack Floor Comparison */}
           <div className="mt-4">
             <h2 className="text-xs font-bold text-[var(--text-muted)]">
-              同座同室（{unit.block}座 {unit.unit}室）各樓層情況
+              {t('otherFloorsPrefix')}{blockName(unit.block)} {unit.unit}{t('otherFloorsSuffix')}
             </h2>
             <div className="mt-2 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto pr-1">
               {sameStackUnits.map((other) => {
@@ -329,7 +330,7 @@ export function UnitDetailDialog({
                       color: otherAvail ? 'var(--avail-fg)' : 'var(--sold-fg)',
                     }}
                   >
-                    {other.floor}樓 {otherAvail ? '✓' : other.status === 'selected' ? '已選' : '✕'} ${(other.price / 10000).toFixed(2)}萬
+                    {other.floor}{t('floorSuffix')} {otherAvail ? '✓' : other.status === 'selected' ? t('selected') : '✕'} {compactPrice(other.price)}
                   </button>
                 );
               })}
@@ -343,7 +344,7 @@ export function UnitDetailDialog({
                 value="close"
                 className="cursor-pointer rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-text)]"
               >
-                關閉
+                {t('close')}
               </button>
             </form>
           </div>

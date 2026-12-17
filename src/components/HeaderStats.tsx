@@ -1,3 +1,4 @@
+import { t, updateTime } from '../i18n';
 import { Building2, Clock, ExternalLink, Info, X } from 'lucide-react';
 import { useState } from 'react';
 import type { EstateIndexEntry, StatusData, UnitsData } from '../types';
@@ -34,18 +35,18 @@ export function HeaderStats({
               <h1 className="flex items-center gap-1.5 text-2xl font-bold sm:text-[1.625rem] text-[var(--text-main)]">
                 <Building2 size={18} className="text-[var(--accent)]"/>{unitsData.estate}
               </h1>
-              <span>{unitsData.address}</span>
+              <span>{estateMeta.address}</span>
             </div>
             <div>
-              <div>尚餘 <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} 伙（{remainPct}%）</div>
-              <span>一人申請者尚餘配額 <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> 個</span>
+              <div>{t('remainingFlats')} <strong className="text-lg text-[var(--accent)]">{statusData.totalAvailable}</strong> / {statusData.totalUnits} {t('flatSharePrefix')}{remainPct}%）</div>
+              <span>{t('onePersonQuota')} <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> {t('quotaSuffix')}</span>
             </div>
-            {Boolean(estateMeta.totalSelected) && <span>已選 {estateMeta.totalSelected} 伙（未計入已售）</span>}
-            <span>僅計居屋 2025，不含特設銷售</span>
+            {Boolean(estateMeta.totalSelected) && <span>{t('selected')} {estateMeta.totalSelected} {t('selectedExcludingSales')}</span>}
+            <span>{t('schemeScope')}</span>
           </div>
           <div className="flex flex-col gap-1 sm:items-end">
             <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]">
-              <Clock size={14} className="text-[var(--accent)]"/>官方更新 {statusData.lastUpdatedText} · 網頁檢查 {checkedAt}
+              <Clock size={14} className="text-[var(--accent)]"/>{t('officialUpdate')} {updateTime(statusData.lastUpdatedText)} {t('lastChecked')} {checkedAt}
             </span>
             <div className="flex flex-wrap gap-x-3 gap-y-1">
             <a
@@ -54,7 +55,7 @@ export function HeaderStats({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
             >
-              房委會主頁 <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              {t('authorityWebsite')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
             <a
               href={unitsData.sourceUrl}
@@ -62,7 +63,7 @@ export function HeaderStats({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
             >
-              價單 {unitsData.priceListNo}（{unitsData.priceListDate}） <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              {t('priceList')} {unitsData.priceListNo}（{unitsData.priceListDate}） <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
             <a
               href={estateMeta.salesBrochureUrl}
@@ -70,30 +71,30 @@ export function HeaderStats({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
             >
-              售樓說明書 <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              {t('salesBrochure')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
             </div>
           </div>
         </div>
       </div>
 
-      {Date.now() - Date.parse(statusData.lastUpdatedIso) > 86400000 && <p role="status" className="text-xs text-amber-600">官方資料已超過 24 小時，非揀樓日可能未有更新。</p>}
-      {estateMeta.registerFailed && <p role="status" className="text-xs text-amber-600">成交紀錄冊更新失敗，日期可能未齊。</p>}
-      {estateMeta.statusFailed && <p role="status" className="text-sm text-amber-600">本苑更新失敗，暫時顯示上次有效資料。</p>}
+      {Date.now() - Date.parse(statusData.lastUpdatedIso) > 86400000 && <p role="status" className="text-xs text-amber-600">{t('staleData')}</p>}
+      {estateMeta.registerFailed && <p role="status" className="text-xs text-amber-600">{t('registerUpdateFailed')}</p>}
+      {estateMeta.statusFailed && <p role="status" className="text-sm text-amber-600">{t('courtUpdateFailed')}</p>}
       {isPlaceholderFloorplan && !noticeDismissed && (
         <div className="flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-3 text-sm">
           <div className="flex items-start gap-2.5">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
             <p className="m-0 text-[var(--text-muted)]">
-              目前顯示為 {unitsData.estate} 示意測試平面圖。你可從官方售樓說明書截圖並放入{' '}
+              {t('samplePlanPrefix')} {unitsData.estate} {t('samplePlanInstructions')}{' '}
               <code className="rounded bg-[var(--surface-card)] px-1.5 py-0.5 text-xs">
                 public/floorplans/{estateMeta.slug}/
               </code>
-              ，再用{' '}
+              {t('annotationToolPrefix')}{' '}
               <code className="rounded bg-[var(--surface-card)] px-1.5 py-0.5 text-xs">
                 tools/floorplan-annotator.html
               </code>{' '}
-              標註真實多邊形座標後覆蓋{' '}
+              {t('traceInstructions')}{' '}
               <code className="rounded bg-[var(--surface-card)] px-1.5 py-0.5 text-xs">
                 public/data/estates/{estateMeta.slug}/floorplan_coords.json
               </code>
@@ -103,7 +104,7 @@ export function HeaderStats({
           <button
             type="button"
             onClick={() => setNoticeDismissed(true)}
-            aria-label="關閉提示"
+            aria-label={t('dismiss')}
             className="shrink-0 rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--surface-card)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />

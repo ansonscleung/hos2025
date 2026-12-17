@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Crosshair, ExternalLink, Layers, Maximize2, Minimize2 } from 'lucide-react';
 import L from 'leaflet';
@@ -5,7 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { UnitLayers, type MapProps } from './UnitLayers';
 
 import { maps } from '../mapProjection';
-const modes = ['街道底圖', '樓書位置圖', '疊加比較'] as const;
+const modes = ["streetMap", "locationPlan", "mapOverlay"] as const;
 type Mode = typeof modes[number];
 export default function LocationMap(props: MapProps) {
   const {estate} = props;
@@ -16,7 +17,7 @@ export default function LocationMap(props: MapProps) {
   const container = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
   const layers = useRef<{ map: L.Map; tiles: L.TileLayer; image: L.ImageOverlay } | null>(null);
-  const [mode, setMode] = useState<Mode>('街道底圖');
+  const [mode, setMode] = useState<Mode>("streetMap");
   const [layersOpen, setLayersOpen] = useState(false);
   const [opacity, setOpacity] = useState(50);
   const [offline, setOffline] = useState(false);
@@ -39,11 +40,11 @@ export default function LocationMap(props: MapProps) {
     tiles.on('tileerror', () => {
       if (!loaded && map.hasLayer(tiles)) {
         setOffline(true);
-        setMode('樓書位置圖');
+        setMode("locationPlan");
       }
     });
     const image = L.imageOverlay(base + 'location.png', bounds, {
-      pane: 'brochure', alt: estate.name+'發展項目的所在位置圖', attribution: '房委會 · © 香港特區政府',
+      pane: 'brochure', alt: estate.name+t('locationPlanSuffix'), attribution: t('mapAttribution'),
     }).on('error', () => setImageError(true));
     setReady(map);
     L.control.scale({imperial: false}).addTo(map);
@@ -63,11 +64,11 @@ export default function LocationMap(props: MapProps) {
 
   useEffect(() => {
     const {map, tiles, image} = layers.current!;
-    if (mode === '樓書位置圖') tiles.remove();
+    if (mode === "locationPlan") tiles.remove();
     else if (!map.hasLayer(tiles)) tiles.addTo(map);
-    if (mode === '街道底圖') image.remove();
+    if (mode === "streetMap") image.remove();
     else {
-      image.setOpacity(mode === '疊加比較' ? opacity / 100 : 1);
+      image.setOpacity(mode === "mapOverlay" ? opacity / 100 : 1);
       if (!map.hasLayer(image)) image.addTo(map);
     }
   }, [mode, opacity]);
@@ -76,7 +77,7 @@ export default function LocationMap(props: MapProps) {
     layers.current?.map.fitBounds(buildings(focus), {padding:[8,8]});
   }
   return (
-    <section ref={panel} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2.5 space-y-2 overflow-auto text-xs" aria-label={estate.name+"互動熱圖"}>
+    <section ref={panel} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2.5 space-y-2 overflow-auto text-xs" aria-label={estate.name+t('interactiveHeatMap')}>
       {ready && <UnitLayers {...props} map={ready} onList={async()=>{
         if(document.fullscreenElement===panel.current) await document.exitFullscreen();
         props.onList();
@@ -84,43 +85,43 @@ export default function LocationMap(props: MapProps) {
         toolbar={<>
           <button type="button" className="pick-btn" aria-expanded={layersOpen} aria-controls="map-layers"
             onClick={()=>setLayersOpen(v=>!v)}>
-            <Layers size={14}/>圖層
+            <Layers size={14}/>{t('layers')}
           </button>
-          <button className="pick-btn" onClick={reset}><Crosshair size={14}/>返回屋苑位置</button>
+          <button className="pick-btn" onClick={reset}><Crosshair size={14}/>{t('returnToCourt')}</button>
           {document.fullscreenEnabled && <button className="pick-btn" onClick={() => fullscreen ? document.exitFullscreen() : panel.current?.requestFullscreen()}>
-            {fullscreen ? <Minimize2 size={14}/> : <Maximize2 size={14}/>}{fullscreen ? '退出全螢幕' : '全螢幕'}
+            {fullscreen ? <Minimize2 size={14}/> : <Maximize2 size={14}/>}{fullscreen ? t('exitFullScreen') : t('fullScreen')}
           </button>}
         </>}
         settings={layersOpen && <>
         <div className="inline-flex max-w-full flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5">
           {modes.map(m => <button key={m} className="plan-mode max-sm:px-2" aria-pressed={mode === m}
-            onClick={() => setMode(m)}>{m}</button>)}
+            onClick={() => setMode(m)}>{t(m)}</button>)}
         </div>
-        {mode === '疊加比較' && <>
+        {mode === "mapOverlay" && <>
           <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2"><Layers size={14}/>樓書不透明度
+          <label className="flex items-center gap-2"><Layers size={14}/>{t('planOpacity')}
             <input className="w-28" type="range" min="0" max="100" value={opacity}
               onChange={e => setOpacity(+e.target.value)}/><output className="w-9 tabular-nums">{opacity}%</output>
           </label>
           {[25,50,75,100].map(n => <button className="pick-btn" key={n} aria-pressed={n===opacity} onClick={()=>setOpacity(n)}>{n}%</button>)}
           </div>
         </>}
-        <a className="text-[var(--accent)]" href={estate.salesBrochureUrl+'#page='+page} target="_blank" rel="noreferrer">位置圖原頁 ↗</a>
+        <a className="text-[var(--accent)]" href={estate.salesBrochureUrl+'#page='+page} target="_blank" rel="noreferrer">{t('locationPlanPage')}</a>
         </>}
       />}
-      {offline && <p role="status">互動底圖暫時未能載入，已改用樓書位置圖。可在「圖層」按「街道底圖」重試。</p>}
-      {imageError && <p role="alert">未能載入位置圖，請查看樓書原頁。</p>}
-      {outside && mode !== '街道底圖' && <button className="pick-btn" onClick={reset}>已離開樓書範圍，返回屋苑位置</button>}
+      {offline && <p role="status">{t('streetMapUnavailable')}</p>}
+      {imageError && <p role="alert">{t('locationPlanUnavailable')}</p>}
+      {outside && mode !== "streetMap" && <button className="pick-btn" onClick={reset}>{t('outsidePlan')}</button>}
       <div ref={container} className="relative isolate z-0 h-[clamp(420px,72vh,740px)] rounded-lg border border-[var(--border-subtle)] bg-slate-100 text-slate-900 fullscreen:h-full"
-        style={fullscreen ? { height: 'calc(100dvh - 12rem)' } : undefined} aria-label={estate.name+"及附近街道，向上為北"}/>
+        style={fullscreen ? { height: 'calc(100dvh - 12rem)' } : undefined} aria-label={estate.name+t('nearbyStreets')}/>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span>向上為北 · 圖層位置及窗向為估算。扇形由標準層客飯廳主窗組中點沿向外法線延伸，未計樓層、地形或樓宇遮擋，並非實際窗景。</span>
+        <span>{t('mapDisclaimer')}</span>
         <a className="inline-flex items-center gap-1 text-[var(--accent)]" href={"https://www.google.com/maps/search/?api=1&query="+site.join(",")} target="_blank" rel="noreferrer">Google Maps <ExternalLink size={13}/></a>
       </div>
       <details>
-        <summary className="cursor-pointer font-semibold">樓書圖例及資料來源</summary>
-        <img loading="lazy" className="my-2 w-full max-w-2xl rounded-md" src={base+'legend.png'} alt={estate.name+"位置圖圖例"}/>
-        <p>房委會《{estate.name}售樓說明書》第 10 章布局圖及第 07 章位置圖，參考地政總署測繪處數碼地形圖，經裁切及對位。地圖由空間數據共享平台提供，知識產權屬香港特別行政區政府。</p>
+        <summary className="cursor-pointer font-semibold">{t('mapSources')}</summary>
+        <img loading="lazy" className="my-2 w-full max-w-2xl rounded-md" src={base+'legend.png'} alt={estate.name+t('locationLegend')}/>
+        <p>{t('brochureSourcePrefix')}{estate.name}{t('brochureSourceSuffix')}</p>
       </details>
     </section>
   );

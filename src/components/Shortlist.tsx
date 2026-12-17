@@ -1,15 +1,19 @@
+import { t, english } from '../i18n';
 import { ArrowDown, ArrowUp, Star, Download } from 'lucide-react';
 import { address, keyOf, type Saved } from '../selection';
 import type { MergedUnit } from '../types';
 
 export function StarButton({unit, saved, toggle}: {unit: MergedUnit; saved: boolean; toggle: (u: MergedUnit) => void}) {
-  const label = saved ? '取消收藏' : '加入收藏';
+  const label = saved ? t('removeFromShortlist') : t('addToShortlist');
   return <button type="button" aria-label={label + address(unit)} title={label} aria-pressed={saved}
     className="pick-btn" onKeyDown={e => e.stopPropagation()}
     onClick={e => { e.stopPropagation(); toggle(unit); }}>
     <Star size={16} fill={saved ? 'currentColor' : 'none'} />
   </button>;
 }
+
+// Keep existing browser storage values independent of the displayed labels.
+const categoryKeys = { 首選: 'firstChoice', 後備: 'backup', 排除: 'exclude' } as const;
 
 type Props = {
   units: MergedUnit[];
@@ -28,11 +32,11 @@ export function Shortlist({units, saved, update, open, toggle}: Props) {
     update(next);
   }
   function exportCSV() {
-    const rows = [['優先次序','單位','狀態','實用面積（呎）','售價（港元）','呎價','分類','備註'],
+    const rows = [[t('priority'),t('flat'),t('status'),t('saleableAreaSqFt'),t('priceHkd'),t('pricePerSqFt'),t('category'),t('notes')],
       ...saved.map((s,i) => {
         const u = lookup.get(s.key);
-        return [i+1, u ? address(u) : s.key, !u ? '未確認' : u.status === 'selected' ? '已選' : u.status === 'sold' ? '已售' : '未售',
-          u?.areaSqft, u?.price, u?.pricePerSqft, s.category, s.note];
+        return [i+1, u ? address(u) : s.key, !u ? t('unconfirmed') : u.status === 'selected' ? t('selected') : u.status === 'sold' ? t('sold') : t('unsold'),
+          u?.areaSqft, u?.price, u?.pricePerSqft, t(categoryKeys[s.category]), s.note];
       })];
     const csv = rows.map(row => row.map(v => '"' + String(v ?? '').replace(/^([\s]*[=+@-])/, "'$1").replace(/"/g,'""') + '"').join(',')).join('\r\n');
     const a = document.createElement('a');
@@ -43,10 +47,10 @@ export function Shortlist({units, saved, update, open, toggle}: Props) {
   }
   return <section className="pick-panel space-y-3">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="font-bold">揀樓優先次序 · {saved.filter(s => s.category !== '排除' && lookup.get(s.key)?.status === 'available').length} 伙未售（不計排除）</h2>
-      <button className="pick-btn" disabled={!saved.length} onClick={exportCSV}><Download size={14}/>匯出 CSV</button>
+      <h2 className="font-bold">{t('selectionOrder')} {saved.filter(s => s.category !== '排除' && lookup.get(s.key)?.status === 'available').length} {t('availableExcludingSkipped')}</h2>
+      <button className="pick-btn" disabled={!saved.length} onClick={exportCSV}><Download size={14}/>{t('exportCsv')}</button>
     </div>
-    <p className="text-xs text-[var(--text-muted)]">撳星號收藏單位。拖動序號或按箭嘴調整次序。清單及備註只儲存於此瀏覽器，已售單位會保留。</p>
+    <p className="text-xs text-[var(--text-muted)]">{t('shortlistInstructions')}</p>
     {saved.map((s,i) => {
       const u = lookup.get(s.key);
       const patch = (change: Partial<Saved>) => update(saved.map(item => item === s ? {...s,...change} : item));
@@ -57,19 +61,19 @@ export function Shortlist({units, saved, update, open, toggle}: Props) {
           move(saved.findIndex(item => item.key === key),i);
         }}>
         <strong draggable onDragStart={e => e.dataTransfer.setData('application/x-hos-unit',s.key)} className="cursor-grab text-[var(--accent)]">#{i+1}</strong>
-        <button className="pick-btn" aria-label={'上移第'+(i+1)+'項'} disabled={!i} onClick={() => move(i,i-1)}><ArrowUp size={14}/></button>
-        <button className="pick-btn" aria-label={'下移第'+(i+1)+'項'} disabled={i===saved.length-1} onClick={() => move(i,i+1)}><ArrowDown size={14}/></button>
+        <button className="pick-btn" aria-label={t('moveUp')+(i+1)+(english ? "" : "項")} disabled={!i} onClick={() => move(i,i-1)}><ArrowUp size={14}/></button>
+        <button className="pick-btn" aria-label={t('moveDown')+(i+1)+(english ? "" : "項")} disabled={i===saved.length-1} onClick={() => move(i,i+1)}><ArrowDown size={14}/></button>
         {u ? <>
           <button className="cursor-pointer text-left hover:underline" onClick={() => open(u)}>
             <strong>{address(u)}</strong>
-            <span className="block text-xs">{u.areaSqft} 呎 · HK${u.price.toLocaleString()} · {u.status === 'selected' ? '已選' : u.status === 'sold' ? '已售' : '未售'}</span>
+            <span className="block text-xs">{u.areaSqft} {t('areaPriceSeparator')}{u.price.toLocaleString()} · {u.status === 'selected' ? t('selected') : u.status === 'sold' ? t('sold') : t('unsold')}</span>
           </button>
           <StarButton unit={u} saved toggle={toggle}/>
-        </> : <span>{s.key} · 資料未確認</span>}
-        <select className="pick-input" aria-label={'分類 '+s.key} value={s.category} onChange={e=>patch({category:e.target.value as Saved['category']})}>
-          <option>首選</option><option>後備</option><option>排除</option>
+        </> : <span>{s.key} {t('unconfirmedSuffix')}</span>}
+        <select className="pick-input" aria-label={t('category')+s.key} value={s.category} onChange={e=>patch({category:e.target.value as Saved['category']})}>
+          <option value="首選">{t('firstChoice')}</option><option value="後備">{t('backup')}</option><option value="排除">{t('exclude')}</option>
         </select>
-        <input className="pick-input min-w-40 flex-1" aria-label={'備註 '+s.key} value={s.note} placeholder="私人備註" onChange={e=>patch({note:e.target.value})}/>
+        <input className="pick-input min-w-40 flex-1" aria-label={t('notes')+s.key} value={s.note} placeholder={t('privateNotes')} onChange={e=>patch({note:e.target.value})}/>
       </article>;
     })}
   </section>;

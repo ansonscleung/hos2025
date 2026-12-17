@@ -1,3 +1,4 @@
+import { t, english } from '../i18n';
 import { applyWindowNormals } from '../windowNormals';
 import { useEffect, useMemo, useState } from 'react';
 import type {
@@ -58,17 +59,31 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     async function loadIndex() {
       try {
         const res = await fetch(import.meta.env.BASE_URL + 'data/estates.json', {cache:'no-store'});
-        if (!res.ok) throw new Error('無法讀取屋苑總覽資料。');
+        if (!res.ok) throw new Error(t('overviewLoadFailed'));
         const json: EstatesIndexData = await res.json();
-        if (!json.estates?.length) throw new Error('屋苑總覽不完整');
+        if (!json.estates?.length) throw new Error(t('overviewIncomplete'));
         if (cancelled) return;
+        if (english) {
+          const locations: Record<string, [string, string]> = {
+            'kai-yeung': ['Kai Tak', '8 Muk Wo Street'],
+            'wui-hei': ['Kam Tin South', '1 Kam Yee Road'],
+            'ying-fai': ['Tseung Kwan O', '16 Ying Yip Road'],
+            'long-fung': ['Ping Shan', '18 Long Fung Street'],
+            'yu-fung': ['Tung Chung Extension', '12 Wui Tung Street'],
+          };
+          for (const court of json.estates) {
+            court.name = court.nameEn;
+            [court.district, court.address] = locations[court.slug] ?? [court.district, court.address];
+            court.pageUrl = court.pageUrl.replace('/tc/', '/en/');
+          }
+        }
         setEstatesIndex(old => JSON.stringify(old) === JSON.stringify(json) ? old : json);
         setCheckedAt(new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Hong_Kong'}));
         setPoll(n => n+1);
       } catch {
         if (!cancelled) {
           setRefreshFailed(true);
-          setError('屋苑總覽更新失敗');
+          setError(t('overviewRefreshFailed'));
         }
       } finally {
         if (!cancelled) {
@@ -95,7 +110,7 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     }).catch(() => {
       if (cancelled) return;
       setRefreshFailed(true);
-      setError('無法更新屋苑資料，稍後自動重試');
+      setError(t('refreshRetry'));
     }).finally(() => { if (!cancelled) setEstateLoading(false); });
     return () => { cancelled = true; };
   }, [activeEstateMeta, hasCurrent, poll]);
@@ -142,7 +157,7 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
     fetch(`${prefix}/transactions.json` + version).catch(() => null),
   ]);
   if (!uRes.ok || !sRes.ok || !fRes.ok) {
-    throw new Error(`無法讀取 ${activeSlug} 屋苑資料檔。`);
+    throw new Error(english ? `Cannot load ${activeSlug} data.` : `無法讀取 ${activeSlug} 屋苑資料檔。`);
   }
   const [unitsData, statusData, floorplanCoords] = (await Promise.all([
     uRes.json(),
@@ -150,9 +165,10 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
     fRes.json(),
   ])) as [UnitsData, StatusData, FloorplanCoordsData];
 
+  if (english) unitsData.estate = unitsData.estateEn;
   applyWindowNormals(activeSlug, floorplanCoords);
   if (statusData.slug !== activeSlug || unitsData.units.some(u => !statusData.units[u.id])) {
-    throw new Error('銷售資料不完整');
+    throw new Error(t('salesIncomplete'));
   }
   const register: Register | null = registerRes?.ok ? await registerRes.json().catch(() => null) : null;
   if (!register) bundles.delete(activeSlug);
@@ -193,7 +209,7 @@ function mergeBundle(bundle: EstateBundle | null) {
         status,
         positionDir: coord?.positionDir || '',
         windowDir: coord?.windowDir || '',
-        orientation: coord?.orientation || '待標註',
+        orientation: coord?.orientation || t('pendingAnnotation'),
         viewNote: coord?.viewNote || '',
       };
       map.set(u.id, item);

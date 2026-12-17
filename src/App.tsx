@@ -1,3 +1,4 @@
+import { t, english, updateTime } from './i18n';
 import { lazy, Suspense } from 'react';
 import { Map as MapIcon, Search, Star } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -70,9 +71,9 @@ const LocationMap = lazy(() => import('./components/LocationMap'));
 const WindowView = lazy(() => import('./components/WindowView'));
 
 const views = [
-  ['plan', '平面圖', MapIcon],
-  ['search', '跨屋苑搜尋', Search],
-  ['saved', '我的收藏', Star],
+  ['plan', t('floorPlans'), MapIcon],
+  ['search', t('searchAllCourts'), Search],
+  ['saved', t('shortlist'), Star],
 ] as const;
 
 export function App() {
@@ -163,7 +164,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.estate = activeEstateSlug;
     if (activeEstateMeta) {
-      document.title = `居屋2025 ${activeEstateMeta.name}｜每日剩餘單位與互動平面圖`;
+      document.title = english ? `HOS 2025 · ${activeEstateMeta.name} | Available flats and floor plans` : `居屋2025 ${activeEstateMeta.name}｜每日剩餘單位與互動平面圖`;
     }
   }, [activeEstateSlug, activeEstateMeta]);
 
@@ -243,7 +244,7 @@ export function App() {
     (!restrictFloor || u.floor === selectedFloor)).map(u => u.id)),
     [mergedUnits, matches, filters.status, restrictFloor, selectedFloor]);
   const heatStatus = filters.status === 'all' ? 'available' : filters.status;
-  const measure = {available:'剩餘', selected:'已選', sold:'已售'}[heatStatus];
+  const measure = {available:t('available'), selected:t('selected'), sold:t('sold')}[heatStatus];
   const heatFiltered = heatStatus !== 'available' || Object.keys(defaults).some(k =>
     k !== 'status' && k !== 'estates' && Boolean(filters[k as keyof Filters]));
   const displayStacks = useMemo(() => {
@@ -324,7 +325,7 @@ export function App() {
     setSortColumn(col);
     setSortDirection(nextDir);
     setSortAnnouncement(
-      `已按 ${col === 'saleDate' ? '成交日期' : col} ${nextDir === 'ascending' ? '由小到大' : '由大到小'}排序，共 ${filteredAndSortedUnits.length} 個單位`,
+      english ? `Sorted by ${col}, ${nextDir}. ${filteredAndSortedUnits.length} flats` : `已按 ${col === 'saleDate' ? t('transactionDate') : col} ${nextDir === 'ascending' ? t('ascending') : t('descending')}排序，共 ${filteredAndSortedUnits.length} 個單位`,
     );
   }
 
@@ -335,7 +336,7 @@ export function App() {
   if (indexLoading && !estatesIndex) {
     return (
       <main className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[var(--text-muted)]">
-        正在載入居屋2025屋苑資料...
+        {t('loadingCourts')}
       </main>
     );
   }
@@ -343,7 +344,7 @@ export function App() {
   if (error && !estatesIndex) {
     return (
       <main className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <h1 className="text-lg font-bold text-red-600">資料載入失敗</h1>
+        <h1 className="text-lg font-bold text-red-600">{t('loadFailed')}</h1>
         <p className="mt-2 text-sm text-[var(--text-muted)]">{error}</p>
       </main>
     );
@@ -359,7 +360,7 @@ export function App() {
             onSelectEstate={handleSelectEstate}
           />
         )}
-        <div role="tablist" aria-label="檢視模式" className="flex border-b border-[var(--border-subtle)]">
+        <div role="tablist" aria-label={t('view')} className="flex border-b border-[var(--border-subtle)]">
           {views.map(([id, label, Icon], index) => (
             <button key={id} type="button" role="tab" id={'view-' + id} aria-controls="view-panel"
               aria-selected={view === id} tabIndex={view === id ? 0 : -1}
@@ -382,19 +383,19 @@ export function App() {
       <div id="view-panel" role="tabpanel" aria-labelledby={'view-' + view} className="space-y-3">
       {estateLoading || !activeEstateMeta || !unitsData || !statusData || !floorplanCoords ? (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-16 text-center text-sm text-[var(--text-muted)]">
-          {error ? `載入失敗：${error}` : `正在載入 ${activeEstateMeta?.name ?? activeEstateSlug} 資料...`}
+          {english ? (error ? `Loading failed: ${error}` : `Loading ${activeEstateMeta?.name ?? activeEstateSlug}…`) : error ? `載入失敗：${error}` : `正在載入 ${activeEstateMeta?.name ?? activeEstateSlug} 資料...`}
         </div>
       ) : (
         <>
-          {refreshFailed && <p role="status" className="text-sm text-amber-600">同步失敗，暫時保留上次載入的資料。</p>}
-          {(savedFailed || filtersFailed) && <p role="alert">瀏覽器未能儲存變更，請先匯出清單。</p>}
-          {removed && <div role="status" className="text-sm">已取消收藏
+          {refreshFailed && <p role="status" className="text-sm text-amber-600">{t('syncFailed')}</p>}
+          {(savedFailed || filtersFailed) && <p role="alert">{t('saveFailed')}</p>}
+          {removed && <div role="status" className="text-sm">{t('removedFromShortlist')}
             <button className="pick-btn ml-2" onClick={()=>{
               const next = saved.slice();
               next.splice(removed.index,0,removed.item);
               setSaved(next);
               setRemoved(null);
-            }}>復原</button>
+            }}>{t('undo')}</button>
           </div>}
           {view === 'plan' && <HeaderStats
             checkedAt={checkedAt} estateMeta={activeEstateMeta}
@@ -403,22 +404,22 @@ export function App() {
             isPlaceholderFloorplan={floorplanCoords.isPlaceholder}
           />}
           {view !== 'plan' && catalogue.units && catalogue.error &&
-            <button className="pick-btn" onClick={catalogue.retry}>跨苑資料未能更新，現顯示上次結果。按此重試</button>}
+            <button className="pick-btn" onClick={catalogue.retry}>{t('catalogueRefreshFailed')}</button>}
           {view !== 'plan' && !catalogue.units && (catalogue.error
-            ? <button className="pick-btn" onClick={catalogue.retry}>未能載入全部屋苑，按此重試</button>
-            : <p role="status">正在載入五個屋苑…</p>)}
+            ? <button className="pick-btn" onClick={catalogue.retry}>{t('catalogueLoadFailed')}</button>
+            : <p role="status">{t('loadingAllCourts')}</p>)}
           {view === 'saved' && catalogue.units && <Shortlist units={catalogue.units} saved={saved} update={setSaved} open={handleOpenUnit} toggle={toggleSaved}/>}
           {view !== 'saved' && <>
           {view === 'search' && <section className="pick-panel flex flex-wrap items-center gap-2">
-            <strong className="mr-2 text-sm">選擇屋苑（可多選）</strong>
-            <button className="pick-btn" aria-pressed={!filters.estates.length} onClick={()=>patch({estates:[]})}>全部屋苑</button>
+            <strong className="mr-2 text-sm">{t('chooseMultipleCourts')}</strong>
+            <button className="pick-btn" aria-pressed={!filters.estates.length} onClick={()=>patch({estates:[]})}>{t('allCourts')}</button>
             {estatesIndex?.estates.map(e => {
               const checked = filters.estates.includes(e.slug);
               return <button className="pick-btn" key={e.slug} aria-pressed={checked}
                 onClick={()=>patch({estates:checked ? filters.estates.filter(id=>id!==e.slug) : [...filters.estates,e.slug]})}>
                 {e.name}</button>;
             })}
-            <span className="text-xs text-[var(--text-muted)]">更新於 {estatesIndex?.lastUpdatedText}</span>
+            <span className="text-xs text-[var(--text-muted)]">{t('updatedAt')} {updateTime(estatesIndex?.lastUpdatedText ?? '')}</span>
           </section>}
 
           <FilterBar
@@ -450,17 +451,17 @@ export function App() {
           <main className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {view === 'plan' && <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
               <div className="flex gap-2 mb-3">
-                <button className="pick-btn" aria-pressed={!windowView} onClick={()=>setWindowView(false)}>圖則／地圖</button>
-                <button className="pick-btn" aria-pressed={windowView} onClick={()=>setWindowView(true)}>模擬窗景 · 試用</button>
+                <button className="pick-btn" aria-pressed={!windowView} onClick={()=>setWindowView(false)}>{t('plansAndMap')}</button>
+                <button className="pick-btn" aria-pressed={windowView} onClick={()=>setWindowView(true)}>{t('windowViewBeta')}</button>
               </div>
               {windowView ? (
-                <Suspense fallback={<p>正在載入窗景…</p>}>
+                <Suspense fallback={<p>{t('loadingWindowView')}</p>}>
                   <WindowView key={activeEstateSlug} estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
                     block={safeActiveBlock} selected={selectedUnitStack} floor={selectedFloor}
                     units={mergedUnits} select={selectEstateUnit} setFloor={setSelectedFloorState}/>
                 </Suspense>
               ) : floorplanMode !== 'floor' && !originalPlan ? (
-                <Suspense fallback={<p role="status">正在載入互動熱圖…</p>}>
+                <Suspense fallback={<p role="status">{t('loadingHeatMap')}</p>}>
                   <LocationMap key={activeEstateSlug + (overview ? 'estate' : safeActiveBlock)}
                     estate={activeEstateMeta} coords={floorplanCoords} stacks={displayStacks}
                     measure={measure} filtered={heatFiltered}
@@ -512,7 +513,7 @@ export function App() {
             </div>
           </main>
           <p className="text-xs text-[var(--text-muted)]">
-            實際間隔請以售樓說明書為準。
+            {t('layoutDisclaimer')}
           </p>
           </>}
 
@@ -551,7 +552,7 @@ export function App() {
       </div>
       <footer className="border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-muted)]">
         <p className="m-0">
-          免責聲明：本網站僅整理香港房屋委員會公開之「出售居者有其屋計劃單位 2025」五個新屋苑（啟陽苑、匯熙苑、影輝苑、朗風苑、裕豐苑）價單及每日銷售情況純文字檔案（不含宏福苑業主「特設銷售計劃」單位），實際可選單位及售價一概以房委會官方最新公布及現場選樓為準。
+          {t('siteDisclaimer')}
         </p>
       </footer>
     </div>
