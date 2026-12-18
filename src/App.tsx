@@ -454,7 +454,7 @@ export function App() {
   }
 
   return (
-    <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5 sm:pt-2">
+    <div className="min-h-screen">
       <TopBar
         view={view}
         onChangeView={(next) => changeView(next)}
@@ -464,6 +464,7 @@ export function App() {
         savedCount={saved.length}
       />
 
+      <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5">
       <div id="view-panel" role="tabpanel" aria-labelledby={'view-' + view} className="space-y-3">
       {refreshFailed && <p role="status" className="text-sm text-amber-600">{t('syncFailed')}</p>}
       {(savedFailed || filtersFailed) && <p role="alert">{t('saveFailed')}</p>}
@@ -633,7 +634,7 @@ export function App() {
               )}
             </div>}
 
-            <div id="matching-units" className={view === 'search' || floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-5 xl:col-span-4'}>
+            <div id="matching-units" className={`scroll-mt-16 ${view === 'search' || floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-5 xl:col-span-4'}`}>
               {(view === 'plan' || catalogue.units) && <UnitTable
                 cross={view === 'search'} allBlocks={overview} saved={savedKeys} toggle={toggleSaved}
                 estateName={unitsData?.estate ?? ''}
@@ -690,6 +691,7 @@ export function App() {
           {t('siteDisclaimer')}
         </p>
       </footer>
+      </div>
     </div>
   );
 }
