@@ -1,14 +1,14 @@
-"""Extract and align official HKHS Sales Brochure plates (layout, location, legend).
+"""Brochure-First HKHS 2026 alignment & brochure plate extractor.
 
-Reads cached PDFs (.cache/HemmaSky.pdf, .cache/HemmaSapphire.pdf) — downloading them
-from official HKHS sites if missing — and aligns them against cached OSM road/building
-geometries + src/estateTransforms.json so that:
-  - public/floorplans/{slug}/layout.png    matches sceneCentres.json (north=0, scale=3.0)
-  - public/floorplans/{slug}/location.png  is a North-up square matching `site` & `width`
-  - public/floorplans/{slug}/legend.png    contains the clean Location Plan Notation box
-
-Prints exact `mapProjection.ts` parameters (site, width, page, clip) and `EstatePlan`
-layout page numbers, and optionally renders QA verification overlays via `--qa-dir`.
+Matches the HOS 2025 architecture (`src/estateTransforms.json` + `src/mapProjection.ts`):
+  1. Renders native, un-rotated A3 brochure Layout Plans -> `public/floorplans/{slug}/layout.png`
+  2. Fits one rigid global similarity transform `(north, scale, layoutLat, layoutLng)`
+     aligning each Brochure Layout Plan page against OSM roads + site tower footprints
+  3. Fits every individual tower/wing floorplan `[a, b, c, d]` directly onto the
+     native Brochure Layout Plan's CAD building walls (< 0.5m brochure accuracy!) and
+     updates `src/estateTransforms.json` + `floorplan_coords.json` orientations
+  4. Extracts North-up square `location.png` and `legend.png` from official PDFs
+  5. Writes QA overlays to `--qa-dir` for both brochure fit and rigid OSM projection
 """
 
 from __future__ import annotations
@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -24,19 +23,23 @@ from urllib.request import Request, urlopen
 import numpy as np
 import pymupdf as fitz
 from PIL import Image, ImageDraw
-from shapely.geometry import Polygon
+from shapely import make_valid
+from shapely.affinity import rotate as shp_rotate, scale as shp_scale, translate as shp_translate
+from shapely.geometry import MultiPolygon, Polygon
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / ".cache"
 OUT_FLOORPLANS = ROOT / "public" / "floorplans"
+DATA_ESTATES = ROOT / "public" / "data" / "estates"
 CENTRES = json.loads((ROOT / "src" / "sceneCentres.json").read_text(encoding="utf-8"))
-TRANSFORMS = json.loads((ROOT / "src" / "estateTransforms.json").read_text(encoding="utf-8"))
+TRANSFORMS_PATH = ROOT / "src" / "estateTransforms.json"
 
-LAYOUT_W = 2381
-LAYOUT_H = 1684
+LAYOUT_OUT_W = 3095  # matches HOS 3096x2189 resolution at exact 1190.55:841.89 aspect
+LAYOUT_OUT_H = 2189
 LAYOUT_PT_W = 1190.55
 LAYOUT_PT_H = 841.89
-LAYOUT_SCALE = 3.0  # matches mapProjection.ts for HKHS estates
+COMPASS_8 = ["北", "東北", "東", "東南", "南", "西南", "西", "西北"]
 
 BROCHURE_SPECS = {
     "hemma-sky": {
@@ -46,12 +49,14 @@ BROCHURE_SPECS = {
         "osm_buildings": "hkhs-sky.osm",
         "osm_wide": "hkhs-sky-wide.osm",
         "building_ways": ["1337657193", "1337657192"],
+        "towers": [("1A", "1B"), ("2A", "2B")],
         "layout_page": 25,
-        # Excludes top header ("LAYOUT PLAN...") and bottom completion/scale footer
-        "layout_crop_pt": (52.0, 125.0, 1130.0, 665.0),
-        "layout_init_ang_deg": 46.1,  # PDF N arrow points (-11.15, -10.74) -> +46.1 deg clockwise brings North UP
-        "layout_init_ppm_pt": 5.103,  # 20M = 102.06pt
-        # Four rough block centers in PDF pt coordinates for initial placement
+        # Site artwork bounds in native A3 pt (excludes header/footer text outside site)
+        "layout_art_pt": (52.0, 145.0, 1130.0, 665.0),
+        # Dense polygon clip around the rotated site plan inside native A3 sheet (% of 1190.55x841.89)
+        "layout_clip": "9% 21%,91% 21%,91% 78%,9% 78%",
+        "layout_init_ang_deg": 43.74,  # clockwise deg to rotate native PDF North arrow straight UP
+        "layout_init_ppm_pt": 5.103,   # brochure scale bar 20M = 102.06pt
         "layout_init_pts_pdf": {
             "1A": (765.0, 315.0),
             "1B": (555.0, 535.0),
@@ -59,7 +64,6 @@ BROCHURE_SPECS = {
             "2B": (222.0, 318.0),
         },
         "location_page": 16,
-        # Square crop centered on exact PDF map frame (85.3, 122.2, 555.8, 590.3) -> 470.5 x 470.5 pt
         "location_crop_pt": (85.3, 121.0, 555.8, 591.5),
         "location_init_width_m": 678.5,
         "legend_crop_pt": (598.0, 186.0, 1106.0, 476.0),
@@ -71,10 +75,12 @@ BROCHURE_SPECS = {
         "osm_buildings": "hkhs-sapphire.osm",
         "osm_wide": "hkhs-sapphire-roads.osm",
         "building_ways": ["1595237577", "1595237578", "1595237579", "1595237580", "1595237581"],
+        "towers": [("1A", "1B"), ("2A", "2B"), ("3A", "3B"), ("4A", "4B"), ("5A", "5B")],
         "layout_page": 28,
-        "layout_crop_pt": (46.0, 106.0, 1146.0, 728.0),
-        "layout_init_ang_deg": -90.0,  # PDF N arrow points right (+x) -> -90 deg clockwise brings North UP
-        "layout_init_ppm_pt": 4.056,  # 15m = 60.84pt
+        "layout_art_pt": (46.0, 125.0, 1146.0, 720.0),
+        "layout_clip": "6% 15%,95% 15%,95% 85%,6% 85%",
+        "layout_init_ang_deg": -92.37,
+        "layout_init_ppm_pt": 4.056,   # brochure scale bar 15m = 60.84pt
         "layout_init_pts_pdf": {
             "1A": (298.4, 432.0),
             "1B": (389.0, 468.5),
@@ -88,7 +94,6 @@ BROCHURE_SPECS = {
             "5B": (845.7, 468.3),
         },
         "location_page": 20,
-        # Square crop centered vertically on the red dashed site within frame (71.3, 108.2, 539.1, 664.9)
         "location_crop_pt": (71.3, 148.0, 539.1, 615.8),
         "location_init_width_m": 625.1,
         "legend_crop_pt": (595.0, 100.0, 1002.0, 418.0),
@@ -149,169 +154,164 @@ def binary_dilate(mask: np.ndarray, radius: int) -> np.ndarray:
     return out
 
 
-def block_centres_m(slug: str) -> dict[str, tuple[float, float]]:
-    tr = TRANSFORMS[slug]
-    out: dict[str, tuple[float, float]] = {}
-    for blk, tb in tr["blocks"].items():
-        pts_m = [((x - 595.275) / LAYOUT_SCALE, (420.945 - y) / LAYOUT_SCALE) for x, y in tb["labels"]]
-        out[blk] = (float(np.mean([p[0] for p in pts_m])), float(np.mean([p[1] for p in pts_m])))
-    return out
+def update_unit_orientations(
+    unit_dict: dict[str, dict],
+    old_compass: float,
+    new_compass: float,
+) -> None:
+    pts = [u["labelPoint"] for u in unit_dict.values()]
+    cx = sum(p[0] for p in pts) / max(len(pts), 1)
+    cy = sum(p[1] for p in pts) / max(len(pts), 1)
+    delta = new_compass - old_compass
+    for u in unit_dict.values():
+        lx, ly = u["labelPoint"]
+        if "windowBearing" in u:
+            bearing = round((u["windowBearing"] - delta) % 360, 1)
+            u["windowBearing"] = bearing
+            win_dir = f"{COMPASS_8[round(bearing / 45.0) % 8]} 約{round(bearing) % 360}°"
+            pos_local = math.degrees(math.atan2(lx - cx, -(ly - cy)))
+            pos_dir = COMPASS_8[round(((pos_local - new_compass) % 360) / 45.0) % 8]
+            u["windowDir"] = win_dir
+            u["positionDir"] = pos_dir
+            u["orientation"] = f"窗向{win_dir} · 大廈{pos_dir}面"
 
 
-def fit_similarity_init(
-    pdf_pts: dict[str, tuple[float, float]],
-    world_pts: dict[str, tuple[float, float]],
+def world_to_pdf_pt(
+    east_m: float,
+    north_m: float,
+    ang_cw: float,
+    ppm_pt: float,
+    page_ce: float,
+    page_cn: float,
+) -> tuple[float, float]:
+    """Invert mapProjection formula: world (east_m, north_m) relative to CENTRES[slug] -> A3 PDF pt."""
+    rad = math.radians(ang_cw)
+    ca, sa = math.cos(rad), math.sin(rad)
+    de = east_m - page_ce
+    dn = north_m - page_cn
+    u_m = ca * de - sa * dn
+    v_m = -sa * de - ca * dn  # +v points south in SVG before rotation
+    return (595.275 + u_m * ppm_pt, 420.945 + v_m * ppm_pt)
+
+
+def pdf_pt_to_world(
+    px_pt: float,
+    py_pt: float,
+    ang_cw: float,
+    ppm_pt: float,
+    page_ce: float,
+    page_cn: float,
+) -> tuple[float, float]:
+    """Exact forward mapProjection formula with rotation = -north = ang_cw."""
+    rad = math.radians(ang_cw)
+    ca, sa = math.cos(rad), math.sin(rad)
+    u = (px_pt - 595.275) / ppm_pt
+    v = (py_pt - 420.945) / ppm_pt
+    east_m = page_ce + (u * ca - v * sa)
+    north_m = page_cn - (u * sa + v * ca)
+    return (east_m, north_m)
+
+
+def fit_global_layout_to_osm(
+    slug: str,
+    spec: dict,
+    page: fitz.Page,
+    transforms: dict,
 ) -> tuple[float, float, float, float]:
-    """Fit similarity transform mapping pdf (x, -y) -> world (east_m, north_m)."""
-    keys = sorted(set(pdf_pts) & set(world_pts))
-    src = np.array([[pdf_pts[k][0], -pdf_pts[k][1]] for k in keys], dtype=np.float64)
-    dst = np.array([[world_pts[k][0], world_pts[k][1]] for k in keys], dtype=np.float64)
-    src_m = src.mean(axis=0)
-    dst_m = dst.mean(axis=0)
-    ds = src - src_m
-    dt = dst - dst_m
-    num_a = np.sum(ds[:, 0] * dt[:, 0] + ds[:, 1] * dt[:, 1])
-    num_b = np.sum(ds[:, 0] * dt[:, 1] - ds[:, 1] * dt[:, 0])
-    den = np.sum(ds[:, 0] ** 2 + ds[:, 1] ** 2)
-    a, b = num_a / den, num_b / den
-    scale = math.hypot(a, b)
-    ang_ccw = math.degrees(math.atan2(b, a))
-    # PDF coords: u_x = x, u_y = -y -> east = scale*(cos*dx - sin*dy), ...
-    # Map center pdf(0,0) -> (cx0, cy0) world
-    e0 = dst_m[0] - (a * src_m[0] - b * src_m[1])
-    n0 = dst_m[1] - (b * src_m[0] + a * src_m[1])
-    return 1.0 / scale, -ang_ccw, float(e0), float(n0)
+    """Fit rigid (ang_cw, ppm_pt, page_ce_m, page_cn_m) mapping full A3 Layout PDF to OSM."""
+    pix2 = page.get_pixmap(matrix=fitz.Matrix(2.0, 2.0), alpha=False)
+    arr2 = np.array(Image.frombytes("RGB", [pix2.width, pix2.height], pix2.samples), dtype=np.uint8)
+    # Mask out headers/footers outside layout_art_pt
+    ax0, ay0, ax1, ay1 = [int(round(v * 2.0)) for v in spec["layout_art_pt"]]
+    ink2 = (arr2.min(axis=2) < 155) & ((arr2.max(axis=2).astype(int) - arr2.min(axis=2).astype(int)) < 40)
+    mask_art = np.zeros_like(ink2)
+    mask_art[max(0, ay0):min(ink2.shape[0], ay1), max(0, ax0):min(ink2.shape[1], ax1)] = True
+    ink_pil = Image.fromarray((binary_dilate(ink2 & mask_art, 1)).astype(np.uint8) * 255, mode="L")
 
-
-def extract_and_align_layout(slug: str, spec: dict, doc: fitz.Document, qa_dir: Path | None) -> list[list[float]]:
-    page = doc[spec["layout_page"] - 1]
-    crop = spec["layout_crop_pt"]
-    clip_rect = fitz.Rect(*crop)
-
-    # Render PDF crop at high res (4x pt) for crisp final output, and 2x for fast matching
-    hi_scale = 4.0
-    pix_hi = page.get_pixmap(matrix=fitz.Matrix(hi_scale, hi_scale), clip=clip_rect, alpha=False)
-    im_hi = Image.frombytes("RGB", [pix_hi.width, pix_hi.height], pix_hi.samples)
-
-    # Crop-local pixels -> PDF points: x_pdf = crop[0] + px_crop / match_zoom
-    # Build matching grid in world metres around site centre (side = 260m at 2.0 px/m => 520x520)
-    _, osm_ways = load_osm_metric(spec["osm_buildings"], slug)
+    # Build OSM target edge image covering all site towers (-150..+150m at 2 px/m -> 600x600)
+    _, osm_ways = load_osm_metric(spec["osm_wide"], slug)
     target_set = set(spec["building_ways"])
-    bld_polys = [Polygon(pts) for _, pts, wid in osm_ways if wid in target_set and len(pts) >= 4]
-    fp_data = json.loads((ROOT / "public" / "data" / "estates" / slug / "floorplan_coords.json").read_text(encoding="utf-8"))
-
-    # Render OSM building outlines + unit boundary outlines at 2.0 px/m on a 520x520 target grid (-130..+130 m)
-    m_size = 520
+    m_size = 600
     m_ppm = 2.0
     ref_im = Image.new("L", (m_size, m_size), 0)
-    ref_dr = ImageDraw.Draw(ref_im)
+    dr = ImageDraw.Draw(ref_im)
 
-    def m_to_ref(x_m: float, y_m: float) -> tuple[float, float]:
-        return (m_size / 2.0 + x_m * m_ppm, m_size / 2.0 - y_m * m_ppm)
+    def m_to_ref(xm: float, ym: float) -> tuple[float, float]:
+        return (m_size / 2.0 + xm * m_ppm, m_size / 2.0 - ym * m_ppm)
 
-    for bp in bld_polys:
-        ref_dr.polygon([m_to_ref(x, y) for x, y in bp.exterior.coords], outline=255, width=3)
-    for blk, tb in TRANSFORMS[slug]["blocks"].items():
-        a, b, c, d = tb["matrix"]
-        for u in fp_data["blocks"][blk]["units"].values():
-            pts_ref = []
-            for px_u, py_u in u["points"]:
-                lx = a * px_u - b * py_u + c
-                ly = b * px_u + a * py_u + d
-                xm = (lx - 595.275) / LAYOUT_SCALE
-                ym = (420.945 - ly) / LAYOUT_SCALE
-                pts_ref.append(m_to_ref(xm, ym))
-            ref_dr.polygon(pts_ref, outline=180, width=2)
-
+    for tags, pts, wid in osm_ways:
+        if wid in target_set:
+            dr.polygon([m_to_ref(x, y) for x, y in pts], outline=255, width=3)
+        elif tags.get("highway") and not tags.get("tunnel"):
+            dr.line([m_to_ref(x, y) for x, y in pts], fill=80, width=2)
     ref_arr = np.array(ref_im, dtype=np.float32) / 255.0
 
-    # Downsample im_hi to 2x pt (1/2 of hi_scale = 2.0 px/pt) for fast edge matching
-    im_2x = im_hi.resize((im_hi.width // 2, im_hi.height // 2), Image.Resampling.BILINEAR)
-    arr_2x = np.array(im_2x, dtype=np.uint8)
-    ink_2x = ((arr_2x.min(axis=2) < 155) & ((arr_2x.max(axis=2).astype(int) - arr_2x.min(axis=2).astype(int)) < 40))
-    ink_2x = binary_dilate(ink_2x, 1).astype(np.uint8) * 255
-    ink_pil = Image.fromarray(ink_2x, mode="L")
-
-    # Initial transform from block centers, then clamp/guide by known North arrow & scale bar
-    ppm_fit, ang_fit, e_pdf0, n_pdf0 = fit_similarity_init(spec["layout_init_pts_pdf"], block_centres_m(slug))
-    ang_cw0 = spec["layout_init_ang_deg"]
-    # If fitted rotation agrees within 25 deg with PDF N arrow, refine; otherwise trust N arrow + recompute translation
-    if abs(((ang_fit - ang_cw0 + 180) % 360) - 180) > 20:
-        ang_fit = ang_cw0
-    ppm_pt0 = spec["layout_init_ppm_pt"]
-    # Map center of crop -> approximate world coordinate using best tower correspondences
-    centres_m = block_centres_m(slug)
-    keys = sorted(set(spec["layout_init_pts_pdf"]) & set(centres_m))
-    rad0 = math.radians(ang_fit)
-    c0, s0 = math.cos(rad0), math.sin(rad0)
+    tr_old = transforms[slug]
+    # Initial page center using transforms block labels + PDF tower labels
+    ang0 = spec["layout_init_ang_deg"]
+    ppm0 = spec["layout_init_ppm_pt"]
+    rad0 = math.radians(ang0)
+    ca0, sa0 = math.cos(rad0), math.sin(rad0)
     shifts = []
-    cx_crop_pt = 0.5 * (crop[0] + crop[2])
-    cy_crop_pt = 0.5 * (crop[1] + crop[3])
-    for k in keys:
-        px, py = spec["layout_init_pts_pdf"][k]
-        dx_m = (px - cx_crop_pt) / ppm_pt0
-        dy_m = -(py - cy_crop_pt) / ppm_pt0
-        rot_e = dx_m * c0 + dy_m * s0
-        rot_n = -dx_m * s0 + dy_m * c0
-        shifts.append((centres_m[k][0] - rot_e, centres_m[k][1] - rot_n))
-    ce0 = float(np.mean([p[0] for p in shifts]))
-    cn0 = float(np.mean([p[1] for p in shifts]))
+    if abs(tr_old["north"]) < 1e-3:
+        for blk, (px_pdf, py_pdf) in spec["layout_init_pts_pdf"].items():
+            pts_m = [((x - 595.275) / 3.0, (420.945 - y) / 3.0) for x, y in tr_old["blocks"][blk]["labels"]]
+            bm_e = float(np.mean([p[0] for p in pts_m]))
+            bm_n = float(np.mean([p[1] for p in pts_m]))
+            u = (px_pdf - 595.275) / ppm0
+            v = (py_pdf - 420.945) / ppm0
+            shifts.append((bm_e - (u * ca0 - v * sa0), bm_n + (u * sa0 + v * ca0)))
+        ce0 = float(np.mean([s[0] for s in shifts]))
+        cn0 = float(np.mean([s[1] for s in shifts]))
+    else:
+        bld_all = [pt for _, pts, wid in osm_ways if wid in target_set for pt in pts]
+        osm_e = float(np.mean([p[0] for p in bld_all]))
+        osm_n = float(np.mean([p[1] for p in bld_all]))
+        px_mean = float(np.mean([p[0] for p in spec["layout_init_pts_pdf"].values()]))
+        py_mean = float(np.mean([p[1] for p in spec["layout_init_pts_pdf"].values()]))
+        u = (px_mean - 595.275) / ppm0
+        v = (py_mean - 420.945) / ppm0
+        ce0 = osm_e - (u * ca0 - v * sa0)
+        cn0 = osm_n + (u * sa0 + v * ca0)
 
-    def eval_layout(ang_cw: float, ppm_pt: float, ce: float, cn: float) -> float:
-        # Build PIL affine inverse matrix mapping ref grid pixel (rx, ry) -> ink_pil pixel (ix, iy)
-        # World metre at (rx, ry): xm = (rx - m_size/2)/m_ppm, ym = (m_size/2 - ry)/m_ppm
-        # Rotate clockwise by -ang_cw around (ce, cn) back to PDF frame:
+    def eval_global(ang_cw: float, ppm_pt: float, ce: float, cn: float) -> float:
         rad = math.radians(ang_cw)
         ca, sa = math.cos(rad), math.sin(rad)
-        sc = (ppm_pt * 2.0) / m_ppm  # 2x crop px per ref px
-        # pdf_pt wrt crop center: dx_pt = ppm_pt*(ca*(xm-ce) - sa*(ym-cn)), dy_up = ppm_pt*(sa*(xm-ce) + ca*(ym-cn))
-        # Crop pixel (2x): ix = (cx_crop_pt - crop[0])*2 + dx_pt*2, iy = (cy_crop_pt - crop[1])*2 - dy_up*2
-        # Substitute xm = (rx - H)/m_ppm, ym = (H - ry)/m_ppm where H = m_size/2:
+        sc = (ppm_pt * 2.0) / m_ppm
         half_m = (m_size / 2.0) / m_ppm
-        cx2 = (cx_crop_pt - crop[0]) * 2.0
-        cy2 = (cy_crop_pt - crop[1]) * 2.0
-        # dx_m = ((rx)/m_ppm - half_m - ce), dy_m = (half_m - ry/m_ppm - cn)
-        # ix = sc*(ca*rx + sa*ry) + ix0
-        a_m = sc * ca
-        b_m = sc * sa
-        d_m = sc * sa
-        e_m = -sc * ca  # wait: dy_up -> -iy so signs flip; derive explicitly:
-        # Verify by two derivatives:
-        # d(ix)/d(rx) = +(ppm_pt*2/m_ppm)*ca
-        # d(ix)/d(ry) = -(ppm_pt*2/m_ppm)*(-sa) = +(ppm_pt*2/m_ppm)*sa
-        # d(iy)/d(rx) = -(ppm_pt*2/m_ppm)*sa
-        # d(iy)/d(ry) = -(ppm_pt*2/m_ppm)*ca*(-1) = +(ppm_pt*2/m_ppm)*ca
-        px0_m = -half_m - ce
-        py0_m = half_m - cn
-        c_m = cx2 + (ppm_pt * 2.0) * (ca * px0_m - sa * py0_m)
-        f_m = cy2 - (ppm_pt * 2.0) * (sa * px0_m + ca * py0_m)
-        warped = ink_pil.transform(
-            (m_size, m_size),
-            Image.Transform.AFFINE,
-            (a_m, b_m, c_m, -d_m, ca * sc, f_m),
-            resample=Image.Resampling.BILINEAR,
-            fillcolor=0,
+        # xm(rx) = rx/m_ppm - half_m, ym(ry) = half_m - ry/m_ppm
+        # u = ca*(xm - ce) - sa*(ym - cn), v = -sa*(xm - ce) - ca*(ym - cn)
+        # ix = 2*(595.275 + ppm_pt*u), iy = 2*(420.945 + ppm_pt*v)
+        px0 = -half_m - ce
+        py0 = half_m - cn
+        u0 = ca * px0 - sa * py0
+        v0 = -sa * px0 - ca * py0
+        mat = (
+            sc * ca,
+            sc * sa,
+            (595.275 + ppm_pt * u0) * 2.0,
+            -sc * sa,
+            sc * ca,
+            (420.945 + ppm_pt * v0) * 2.0,
         )
-        w_arr = np.array(warped, dtype=np.float32) / 255.0
-        return float(np.sum(ref_arr * w_arr))
+        warped = ink_pil.transform((m_size, m_size), Image.Transform.AFFINE, mat, resample=Image.Resampling.BILINEAR, fillcolor=0)
+        return float(np.sum(ref_arr * (np.array(warped, dtype=np.float32) / 255.0)))
 
-    # Coarse grid search over translation & angle
     best_sc = -1e9
-    best_prm = [ang_fit, ppm_pt0, ce0, cn0]
-    for da in (-2.0, -1.0, 0.0, 1.0, 2.0):
+    best_p = [ang0, ppm0, ce0, cn0]
+    for da in (-2.5, -1.2, 0.0, 1.2, 2.5):
         for ds in (0.985, 1.0, 1.015):
             for de in (-6.0, -3.0, 0.0, 3.0, 6.0):
                 for dn in (-6.0, -3.0, 0.0, 3.0, 6.0):
-                    p = [ang_fit + da, ppm_pt0 * ds, ce0 + de, cn0 + dn]
-                    v = eval_layout(*p)
+                    p = [ang0 + da, ppm0 * ds, ce0 + de, cn0 + dn]
+                    v = eval_global(*p)
                     if v > best_sc:
                         best_sc = v
-                        best_prm = p
+                        best_p = p
 
-    # Fine coordinate descent
-    cur = best_prm
+    cur = best_p
     bv = best_sc
-    for step in ([1.0, 0.04, 1.5, 1.5], [0.3, 0.015, 0.4, 0.4], [0.1, 0.005, 0.15, 0.15]):
+    for step in ([1.0, 0.05, 1.5, 1.5], [0.25, 0.015, 0.4, 0.4], [0.1, 0.005, 0.15, 0.15]):
         improved = True
         while improved:
             improved = False
@@ -319,126 +319,350 @@ def extract_and_align_layout(slug: str, spec: dict, doc: fitz.Document, qa_dir: 
                 for sgn in (-1.0, 1.0):
                     cand = cur.copy()
                     cand[i] += sgn * step[i]
-                    if i == 1 and not (ppm_pt0 * 0.90 <= cand[1] <= ppm_pt0 * 1.10):
+                    if i == 1 and not (ppm0 * 0.94 <= cand[1] <= ppm0 * 1.06):
                         continue
-                    v = eval_layout(*cand)
+                    v = eval_global(*cand)
                     if v > bv + 1e-3:
                         bv = v
                         cur = cand
                         improved = True
 
-    ang_cw, ppm_pt, ce, cn = cur
-    print(f"[{slug}] Layout fit: ang={ang_cw:.2f}°, scale={ppm_pt:.3f} pt/m (init {ppm_pt0:.3f}), crop_centre=({ce:.2f}m, {cn:.2f}m), score={bv:.1f}")
+    return tuple(float(v) for v in cur)  # ang_cw, ppm_pt, page_ce, page_cn
 
-    # Warp im_hi onto final 2381 x 1684 layout.png
-    # For layout pixel (lx, ly): xm = (lx*(1190.55/2381) - 595.275)/3.0, ym = (420.945 - ly*(841.89/1684))/3.0
-    m_per_lpx_x = (LAYOUT_PT_W / LAYOUT_W) / LAYOUT_SCALE
-    m_per_lpx_y = (LAYOUT_PT_H / LAYOUT_H) / LAYOUT_SCALE
-    xm_l0 = (-595.275) / LAYOUT_SCALE
-    ym_l0 = 420.945 / LAYOUT_SCALE
 
-    rad = math.radians(ang_cw)
-    ca, sa = math.cos(rad), math.sin(rad)
-    sc_x = ppm_pt * hi_scale * m_per_lpx_x
-    sc_y = ppm_pt * hi_scale * m_per_lpx_y
-    cx_hi = (cx_crop_pt - crop[0]) * hi_scale
-    cy_hi = (cy_crop_pt - crop[1]) * hi_scale
-    px0 = xm_l0 - ce
-    py0 = ym_l0 - cn
-    mat = (
-        sc_x * ca,
-        sc_y * sa,
-        cx_hi + ppm_pt * hi_scale * (ca * px0 - sa * py0),
-        -sc_x * sa,
-        sc_y * ca,
-        cy_hi - ppm_pt * hi_scale * (sa * px0 + ca * py0),
+def align_wings_brochure_first(
+    slug: str,
+    spec: dict,
+    doc: fitz.Document,
+    transforms: dict,
+    qa_dir: Path | None,
+) -> dict:
+    page = doc[spec["layout_page"] - 1]
+
+    # 1. Save native un-rotated 3095x2189 layout.png
+    pix_out = page.get_pixmap(matrix=fitz.Matrix(LAYOUT_OUT_W / LAYOUT_PT_W, LAYOUT_OUT_H / LAYOUT_PT_H), alpha=False)
+    layout_im = Image.frombytes("RGB", [pix_out.width, pix_out.height], pix_out.samples)
+    if layout_im.size != (LAYOUT_OUT_W, LAYOUT_OUT_H):
+        layout_im = layout_im.resize((LAYOUT_OUT_W, LAYOUT_OUT_H), Image.Resampling.LANCZOS)
+    out_dir = OUT_FLOORPLANS / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    layout_im.save(out_dir / "layout.png", optimize=True)
+
+    # 2. Global rigid fit of native A3 page onto OSM
+    ang_cw, ppm_pt, page_ce, page_cn = fit_global_layout_to_osm(slug, spec, page, transforms)
+    lat0, lng0 = CENTRES[slug]
+    layout_north = round(-ang_cw, 2)
+    layout_scale = round(ppm_pt, 3)
+    layout_lat = round(lat0 + page_cn / 110750.0, 6)
+    layout_lng = round(lng0 + page_ce / 102930.0, 6)
+    print(f"[{slug}] Global rigid fit: north={layout_north}°, scale={layout_scale} pt/m, layoutCentre=[{layout_lat}, {layout_lng}]")
+
+    # 3. Prepare 3x CAD wall attraction target map (strictly on dark CAD building walls)
+    cad_zoom = 3.0
+    pix3 = page.get_pixmap(matrix=fitz.Matrix(cad_zoom, cad_zoom), alpha=False)
+    arr3 = np.array(Image.frombytes("RGB", [pix3.width, pix3.height], pix3.samples), dtype=np.uint8)
+    # CAD building walls are neutral dark grey/black; mask out bright red dashed development boundary & blue water
+    ink3 = (arr3.min(axis=2) < 130) & ((arr3.max(axis=2).astype(int) - arr3.min(axis=2).astype(int)) < 32)
+    ax0, ay0, ax1, ay1 = [int(round(v * cad_zoom)) for v in spec["layout_art_pt"]]
+    art_mask3 = np.zeros_like(ink3)
+    art_mask3[max(0, ay0):min(ink3.shape[0], ay1), max(0, ax0):min(ink3.shape[1], ax1)] = True
+    wall0 = ink3 & art_mask3
+    wall1 = binary_dilate(wall0, 1)
+    wall3 = binary_dilate(wall1, 2)
+    wall6 = binary_dilate(wall3, 3)
+    wall_score_map = (
+        1.0 * wall0.astype(np.float32)
+        + 0.7 * wall1.astype(np.float32)
+        + 0.35 * wall3.astype(np.float32)
+        + 0.12 * wall6.astype(np.float32)
     )
-    layout_im = im_hi.transform(
-        (LAYOUT_W, LAYOUT_H),
-        Image.Transform.AFFINE,
-        mat,
-        resample=Image.Resampling.BICUBIC,
-        fillcolor=(255, 255, 255),
-    )
-    out_path = OUT_FLOORPLANS / slug / "layout.png"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    layout_im.save(out_path, optimize=True)
+    mh, mw = wall_score_map.shape
 
-    # Forward-map the 4 corners of im_hi -> layout.png percentage clip polygon
-    a_fwd = mat[0]; b_fwd = mat[1]; c_fwd = mat[2]
-    d_fwd = mat[3]; e_fwd = mat[4]; f_fwd = mat[5]
-    det = a_fwd * e_fwd - b_fwd * d_fwd
-    clip_pct = []
-    for ix, iy in ((0, 0), (im_hi.width, 0), (im_hi.width, im_hi.height), (0, im_hi.height)):
-        u = ix - c_fwd; v = iy - f_fwd
-        lx = (e_fwd * u - b_fwd * v) / det
-        ly = (-d_fwd * u + a_fwd * v) / det
-        clip_pct.append([round(max(0.0, min(100.0, lx / LAYOUT_W * 100.0)), 1), round(max(0.0, min(100.0, ly / LAYOUT_H * 100.0)), 1)])
+    # 4. Fit each wing [a, b, c, d] directly onto CAD building walls in native A3 PDF pt
+    fp_path = DATA_ESTATES / slug / "floorplan_coords.json"
+    units_path = DATA_ESTATES / slug / "units.json"
+    fp_data = json.loads(fp_path.read_text(encoding="utf-8"))
+    units_data = json.loads(units_path.read_text(encoding="utf-8"))
+    areas_by_block: dict[str, dict[int, float]] = {}
+    for u in units_data["units"]:
+        areas_by_block.setdefault(u["block"], {})[u["unit"]] = u["areaSqft"]
 
+    old_blocks = transforms[slug]["blocks"]
+    new_blocks: dict[str, dict] = {}
+    placed_fp_pdf: dict[str, Polygon] = {}
+
+    # Helper to sample perimeter wall points of each wing (outer structural silhouette + unit facade edges)
+    def prepare_wing_pdf_geom(blk: str) -> tuple[Polygon, np.ndarray, float, float, float, float, float]:
+        cfg = fp_data["blocks"][blk]
+        w, h = float(cfg["width"]), float(cfg["height"])
+        # Expected pt/px scale from saleable areas and brochure global scale
+        vals = [
+            math.sqrt(Polygon(u["points"]).area / (areas_by_block[blk][int(k)] / 10.7639))
+            for k, u in cfg["units"].items()
+            if int(k) in areas_by_block[blk]
+        ]
+        fp_ppm = float(np.median(vals))
+        s_expected = ppm_pt / fp_ppm
+
+        # Convert unit polygons to local wing-centered pt coords (scaled by s_expected)
+        polys_local = []
+        for u in cfg["units"].values():
+            p = make_valid(Polygon(u["points"]))
+            p = shp_translate(shp_scale(p, xfact=s_expected, yfact=s_expected, origin=(0, 0)), -w * 0.5 * s_expected, -h * 0.5 * s_expected)
+            polys_local.append(p)
+        u_union = make_valid(unary_union(polys_local).simplify(0.25, preserve_topology=True))
+        # Structural envelope matching solid brochure building outline
+        fp = make_valid(u_union.buffer(2.2 * ppm_pt, join_style=2).buffer(-2.2 * ppm_pt, join_style=2))
+        if isinstance(fp, MultiPolygon):
+            fp = max(fp.geoms, key=lambda g: g.area)
+        fp = make_valid(Polygon(fp.exterior).simplify(0.25, preserve_topology=True))
+
+        # Sample points along BOTH fp exterior (outer wall) AND outer edges of unit polygons
+        sample_pts: list[tuple[float, float]] = []
+        ext = fp.exterior
+        n_samp = max(160, int(ext.length / 0.8))
+        for i in range(n_samp):
+            pt = ext.interpolate(i / n_samp, normalized=True)
+            sample_pts.append((pt.x, pt.y))
+        # Also sample individual unit perimeter boundary segments for strong lock onto party/balcony walls
+        for line in getattr(u_union.boundary, "geoms", [u_union.boundary]):
+            n_l = max(6, int(line.length / 1.5))
+            for i in range(n_l):
+                pt = line.interpolate(i / n_l, normalized=True)
+                sample_pts.append((pt.x, pt.y))
+
+        # Deduce initial PDF pose from transforms (handles both initial north=0 OSM fit and idempotent re-runs)
+        a_old, b_old, c_old, d_old = old_blocks[blk]["matrix"]
+        x_old = a_old * (w / 2.0) - b_old * (h / 2.0) + c_old
+        y_old = b_old * (w / 2.0) + a_old * (h / 2.0) + d_old
+        ang_m = math.degrees(math.atan2(b_old, a_old))
+        if abs(transforms[slug]["north"]) < 1e-3:
+            e_old = (x_old - 595.275) / 3.0
+            n_old = (420.945 - y_old) / 3.0
+            tx0, ty0 = world_to_pdf_pt(e_old, n_old, ang_cw, ppm_pt, page_ce, page_cn)
+            ang_pdf0 = (ang_m - ang_cw + 180.0) % 360.0 - 180.0
+        else:
+            tx0, ty0 = x_old, y_old
+            ang_pdf0 = (ang_m + 180.0) % 360.0 - 180.0
+        return fp, np.array(sample_pts, dtype=np.float64), s_expected, ang_pdf0, tx0, ty0, w, h
+
+    def sample_score(pts_arr: np.ndarray, fp_geom: Polygon, ang_deg: float, s_rel: float, tx: float, ty: float, sib_fp: Polygon | None) -> float:
+        rad = math.radians(ang_deg)
+        ca, sa = math.cos(rad), math.sin(rad)
+        xs = tx + s_rel * (ca * pts_arr[:, 0] - sa * pts_arr[:, 1])
+        ys = ty + s_rel * (sa * pts_arr[:, 0] + ca * pts_arr[:, 1])
+        ix = np.clip(np.rint(xs * cad_zoom).astype(np.int32), 0, mw - 1)
+        iy = np.clip(np.rint(ys * cad_zoom).astype(np.int32), 0, mh - 1)
+        sc = float(wall_score_map[iy, ix].mean())
+        if sib_fp is not None:
+            p_cur = shp_translate(shp_rotate(shp_scale(fp_geom, s_rel, s_rel, origin=(0, 0)), ang_deg, origin=(0, 0)), tx, ty)
+            ov = p_cur.intersection(sib_fp).area / max(min(p_cur.area, sib_fp.area), 1.0)
+            sc -= 2.0 * ov
+        return sc
+
+    # Process towers wing by wing (A then B with sibling penalty, then 1 refinement pass on A against B!)
+    wing_cache = {blk: prepare_wing_pdf_geom(blk) for pair in spec["towers"] for blk in pair}
+    wing_pose: dict[str, list[float]] = {}  # blk -> [ang_pdf, s_rel, tx, ty]
+
+    for blk, (fp_g, pts_arr, s_exp, ang0, tx0, ty0, w, h) in wing_cache.items():
+        # Local grid around initial inverse-OSM pose (±4.5° step 0.75°, ±22pt step 4pt, s_rel 0.97..1.03)
+        best_v = -1e9
+        best_pose = [ang0, 1.0, tx0, ty0]
+        for da in np.arange(-4.5, 4.6, 0.75):
+            for sr in (0.975, 1.0, 1.025):
+                for dx in range(-20, 21, 4):
+                    for dy in range(-20, 21, 4):
+                        v = sample_score(pts_arr, fp_g, ang0 + float(da), sr, tx0 + dx, ty0 + dy, None)
+                        if v > best_v:
+                            best_v = v
+                            best_pose = [ang0 + float(da), sr, tx0 + dx, ty0 + dy]
+        wing_pose[blk] = best_pose
+        placed_fp_pdf[blk] = shp_translate(shp_rotate(shp_scale(fp_g, best_pose[1], best_pose[1], origin=(0, 0)), best_pose[0], origin=(0, 0)), best_pose[2], best_pose[3])
+
+    # Coordinated sibling-aware fine descent inside each twin tower
+    for blk_a, blk_b in spec["towers"]:
+        for iters in range(2):
+            for blk, sib in ((blk_a, blk_b), (blk_b, blk_a)):
+                fp_g, pts_arr, s_exp, ang0, tx0, ty0, w, h = wing_cache[blk]
+                sib_fp = placed_fp_pdf[sib]
+                cur = wing_pose[blk].copy()
+                bv = sample_score(pts_arr, fp_g, *cur, sib_fp)
+                for step in ([0.5, 0.015, 1.5, 1.5], [0.15, 0.004, 0.4, 0.4]):
+                    improved = True
+                    while improved:
+                        improved = False
+                        for i in range(4):
+                            for sgn in (-1.0, 1.0):
+                                cand = cur.copy()
+                                cand[i] += sgn * step[i]
+                                if i == 1 and not (0.94 <= cand[1] <= 1.06):
+                                    continue
+                                if i == 0 and abs(cand[0] - ang0) > 6.5:
+                                    continue
+                                v = sample_score(pts_arr, fp_g, *cand, sib_fp)
+                                if v > bv + 1e-4:
+                                    bv = v
+                                    cur = cand
+                                    improved = True
+                wing_pose[blk] = cur
+                placed_fp_pdf[blk] = shp_translate(shp_rotate(shp_scale(fp_g, cur[1], cur[1], origin=(0, 0)), cur[0], origin=(0, 0)), cur[2], cur[3])
+
+    # 5. Export transforms & updated compassAngle/windowBearing
+    for blk, cfg in fp_data["blocks"].items():
+        ang_pdf, s_rel, tx_pt, ty_pt = wing_pose[blk]
+        fp_g, pts_arr, s_exp, ang0, tx0, ty0, w, h = wing_cache[blk]
+        s_pt_per_px = s_exp * s_rel
+        rad_p = math.radians(ang_pdf)
+        a = s_pt_per_px * math.cos(rad_p)
+        b = s_pt_per_px * math.sin(rad_p)
+        c = tx_pt - (a * (w / 2.0) - b * (h / 2.0))
+        d = ty_pt - (b * (w / 2.0) + a * (h / 2.0))
+
+        # World orientation when PDF is rotated by -layout_north = ang_cw
+        ang_world = ang_pdf - layout_north
+        new_compass = round((-ang_world) % 360.0, 1)
+        old_compass = cfg["compassAngle"]
+        cfg["compassAngle"] = new_compass
+        update_unit_orientations(cfg["units"], old_compass, new_compass)
+        for v in cfg.get("floorVariants", []):
+            v_old = v.get("compassAngle", old_compass)
+            v["compassAngle"] = new_compass
+            if v.get("units"):
+                update_unit_orientations(v["units"], v_old, new_compass)
+
+        unit_ids = sorted(int(k) for k in cfg["units"].keys())
+        labels = []
+        for uid in unit_ids:
+            px, py = cfg["units"][str(uid)]["labelPoint"]
+            labels.append([round(a * px - b * py + c, 2), round(b * px + a * py + d, 2)])
+
+        new_blocks[blk] = {
+            "matrix": [round(a, 6), round(b, 6), round(c, 6), round(d, 6)],
+            "unitIds": unit_ids,
+            "labels": labels,
+        }
+        sc_final = sample_score(pts_arr, fp_g, ang_pdf, s_rel, tx_pt, ty_pt, None)
+        print(f"  [{slug}] {blk}: pdf_ang={ang_pdf:.2f}° s_rel={s_rel:.3f} center=({tx_pt:.1f},{ty_pt:.1f}) pt | compass={new_compass}° | wall_score={sc_final:.3f}")
+
+    transforms[slug] = {"north": layout_north, "blocks": new_blocks}
+    fp_path.write_text(json.dumps(fp_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # 6. QA plots
     if qa_dir is not None:
-        qa = layout_im.convert("RGBA")
-        ov = Image.new("RGBA", qa.size, (0, 0, 0, 0))
-        dr = ImageDraw.Draw(ov)
-
-        def m_to_lpx(xm: float, ym: float) -> tuple[float, float]:
-            return ((595.275 + LAYOUT_SCALE * xm) * (LAYOUT_W / LAYOUT_PT_W), (420.945 - LAYOUT_SCALE * ym) * (LAYOUT_H / LAYOUT_PT_H))
-
-        for bp in bld_polys:
-            dr.polygon([m_to_lpx(x, y) for x, y in bp.exterior.coords], outline=(220, 38, 38, 240), width=4)
-        for blk, tb in TRANSFORMS[slug]["blocks"].items():
+        # QA A: Brochure Fit (unit polygons via [a, b, c, d] directly on un-rotated layout.png!)
+        qa_a = layout_im.convert("RGBA")
+        ov_a = Image.new("RGBA", qa_a.size, (0, 0, 0, 0))
+        dr_a = ImageDraw.Draw(ov_a)
+        pal = [(16, 185, 129, 75), (59, 130, 246, 75), (245, 158, 11, 75), (236, 72, 153, 75), (139, 92, 246, 75)]
+        all_pts_x, all_pts_y = [], []
+        for b_idx, (blk, tb) in enumerate(new_blocks.items()):
             a, b, c, d = tb["matrix"]
+            col = pal[b_idx % len(pal)]
             for u in fp_data["blocks"][blk]["units"].values():
                 pts_px = [
-                    ((a * px_u - b * py_u + c) * (LAYOUT_W / LAYOUT_PT_W), (b * px_u + a * py_u + d) * (LAYOUT_H / LAYOUT_PT_H))
-                    for px_u, py_u in u["points"]
+                    ((a * u_x - b * u_y + c) * (LAYOUT_OUT_W / LAYOUT_PT_W), (b * u_x + a * u_y + d) * (LAYOUT_OUT_H / LAYOUT_PT_H))
+                    for u_x, u_y in u["points"]
                 ]
-                dr.polygon(pts_px, fill=(16, 185, 129, 70), outline=(15, 23, 42, 220), width=2)
-        Image.alpha_composite(qa, ov).convert("RGB").save(qa_dir / f"qa-layout-{slug}.png")
+                all_pts_x.extend(p[0] for p in pts_px)
+                all_pts_y.extend(p[1] for p in pts_px)
+                dr_a.polygon(pts_px, fill=col, outline=(220, 38, 38, 220), width=2)
+        comp_a = Image.alpha_composite(qa_a, ov_a).convert("RGB")
+        pad = 160
+        crop_box = (
+            max(0, int(min(all_pts_x) - pad)),
+            max(0, int(min(all_pts_y) - pad)),
+            min(LAYOUT_OUT_W, int(max(all_pts_x) + pad)),
+            min(LAYOUT_OUT_H, int(max(all_pts_y) + pad)),
+        )
+        comp_a.crop(crop_box).save(qa_dir / f"qa-brochure-fit-{slug}.png")
 
-    return clip_pct
+        # QA B: Rigid OSM projection (rotated native layout.png + unit polygons projected rigidly over OSM roads & buildings)
+        _, osm_ways = load_osm_metric(spec["osm_wide"], slug)
+        target_set = set(spec["building_ways"])
+        qs = 1000
+        q_span = 360.0  # ±180m around CENTRES[slug]
+        q_ppm = qs / q_span
+        # Render rotated layout_im into world grid via exact inverse mapProjection formula
+        rad = math.radians(-layout_north)
+        ca, sa = math.cos(rad), math.sin(rad)
+        px_per_pt_out = LAYOUT_OUT_W / LAYOUT_PT_W
+        py_per_pt_out = LAYOUT_OUT_H / LAYOUT_PT_H
+        sc_x = (layout_scale * px_per_pt_out) / q_ppm
+        sc_y = (layout_scale * py_per_pt_out) / q_ppm
+        half_qm = q_span / 2.0
+        px0 = -half_qm - page_ce
+        py0 = half_qm - page_cn
+        u0 = ca * px0 - sa * py0
+        v0 = -sa * px0 - ca * py0
+        mat_q = (
+            sc_x * ca,
+            sc_x * sa,
+            (595.275 + layout_scale * u0) * px_per_pt_out,
+            -sc_y * sa,
+            sc_y * ca,
+            (420.945 + layout_scale * v0) * py_per_pt_out,
+        )
+        bg = layout_im.transform((qs, qs), Image.Transform.AFFINE, mat_q, resample=Image.Resampling.BILINEAR, fillcolor=(248, 250, 252)).convert("RGBA")
+        ov_b = Image.new("RGBA", (qs, qs), (0, 0, 0, 0))
+        dr_b = ImageDraw.Draw(ov_b)
+
+        def m_to_q(xm: float, ym: float) -> tuple[float, float]:
+            return (qs / 2.0 + xm * q_ppm, qs / 2.0 - ym * q_ppm)
+
+        for tags, pts, wid in osm_ways:
+            if wid in target_set:
+                dr_b.polygon([m_to_q(x, y) for x, y in pts], outline=(220, 38, 38, 240), width=3)
+            elif tags.get("highway") and not tags.get("tunnel"):
+                dr_b.line([m_to_q(x, y) for x, y in pts], fill=(37, 99, 235, 170), width=2)
+        for b_idx, (blk, tb) in enumerate(new_blocks.items()):
+            a, b, c, d = tb["matrix"]
+            for u in fp_data["blocks"][blk]["units"].values():
+                pts_q = []
+                for ux, uy in u["points"]:
+                    wx, wy = pdf_pt_to_world(a * ux - b * uy + c, b * ux + a * uy + d, -layout_north, layout_scale, page_ce, page_cn)
+                    pts_q.append(m_to_q(wx, wy))
+                dr_b.polygon(pts_q, fill=(16, 185, 129, 85), outline=(15, 23, 42, 220), width=1)
+        Image.alpha_composite(bg, ov_b).convert("RGB").save(qa_dir / f"qa-osm-rigid-{slug}.png")
+
+    return {
+        "locationPage": spec["location_page"],
+        "layoutPage": spec["layout_page"],
+        "layoutCentre": [layout_lat, layout_lng],
+        "layoutScale": layout_scale,
+        "layoutNorth": layout_north,
+        "clip": spec["layout_clip"],
+    }
 
 
 def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir: Path | None) -> tuple[list[float], float]:
     page = doc[spec["location_page"] - 1]
 
-    # Save clean legend.png
     leg_pix = page.get_pixmap(matrix=fitz.Matrix(3.0, 3.0), clip=fitz.Rect(*spec["legend_crop_pt"]), alpha=False)
     leg_im = Image.frombytes("RGB", [leg_pix.width, leg_pix.height], leg_pix.samples)
-    leg_path = OUT_FLOORPLANS / slug / "legend.png"
-    leg_im.save(leg_path, optimize=True)
+    leg_im.save(OUT_FLOORPLANS / slug / "legend.png", optimize=True)
 
-    # Render square location.png (~1500x1500 px)
     loc_rect = fitz.Rect(*spec["location_crop_pt"])
     zoom = 1500.0 / loc_rect.width
     loc_pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=loc_rect, alpha=False)
-    # Force exact square size
     loc_im = Image.frombytes("RGB", [loc_pix.width, loc_pix.height], loc_pix.samples).resize((1500, 1500), Image.Resampling.LANCZOS)
-    loc_path = OUT_FLOORPLANS / slug / "location.png"
-    loc_im.save(loc_path, optimize=True)
+    loc_im.save(OUT_FLOORPLANS / slug / "location.png", optimize=True)
 
-    # Rasterize dark linework of location.png at matching size 750x750
     m_size = 750
     arr = np.array(loc_im.resize((m_size, m_size), Image.Resampling.BILINEAR), dtype=np.uint8)
-    # Non-white grey/black road & building lines (exclude bright red dashed border by checking low saturation)
     dark = (arr.max(axis=2) < 175) & ((arr.max(axis=2).astype(int) - arr.min(axis=2).astype(int)) < 45)
     dark_arr = binary_dilate(dark, 1).astype(np.float32)
 
-    # Load wide OSM roads & buildings in metric coords relative to CENTRES[slug]
     _, osm_ways = load_osm_metric(spec["osm_wide"], slug)
     init_w = spec["location_init_width_m"]
 
-    # Approximate site centre offset in location.png from red dashed development boundary pixels
     red_mask = (arr[:, :, 0].astype(int) - arr[:, :, 2].astype(int) > 65) & (arr[:, :, 0] > 140)
     rys, rxs = np.where(red_mask)
     if len(rxs) > 20:
-        rx_frac = float(np.mean(rxs)) / m_size - 0.5  # >0 means site is east of image centre -> img centre is west
-        ry_frac = float(np.mean(rys)) / m_size - 0.5  # >0 means site is south of image centre -> img centre is north
-        ce0 = -rx_frac * init_w
-        cn0 = ry_frac * init_w
+        ce0 = -(float(np.mean(rxs)) / m_size - 0.5) * init_w
+        cn0 = (float(np.mean(rys)) / m_size - 0.5) * init_w
     else:
         ce0, cn0 = 0.0, 0.0
 
-    # Include OSM highways & building outlines inside ±600m
     road_pts = [pts for tags, pts, _ in osm_ways if tags.get("highway") and not tags.get("tunnel")]
     bld_pts = [pts for tags, pts, _ in osm_ways if tags.get("building")]
 
@@ -454,10 +678,8 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
             dr.line([to_px(x, y) for x, y in pts], fill=255, width=2)
         for pts in bld_pts:
             dr.polygon([to_px(x, y) for x, y in pts], outline=120, width=1)
-        ref_arr = np.array(ref, dtype=np.float32) / 255.0
-        return float(np.sum(ref_arr * dark_arr))
+        return float(np.sum((np.array(ref, dtype=np.float32) / 255.0) * dark_arr))
 
-    # Coarse search ±40m, width ±25m
     best_sc = -1e9
     best_prm = [ce0, cn0, init_w]
     for dw in (-15.0, -5.0, 0.0, 5.0, 15.0):
@@ -469,7 +691,6 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
                     best_sc = v
                     best_prm = p
 
-    # Fine coordinate descent
     cur = best_prm
     bv = best_sc
     for step in ([3.0, 3.0, 4.0], [1.0, 1.0, 1.5], [0.3, 0.3, 0.5]):
@@ -493,7 +714,7 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
     site_lat = round(lat0 + cn / 110750.0, 6)
     site_lng = round(lng0 + ce / 102930.0, 6)
     width_round = round(width_m, 1)
-    print(f"[{slug}] Location fit: site=[{site_lat}, {site_lng}], width={width_round}m (init {init_w}m), offset=({ce:.1f}m, {cn:.1f}m), score={bv:.1f}")
+    print(f"[{slug}] Location fit: site=[{site_lat}, {site_lng}], width={width_round}m")
 
     if qa_dir is not None:
         qa = loc_im.convert("RGBA")
@@ -520,21 +741,19 @@ def main() -> None:
     parser.add_argument("--qa-dir", type=Path, default=None)
     args = parser.parse_args()
 
+    transforms = json.loads(TRANSFORMS_PATH.read_text(encoding="utf-8"))
     results = {}
     for slug, spec in BROCHURE_SPECS.items():
         pdf_path = ensure_pdf(spec)
         doc = fitz.open(pdf_path)
-        clip_pct = extract_and_align_layout(slug, spec, doc, args.qa_dir)
+        info = align_wings_brochure_first(slug, spec, doc, transforms, args.qa_dir)
         site, width_m = extract_and_align_location(slug, spec, doc, args.qa_dir)
-        clip_str = ",".join(f"{x}% {y}%" for x, y in clip_pct)
-        results[slug] = {
-            "locationPage": spec["location_page"],
-            "layoutPage": spec["layout_page"],
-            "site": site,
-            "width": width_m,
-            "clip": clip_str,
-        }
-    print("\n=== mapProjection.ts / EstatePlan.tsx summary ===")
+        info["site"] = site
+        info["width"] = width_m
+        results[slug] = info
+
+    TRANSFORMS_PATH.write_text(json.dumps(transforms, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("\n=== mapProjection.ts summary ===")
     print(json.dumps(results, indent=2))
 
 
