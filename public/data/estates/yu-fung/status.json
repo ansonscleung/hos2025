@@ -2,15 +2,15 @@
   "slug": "yu-fung",
   "estate": "裕豐苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月17日 19:59",
-  "lastUpdatedIso": "2026-12-17T19:59:00+08:00",
-  "fetchedAtIso": "2026-12-17T20:37:28+08:00",
+  "lastUpdatedText": "2026年12月18日 14:54",
+  "lastUpdatedIso": "2026-12-18T14:54:00+08:00",
+  "fetchedAtIso": "2026-12-18T15:16:53+08:00",
   "totalUnits": 1878,
-  "totalSelected": 17,
-  "totalAvailable": 15,
+  "totalSelected": 32,
+  "totalAvailable": 0,
   "totalSold": 1846,
   "quotas": {
-    "一人申請者": 15
+    "一人申請者": 3
   },
   "blocks": {
     "A": {
@@ -19,7 +19,7 @@
       "sold": 155,
       "total": 155,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-a-text.pdf",
-      "lastUpdatedIso": "2026-12-17T19:59:00+08:00"
+      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
     },
     "B": {
       "selected": 3,
@@ -27,23 +27,23 @@
       "sold": 581,
       "total": 584,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-b-text.pdf",
-      "lastUpdatedIso": "2026-12-17T19:59:00+08:00"
+      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
     },
     "C": {
-      "selected": 6,
-      "available": 3,
+      "selected": 9,
+      "available": 0,
       "sold": 631,
       "total": 640,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-c-text.pdf",
-      "lastUpdatedIso": "2026-12-17T19:59:00+08:00"
+      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
     },
     "D": {
-      "selected": 8,
-      "available": 12,
+      "selected": 20,
+      "available": 0,
       "sold": 479,
       "total": 499,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-d-text.pdf",
-      "lastUpdatedIso": "2026-12-17T19:59:00+08:00"
+      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
     }
   },
   "units": {
@@ -1141,7 +1141,7 @@
     "C-28-9": "sold",
     "C-29-1": "sold",
     "C-29-10": "sold",
-    "C-29-11": "available",
+    "C-29-11": "selected",
     "C-29-12": "sold",
     "C-29-14": "sold",
     "C-29-15": "sold",
@@ -1264,7 +1264,7 @@
     "C-35-9": "sold",
     "C-36-1": "sold",
     "C-36-10": "sold",
-    "C-36-11": "available",
+    "C-36-11": "selected",
     "C-36-12": "sold",
     "C-36-13": "sold",
     "C-36-14": "sold",
@@ -1332,7 +1332,7 @@
     "C-4-17": "sold",
     "C-4-18": "sold",
     "C-4-19": "sold",
-    "C-4-2": "available",
+    "C-4-2": "selected",
     "C-4-3": "sold",
     "C-4-4": "sold",
     "C-4-6": "sold",
@@ -1497,7 +1497,7 @@
     "D-13-7": "sold",
     "D-13-8": "sold",
     "D-13-9": "sold",
-    "D-14-1": "available",
+    "D-14-1": "selected",
     "D-14-10": "sold",
     "D-14-11": "sold",
     "D-14-12": "sold",
@@ -1542,8 +1542,8 @@
     "D-16-16": "sold",
     "D-16-17": "sold",
     "D-16-18": "sold",
-    "D-16-19": "available",
-    "D-16-2": "available",
+    "D-16-19": "selected",
+    "D-16-2": "selected",
     "D-16-3": "sold",
     "D-16-4": "sold",
     "D-16-5": "sold",
@@ -1572,7 +1572,7 @@
     "D-17-9": "sold",
     "D-18-1": "sold",
     "D-18-11": "sold",
-    "D-18-12": "available",
+    "D-18-12": "selected",
     "D-18-13": "sold",
     "D-18-14": "sold",
     "D-18-15": "sold",
@@ -1609,8 +1609,8 @@
     "D-2-10": "sold",
     "D-2-11": "selected",
     "D-2-12": "selected",
-    "D-2-13": "available",
-    "D-2-14": "available",
+    "D-2-13": "selected",
+    "D-2-14": "selected",
     "D-2-15": "sold",
     "D-2-16": "sold",
     "D-2-17": "sold",
@@ -1624,7 +1624,7 @@
     "D-2-7": "sold",
     "D-2-8": "sold",
     "D-2-9": "sold",
-    "D-20-1": "available",
+    "D-20-1": "selected",
     "D-20-10": "sold",
     "D-20-11": "sold",
     "D-20-12": "sold",
@@ -1782,7 +1782,7 @@
     "D-28-7": "sold",
     "D-28-8": "sold",
     "D-28-9": "sold",
-    "D-29-1": "available",
+    "D-29-1": "selected",
     "D-29-10": "sold",
     "D-29-11": "sold",
     "D-29-12": "sold",
@@ -1805,7 +1805,7 @@
     "D-3-10": "sold",
     "D-3-11": "sold",
     "D-3-12": "sold",
-    "D-3-13": "available",
+    "D-3-13": "selected",
     "D-3-14": "sold",
     "D-3-15": "sold",
     "D-3-17": "sold",
@@ -1838,7 +1838,7 @@
     "D-5-1": "sold",
     "D-5-10": "sold",
     "D-5-11": "sold",
-    "D-5-12": "available",
+    "D-5-12": "selected",
     "D-5-13": "sold",
     "D-5-14": "sold",
     "D-5-15": "sold",
@@ -1853,7 +1853,7 @@
     "D-5-7": "sold",
     "D-5-8": "sold",
     "D-5-9": "sold",
-    "D-6-1": "available",
+    "D-6-1": "selected",
     "D-6-10": "sold",
     "D-6-11": "sold",
     "D-6-12": "sold",
@@ -1906,7 +1906,7 @@
     "D-8-7": "sold",
     "D-8-8": "sold",
     "D-8-9": "sold",
-    "D-9-1": "available",
+    "D-9-1": "selected",
     "D-9-10": "sold",
     "D-9-11": "sold",
     "D-9-12": "sold",
@@ -3081,6 +3081,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-13-12": [
@@ -3171,6 +3175,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-19-11": [
@@ -3927,6 +3935,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "C-30-11": [
@@ -4003,6 +4015,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-16-2": [
@@ -4013,6 +4029,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-17-1": [
@@ -4083,6 +4103,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-21-1": [
@@ -4159,6 +4183,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-3-14": [
@@ -4481,6 +4509,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-14-19": [
@@ -4537,6 +4569,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-2-15": [
@@ -4557,6 +4593,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-29-2": [
@@ -4617,6 +4657,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-5-2": [
@@ -4637,6 +4681,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-6-2": [
@@ -4697,6 +4745,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "D-9-19": [
@@ -4843,6 +4895,18 @@
       {
         "status": "sold",
         "asOf": "2026-12-17T19:59:00+08:00"
+      }
+    ],
+    "C-4-2": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
+      }
+    ],
+    "D-2-13": [
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ]
   }

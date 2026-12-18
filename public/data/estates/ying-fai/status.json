@@ -2,32 +2,32 @@
   "slug": "ying-fai",
   "estate": "影輝苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月17日 19:59",
-  "lastUpdatedIso": "2026-12-17T19:59:00+08:00",
-  "fetchedAtIso": "2026-12-17T20:36:51+08:00",
+  "lastUpdatedText": "2026年12月18日 14:54",
+  "lastUpdatedIso": "2026-12-18T14:54:00+08:00",
+  "fetchedAtIso": "2026-12-18T15:16:22+08:00",
   "totalUnits": 1408,
-  "totalSelected": 6,
-  "totalAvailable": 6,
+  "totalSelected": 12,
+  "totalAvailable": 0,
   "totalSold": 1396,
   "quotas": {
-    "一人申請者": 6
+    "一人申請者": 2
   },
   "blocks": {
     "A": {
-      "selected": 3,
-      "available": 2,
+      "selected": 5,
+      "available": 0,
       "sold": 716,
       "total": 721,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-a-text.pdf",
-      "lastUpdatedIso": "2026-12-17T19:59:00+08:00"
+      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
     },
     "B": {
-      "selected": 3,
-      "available": 4,
+      "selected": 7,
+      "available": 0,
       "sold": 680,
       "total": 687,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-b-text.pdf",
-      "lastUpdatedIso": "2026-12-17T19:59:00+08:00"
+      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
     }
   },
   "units": {
@@ -344,7 +344,7 @@
     "A-25-14": "sold",
     "A-25-16": "sold",
     "A-25-17": "sold",
-    "A-25-18": "available",
+    "A-25-18": "selected",
     "A-25-19": "sold",
     "A-25-2": "sold",
     "A-25-20": "sold",
@@ -641,7 +641,7 @@
     "A-4-12": "sold",
     "A-4-13": "sold",
     "A-4-14": "sold",
-    "A-4-15": "available",
+    "A-4-15": "selected",
     "A-4-17": "sold",
     "A-4-19": "sold",
     "A-4-2": "sold",
@@ -780,7 +780,7 @@
     "B-11-14": "sold",
     "B-11-15": "sold",
     "B-11-16": "sold",
-    "B-11-17": "available",
+    "B-11-17": "selected",
     "B-11-18": "sold",
     "B-11-19": "sold",
     "B-11-2": "sold",
@@ -1360,7 +1360,7 @@
     "B-5-22": "sold",
     "B-5-3": "sold",
     "B-5-4": "sold",
-    "B-5-7": "available",
+    "B-5-7": "selected",
     "B-5-8": "sold",
     "B-5-9": "sold",
     "B-6-1": "sold",
@@ -1388,7 +1388,7 @@
     "B-7-17": "sold",
     "B-7-18": "sold",
     "B-7-19": "sold",
-    "B-7-2": "available",
+    "B-7-2": "selected",
     "B-7-20": "sold",
     "B-7-21": "sold",
     "B-7-22": "sold",
@@ -1428,7 +1428,7 @@
     "B-9-17": "sold",
     "B-9-18": "sold",
     "B-9-19": "sold",
-    "B-9-2": "available",
+    "B-9-2": "selected",
     "B-9-20": "sold",
     "B-9-21": "sold",
     "B-9-22": "sold",
@@ -2535,6 +2535,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "A-26-18": [
@@ -2685,6 +2689,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "B-11-2": [
@@ -2995,6 +3003,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "B-6-19": [
@@ -3033,6 +3045,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "B-9-20": [
@@ -3105,6 +3121,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "A-4-17": [
@@ -3315,6 +3335,10 @@
       {
         "status": "available",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "selected",
+        "asOf": "2026-12-18T14:54:00+08:00"
       }
     ],
     "B-9-17": [
