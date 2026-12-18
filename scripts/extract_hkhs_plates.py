@@ -217,14 +217,21 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
     loc_im.save(OUT_FLOORPLANS / slug / "location.png", optimize=True)
 
     m_size = 750
-    arr = np.array(loc_im.resize((m_size, m_size), Image.Resampling.BILINEAR), dtype=np.uint8)
-    dark = (arr.max(axis=2) < 175) & ((arr.max(axis=2).astype(int) - arr.min(axis=2).astype(int)) < 45)
-    dark_arr = binary_dilate(dark, 1).astype(np.float32)
+    arr = np.array(loc_im.resize((m_size, m_size), Image.Resampling.BILINEAR), dtype=np.float32)
+    g = arr.mean(axis=2)
+    gx = np.abs(np.diff(g, axis=1, prepend=g[:, :1]))
+    gy = np.abs(np.diff(g, axis=0, prepend=g[:1, :]))
+    red_mask = (arr[:, :, 0] - arr[:, :, 2] > 50.0) & (arr[:, :, 0] > 140.0)
+    edge = ((gx + gy) > 10.0) & (~binary_dilate(red_mask, 2))
+    e1 = binary_dilate(edge, 1)
+    e3 = binary_dilate(e1, 2)
+    edge_score = (1.0 * edge + 0.5 * e1 + 0.15 * e3).astype(np.float32)
+    white_score = (arr.min(axis=2) > 244.0).astype(np.float32)
 
     _, osm_ways = load_osm_metric(spec["osm_wide"], slug)
     init_w = spec["location_init_width_m"]
+    site_ways = set(spec["building_ways"])
 
-    red_mask = (arr[:, :, 0].astype(int) - arr[:, :, 2].astype(int) > 65) & (arr[:, :, 0] > 140)
     rys, rxs = np.where(red_mask)
     if len(rxs) > 20:
         ce0 = -(float(np.mean(rxs)) / m_size - 0.5) * init_w
@@ -232,29 +239,56 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
     else:
         ce0, cn0 = 0.0, 0.0
 
-    road_pts = [pts for tags, pts, _ in osm_ways if tags.get("highway") and not tags.get("tunnel")]
-    bld_pts = [pts for tags, pts, _ in osm_ways if tags.get("building")]
+    major_highways = {"primary", "secondary", "tertiary", "residential", "unclassified", "trunk"}
+    bld_pts = [
+        pts for tags, pts, wid in osm_ways
+        if tags.get("building") and wid not in site_ways and abs(pts[0][0]) < 500 and abs(pts[0][1]) < 500
+    ]
+    road_pts = [
+        pts for tags, pts, _ in osm_ways
+        if tags.get("highway") in major_highways and not tags.get("tunnel") and abs(pts[0][0]) < 500 and abs(pts[0][1]) < 500
+    ]
+
+    b_samp: list[tuple[float, float]] = []
+    for pts in bld_pts:
+        for i in range(len(pts) - 1):
+            x0, y0 = pts[i]
+            x1, y1 = pts[i + 1]
+            steps = max(1, int(math.hypot(x1 - x0, y1 - y0) / 3.0))
+            for k in range(steps):
+                t = k / steps
+                b_samp.append((x0 + t * (x1 - x0), y0 + t * (y1 - y0)))
+    b_arr = np.array(b_samp, dtype=np.float64)
+
+    r_samp: list[tuple[float, float]] = []
+    for pts in road_pts:
+        for i in range(len(pts) - 1):
+            x0, y0 = pts[i]
+            x1, y1 = pts[i + 1]
+            steps = max(1, int(math.hypot(x1 - x0, y1 - y0) / 4.0))
+            for k in range(steps):
+                t = k / steps
+                r_samp.append((x0 + t * (x1 - x0), y0 + t * (y1 - y0)))
+    r_arr = np.array(r_samp, dtype=np.float64)
 
     def eval_loc(ce: float, cn: float, width_m: float) -> float:
-        ref = Image.new("L", (m_size, m_size), 0)
-        dr = ImageDraw.Draw(ref)
         sc = m_size / width_m
-
-        def to_px(xm: float, ym: float) -> tuple[float, float]:
-            return (m_size / 2.0 + (xm - ce) * sc, m_size / 2.0 - (ym - cn) * sc)
-
-        for pts in road_pts:
-            dr.line([to_px(x, y) for x, y in pts], fill=255, width=2)
-        for pts in bld_pts:
-            dr.polygon([to_px(x, y) for x, y in pts], outline=120, width=1)
-        return float(np.sum((np.array(ref, dtype=np.float32) / 255.0) * dark_arr))
+        bx = np.rint(m_size / 2.0 + (b_arr[:, 0] - ce) * sc).astype(np.int32)
+        by = np.rint(m_size / 2.0 - (b_arr[:, 1] - cn) * sc).astype(np.int32)
+        vb = (bx >= 0) & (bx < m_size) & (by >= 0) & (by < m_size)
+        b_sc = float(edge_score[by[vb], bx[vb]].mean()) if vb.any() else 0.0
+        rx = np.rint(m_size / 2.0 + (r_arr[:, 0] - ce) * sc).astype(np.int32)
+        ry = np.rint(m_size / 2.0 - (r_arr[:, 1] - cn) * sc).astype(np.int32)
+        vr = (rx >= 0) & (rx < m_size) & (ry >= 0) & (ry < m_size)
+        r_sc = float(white_score[ry[vr], rx[vr]].mean()) if vr.any() else 0.0
+        return b_sc + 0.25 * r_sc
 
     best_sc = -1e9
     best_prm = [ce0, cn0, init_w]
-    for dw in (-15.0, -5.0, 0.0, 5.0, 15.0):
-        for de in range(-36, 37, 6):
-            for dn in range(-36, 37, 6):
-                p = [ce0 + de, cn0 + dn, init_w + dw]
+    for dw in np.arange(-16.0, 17.0, 4.0):
+        for de in range(-36, 37, 4):
+            for dn in range(-36, 37, 4):
+                p = [ce0 + de, cn0 + dn, init_w + float(dw)]
                 v = eval_loc(*p)
                 if v > best_sc:
                     best_sc = v
@@ -262,7 +296,7 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
 
     cur = best_prm
     bv = best_sc
-    for step in ([3.0, 3.0, 4.0], [1.0, 1.0, 1.5], [0.3, 0.3, 0.5]):
+    for step in ([2.0, 2.0, 3.0], [0.6, 0.6, 1.0], [0.2, 0.2, 0.3]):
         improved = True
         while improved:
             improved = False
@@ -270,10 +304,10 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
                 for sgn in (-1.0, 1.0):
                     cand = cur.copy()
                     cand[i] += sgn * step[i]
-                    if i == 2 and not (init_w * 0.90 <= cand[2] <= init_w * 1.10):
+                    if i == 2 and not (init_w * 0.95 <= cand[2] <= init_w * 1.05):
                         continue
                     v = eval_loc(*cand)
-                    if v > bv + 1e-3:
+                    if v > bv + 1e-5:
                         bv = v
                         cur = cand
                         improved = True
@@ -283,24 +317,25 @@ def extract_and_align_location(slug: str, spec: dict, doc: fitz.Document, qa_dir
     site_lat = round(lat0 + cn / 110750.0, 6)
     site_lng = round(lng0 + ce / 102930.0, 6)
     width_round = round(width_m, 1)
-    print(f"[{slug}] Location fit: site=[{site_lat}, {site_lng}], width={width_round}m")
+    print(f"[{slug}] Location fit: site=[{site_lat}, {site_lng}], width={width_round}m (bar {init_w}m), score={bv:.3f}")
 
     if qa_dir is not None:
         qa = loc_im.convert("RGBA")
         ov = Image.new("RGBA", qa.size, (0, 0, 0, 0))
         dr = ImageDraw.Draw(ov)
         sc = loc_im.width / width_round
-        target_set = set(spec["building_ways"])
 
         def to_lpx(xm: float, ym: float) -> tuple[float, float]:
             return (loc_im.width / 2.0 + (xm - ce) * sc, loc_im.height / 2.0 - (ym - cn) * sc)
 
         for pts in road_pts:
-            dr.line([to_lpx(x, y) for x, y in pts], fill=(37, 99, 235, 190), width=2)
+            dr.line([to_lpx(x, y) for x, y in pts], fill=(37, 99, 235, 220), width=3)
+        for pts in bld_pts:
+            dr.polygon([to_lpx(x, y) for x, y in pts], outline=(16, 185, 129, 230), width=2)
         for tags, pts, wid in osm_ways:
-            if wid in target_set:
-                dr.polygon([to_lpx(x, y) for x, y in pts], fill=(16, 185, 129, 100), outline=(220, 38, 38, 255), width=3)
-        Image.alpha_composite(qa, ov).convert("RGB").save(qa_dir / f"qa-location-{slug}.png")
+            if wid in site_ways:
+                dr.polygon([to_lpx(x, y) for x, y in pts], outline=(220, 38, 38, 255), width=3)
+        Image.alpha_composite(qa, ov).convert("RGB").crop((250, 250, 1250, 1250)).save(qa_dir / f"qa-location-{slug}.png")
 
     return [site_lat, site_lng], width_round
 
@@ -333,10 +368,11 @@ def fit_global_layout_by_red_boundary(
         dtype=np.float32,
     ) / 255.0
     ref_bin = ref_red > 0.2
-    ref_red_soft = np.array(
-        Image.fromarray((binary_dilate(ref_bin, 4).astype(np.uint8) * 120 + ref_bin.astype(np.uint8) * 135), mode="L"),
-        dtype=np.float32,
-    ) / 255.0
+    ref_red_soft = (
+        1.0 * ref_bin.astype(np.float32)
+        + 0.5 * binary_dilate(ref_bin, 2).astype(np.float32)
+        + 0.15 * binary_dilate(ref_bin, 4).astype(np.float32)
+    )
 
     # Render Layout Plan vector red boundary strokes (excluding bottom legend symbol)
     lay_red_im = Image.new("L", (2382, 1684), 0)
@@ -383,7 +419,7 @@ def fit_global_layout_by_red_boundary(
 
     best = (-1e9, [init_ang, init_ppm, ce0, cn0])
     for da in np.arange(-4.0, 4.1, 0.8):
-        for ds in (0.98, 1.0, 1.02):
+        for ds in (0.99, 1.0, 1.01):
             for de in range(-12, 13, 3):
                 for dn in range(-12, 13, 3):
                     p = [init_ang + float(da), init_ppm * ds, ce0 + de, cn0 + dn]
@@ -401,7 +437,7 @@ def fit_global_layout_by_red_boundary(
                 for sgn in (-1.0, 1.0):
                     c = cur.copy()
                     c[i] += sgn * sv[i]
-                    if i == 1 and not (init_ppm * 0.95 <= c[1] <= init_ppm * 1.05):
+                    if i == 1 and not (init_ppm * 0.985 <= c[1] <= init_ppm * 1.015):
                         continue
                     v = ev(*c)
                     if v > bv + 1e-4:

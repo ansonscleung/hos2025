@@ -6,7 +6,7 @@
       "image": "floorplans/hemma-sky/129.webp",
       "width": 1856,
       "height": 955,
-      "compassAngle": 17.7,
+      "compassAngle": 19.7,
       "units": {
         "1": {
           "points": [
@@ -288,13 +288,13 @@
             317
           ],
           "positionDir": "東北",
-          "windowDir": "北 約342°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             1420,
             198
           ],
-          "windowBearing": 342.3,
-          "orientation": "窗向北 約342° · 大廈東北面",
+          "windowBearing": 340.3,
+          "orientation": "窗向北 約340° · 大廈東北面",
           "viewNote": ""
         },
         "2": {
@@ -721,13 +721,13 @@
             642
           ],
           "positionDir": "東",
-          "windowDir": "南 約162°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             1528,
             778
           ],
-          "windowBearing": 162.3,
-          "orientation": "窗向南 約162° · 大廈東面",
+          "windowBearing": 160.3,
+          "orientation": "窗向南 約160° · 大廈東面",
           "viewNote": ""
         },
         "3": {
@@ -922,13 +922,13 @@
             317
           ],
           "positionDir": "東北",
-          "windowDir": "北 約342°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             1300,
             197
           ],
-          "windowBearing": 342.3,
-          "orientation": "窗向北 約342° · 大廈東北面",
+          "windowBearing": 340.3,
+          "orientation": "窗向北 約340° · 大廈東北面",
           "viewNote": ""
         },
         "4": {
@@ -1243,13 +1243,13 @@
             642
           ],
           "positionDir": "東",
-          "windowDir": "南 約162°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             1203,
             784
           ],
-          "windowBearing": 162.3,
-          "orientation": "窗向南 約162° · 大廈東面",
+          "windowBearing": 160.3,
+          "orientation": "窗向南 約160° · 大廈東面",
           "viewNote": ""
         },
         "5": {
@@ -1548,13 +1548,13 @@
             316
           ],
           "positionDir": "北",
-          "windowDir": "北 約342°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             1011,
             188
           ],
-          "windowBearing": 342.3,
-          "orientation": "窗向北 約342° · 大廈北面",
+          "windowBearing": 340.3,
+          "orientation": "窗向北 約340° · 大廈北面",
           "viewNote": ""
         },
         "6": {
@@ -1785,13 +1785,13 @@
             634
           ],
           "positionDir": "南",
-          "windowDir": "南 約162°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             791,
             784
           ],
-          "windowBearing": 162.3,
-          "orientation": "窗向南 約162° · 大廈南面",
+          "windowBearing": 160.3,
+          "orientation": "窗向南 約160° · 大廈南面",
           "viewNote": ""
         },
         "7": {
@@ -2006,13 +2006,13 @@
             312
           ],
           "positionDir": "西北",
-          "windowDir": "北 約342°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             783,
             188
           ],
-          "windowBearing": 342.3,
-          "orientation": "窗向北 約342° · 大廈西北面",
+          "windowBearing": 340.3,
+          "orientation": "窗向北 約340° · 大廈西北面",
           "viewNote": ""
         },
         "8": {
@@ -2235,13 +2235,13 @@
             626
           ],
           "positionDir": "西南",
-          "windowDir": "南 約162°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             603,
             780
           ],
-          "windowBearing": 162.3,
-          "orientation": "窗向南 約162° · 大廈西南面",
+          "windowBearing": 160.3,
+          "orientation": "窗向南 約160° · 大廈西南面",
           "viewNote": ""
         },
         "10": {
@@ -2544,13 +2544,13 @@
             317
           ],
           "positionDir": "西",
-          "windowDir": "北 約342°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             605,
             190
           ],
-          "windowBearing": 342.3,
-          "orientation": "窗向北 約342° · 大廈西面",
+          "windowBearing": 340.3,
+          "orientation": "窗向北 約340° · 大廈西面",
           "viewNote": ""
         },
         "11": {
@@ -2837,13 +2837,13 @@
             621
           ],
           "positionDir": "西南",
-          "windowDir": "南 約162°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             330,
             780
           ],
-          "windowBearing": 162.3,
-          "orientation": "窗向南 約162° · 大廈西南面",
+          "windowBearing": 160.3,
+          "orientation": "窗向南 約160° · 大廈西南面",
           "viewNote": ""
         },
         "12": {
@@ -3058,13 +3058,13 @@
             317
           ],
           "positionDir": "西",
-          "windowDir": "北 約342°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             328,
             188
           ],
-          "windowBearing": 342.3,
-          "orientation": "窗向北 約342° · 大廈西面",
+          "windowBearing": 340.3,
+          "orientation": "窗向北 約340° · 大廈西面",
           "viewNote": ""
         }
       },
@@ -3078,7 +3078,7 @@
           "removedUnits": [],
           "width": 1856,
           "height": 955,
-          "compassAngle": 17.7,
+          "compassAngle": 19.7,
           "units": {
             "1": {
               "points": [
@@ -3368,13 +3368,13 @@
                 317
               ],
               "positionDir": "東北",
-              "windowDir": "北 約342°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 1420,
                 198
               ],
-              "windowBearing": 342.3,
-              "orientation": "窗向北 約342° · 大廈東北面",
+              "windowBearing": 340.3,
+              "orientation": "窗向北 約340° · 大廈東北面",
               "viewNote": ""
             },
             "2": {
@@ -3745,13 +3745,13 @@
                 642
               ],
               "positionDir": "東",
-              "windowDir": "南 約162°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 1528,
                 778
               ],
-              "windowBearing": 162.3,
-              "orientation": "窗向南 約162° · 大廈東面",
+              "windowBearing": 160.3,
+              "orientation": "窗向南 約160° · 大廈東面",
               "viewNote": ""
             },
             "3": {
@@ -3950,13 +3950,13 @@
                 317
               ],
               "positionDir": "東北",
-              "windowDir": "北 約342°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 1300,
                 197
               ],
-              "windowBearing": 342.3,
-              "orientation": "窗向北 約342° · 大廈東北面",
+              "windowBearing": 340.3,
+              "orientation": "窗向北 約340° · 大廈東北面",
               "viewNote": ""
             },
             "4": {
@@ -4283,13 +4283,13 @@
                 642
               ],
               "positionDir": "東",
-              "windowDir": "南 約162°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 1203,
                 782
               ],
-              "windowBearing": 162.3,
-              "orientation": "窗向南 約162° · 大廈東面",
+              "windowBearing": 160.3,
+              "orientation": "窗向南 約160° · 大廈東面",
               "viewNote": ""
             },
             "5": {
@@ -4548,13 +4548,13 @@
                 316
               ],
               "positionDir": "北",
-              "windowDir": "北 約342°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 1011,
                 188
               ],
-              "windowBearing": 342.3,
-              "orientation": "窗向北 約342° · 大廈北面",
+              "windowBearing": 340.3,
+              "orientation": "窗向北 約340° · 大廈北面",
               "viewNote": ""
             },
             "6": {
@@ -4773,13 +4773,13 @@
                 634
               ],
               "positionDir": "南",
-              "windowDir": "南 約162°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 791,
                 784
               ],
-              "windowBearing": 162.3,
-              "orientation": "窗向南 約162° · 大廈南面",
+              "windowBearing": 160.3,
+              "orientation": "窗向南 約160° · 大廈南面",
               "viewNote": ""
             },
             "7": {
@@ -4994,13 +4994,13 @@
                 312
               ],
               "positionDir": "西北",
-              "windowDir": "北 約342°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 783,
                 188
               ],
-              "windowBearing": 342.3,
-              "orientation": "窗向北 約342° · 大廈西北面",
+              "windowBearing": 340.3,
+              "orientation": "窗向北 約340° · 大廈西北面",
               "viewNote": ""
             },
             "8": {
@@ -5227,13 +5227,13 @@
                 626
               ],
               "positionDir": "西南",
-              "windowDir": "南 約162°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 603,
                 780
               ],
-              "windowBearing": 162.3,
-              "orientation": "窗向南 約162° · 大廈西南面",
+              "windowBearing": 160.3,
+              "orientation": "窗向南 約160° · 大廈西南面",
               "viewNote": ""
             },
             "10": {
@@ -5472,13 +5472,13 @@
                 317
               ],
               "positionDir": "西",
-              "windowDir": "北 約342°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 605,
                 190
               ],
-              "windowBearing": 342.3,
-              "orientation": "窗向北 約342° · 大廈西面",
+              "windowBearing": 340.3,
+              "orientation": "窗向北 約340° · 大廈西面",
               "viewNote": ""
             },
             "11": {
@@ -5757,13 +5757,13 @@
                 621
               ],
               "positionDir": "西南",
-              "windowDir": "南 約162°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 330,
                 780
               ],
-              "windowBearing": 162.3,
-              "orientation": "窗向南 約162° · 大廈西南面",
+              "windowBearing": 160.3,
+              "orientation": "窗向南 約160° · 大廈西南面",
               "viewNote": ""
             },
             "12": {
@@ -5966,13 +5966,13 @@
                 317
               ],
               "positionDir": "西",
-              "windowDir": "北 約342°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 328,
                 188
               ],
-              "windowBearing": 342.3,
-              "orientation": "窗向北 約342° · 大廈西面",
+              "windowBearing": 340.3,
+              "orientation": "窗向北 約340° · 大廈西面",
               "viewNote": ""
             }
           }
@@ -5983,7 +5983,7 @@
       "image": "floorplans/hemma-sky/133.webp",
       "width": 1569,
       "height": 1536,
-      "compassAngle": 22.0,
+      "compassAngle": 19.9,
       "units": {
         "1": {
           "points": [
@@ -6333,13 +6333,13 @@
             312
           ],
           "positionDir": "西北",
-          "windowDir": "東北 約44°",
+          "windowDir": "東北 約46°",
           "windowPoint": [
             740,
             264
           ],
-          "windowBearing": 44.0,
-          "orientation": "窗向東北 約44° · 大廈西北面",
+          "windowBearing": 46.1,
+          "orientation": "窗向東北 約46° · 大廈西北面",
           "viewNote": ""
         },
         "2": {
@@ -6690,13 +6690,13 @@
             459
           ],
           "positionDir": "西",
-          "windowDir": "西南 約224°",
+          "windowDir": "西南 約226°",
           "windowPoint": [
             214,
             510
           ],
-          "windowBearing": 224.0,
-          "orientation": "窗向西南 約224° · 大廈西面",
+          "windowBearing": 226.1,
+          "orientation": "窗向西南 約226° · 大廈西面",
           "viewNote": ""
         },
         "3": {
@@ -6995,13 +6995,13 @@
             475
           ],
           "positionDir": "西北",
-          "windowDir": "東北 約44°",
+          "windowDir": "東北 約46°",
           "windowPoint": [
             816,
             427
           ],
-          "windowBearing": 44.0,
-          "orientation": "窗向東北 約44° · 大廈西北面",
+          "windowBearing": 46.1,
+          "orientation": "窗向東北 約46° · 大廈西北面",
           "viewNote": ""
         },
         "4": {
@@ -7352,13 +7352,13 @@
             637
           ],
           "positionDir": "西",
-          "windowDir": "西南 約224°",
+          "windowDir": "西南 約226°",
           "windowPoint": [
             299,
             687
           ],
-          "windowBearing": 224.0,
-          "orientation": "窗向西南 約224° · 大廈西面",
+          "windowBearing": 226.1,
+          "orientation": "窗向西南 約226° · 大廈西面",
           "viewNote": ""
         },
         "5": {
@@ -7657,13 +7657,13 @@
             720
           ],
           "positionDir": "北",
-          "windowDir": "東北 約44°",
+          "windowDir": "東北 約46°",
           "windowPoint": [
             930,
             673
           ],
-          "windowBearing": 44.0,
-          "orientation": "窗向東北 約44° · 大廈北面",
+          "windowBearing": 46.1,
+          "orientation": "窗向東北 約46° · 大廈北面",
           "viewNote": ""
         },
         "6": {
@@ -7950,13 +7950,13 @@
             869
           ],
           "positionDir": "西南",
-          "windowDir": "西南 約224°",
+          "windowDir": "西南 約226°",
           "windowPoint": [
             406,
             922
           ],
-          "windowBearing": 224.0,
-          "orientation": "窗向西南 約224° · 大廈西南面",
+          "windowBearing": 226.1,
+          "orientation": "窗向西南 約226° · 大廈西南面",
           "viewNote": ""
         },
         "7": {
@@ -8251,13 +8251,13 @@
             1160
           ],
           "positionDir": "南",
-          "windowDir": "西南 約224°",
+          "windowDir": "西南 約226°",
           "windowPoint": [
             545,
             1215
           ],
-          "windowBearing": 224.0,
-          "orientation": "窗向西南 約224° · 大廈南面",
+          "windowBearing": 226.1,
+          "orientation": "窗向西南 約226° · 大廈南面",
           "viewNote": ""
         },
         "8": {
@@ -8436,13 +8436,13 @@
             1229
           ],
           "positionDir": "東南",
-          "windowDir": "南 約158°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             809,
             1352
           ],
-          "windowBearing": 158.0,
-          "orientation": "窗向南 約158° · 大廈東南面",
+          "windowBearing": 160.1,
+          "orientation": "窗向南 約160° · 大廈東南面",
           "viewNote": ""
         },
         "10": {
@@ -8637,13 +8637,13 @@
             912
           ],
           "positionDir": "東",
-          "windowDir": "北 約338°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             1002,
             784
           ],
-          "windowBearing": 338.0,
-          "orientation": "窗向北 約338° · 大廈東面",
+          "windowBearing": 340.1,
+          "orientation": "窗向北 約340° · 大廈東面",
           "viewNote": ""
         },
         "11": {
@@ -8866,13 +8866,13 @@
             1212
           ],
           "positionDir": "東南",
-          "windowDir": "南 約158°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             975,
             1352
           ],
-          "windowBearing": 158.0,
-          "orientation": "窗向南 約158° · 大廈東南面",
+          "windowBearing": 160.1,
+          "orientation": "窗向南 約160° · 大廈東南面",
           "viewNote": ""
         },
         "12": {
@@ -9179,13 +9179,13 @@
             897
           ],
           "positionDir": "東",
-          "windowDir": "北 約338°",
+          "windowDir": "北 約340°",
           "windowPoint": [
             1225,
             760
           ],
-          "windowBearing": 338.0,
-          "orientation": "窗向北 約338° · 大廈東面",
+          "windowBearing": 340.1,
+          "orientation": "窗向北 約340° · 大廈東面",
           "viewNote": ""
         },
         "13": {
@@ -9412,13 +9412,13 @@
             1214
           ],
           "positionDir": "東",
-          "windowDir": "南 約158°",
+          "windowDir": "南 約160°",
           "windowPoint": [
             1240,
             1352
           ],
-          "windowBearing": 158.0,
-          "orientation": "窗向南 約158° · 大廈東面",
+          "windowBearing": 160.1,
+          "orientation": "窗向南 約160° · 大廈東面",
           "viewNote": ""
         }
       },
@@ -9432,7 +9432,7 @@
           "removedUnits": [],
           "width": 1569,
           "height": 1536,
-          "compassAngle": 22.0,
+          "compassAngle": 19.9,
           "units": {
             "1": {
               "points": [
@@ -9802,13 +9802,13 @@
                 312
               ],
               "positionDir": "西北",
-              "windowDir": "東北 約44°",
+              "windowDir": "東北 約46°",
               "windowPoint": [
                 738,
                 265
               ],
-              "windowBearing": 44.0,
-              "orientation": "窗向東北 約44° · 大廈西北面",
+              "windowBearing": 46.1,
+              "orientation": "窗向東北 約46° · 大廈西北面",
               "viewNote": ""
             },
             "2": {
@@ -10139,13 +10139,13 @@
                 459
               ],
               "positionDir": "西",
-              "windowDir": "西南 約224°",
+              "windowDir": "西南 約226°",
               "windowPoint": [
                 214,
                 510
               ],
-              "windowBearing": 224.0,
-              "orientation": "窗向西南 約224° · 大廈西面",
+              "windowBearing": 226.1,
+              "orientation": "窗向西南 約226° · 大廈西面",
               "viewNote": ""
             },
             "3": {
@@ -10472,13 +10472,13 @@
                 475
               ],
               "positionDir": "西北",
-              "windowDir": "東北 約44°",
+              "windowDir": "東北 約46°",
               "windowPoint": [
                 817,
                 426
               ],
-              "windowBearing": 44.0,
-              "orientation": "窗向東北 約44° · 大廈西北面",
+              "windowBearing": 46.1,
+              "orientation": "窗向東北 約46° · 大廈西北面",
               "viewNote": ""
             },
             "4": {
@@ -10853,13 +10853,13 @@
                 637
               ],
               "positionDir": "西",
-              "windowDir": "西南 約224°",
+              "windowDir": "西南 約226°",
               "windowPoint": [
                 297,
                 688
               ],
-              "windowBearing": 224.0,
-              "orientation": "窗向西南 約224° · 大廈西面",
+              "windowBearing": 226.1,
+              "orientation": "窗向西南 約226° · 大廈西面",
               "viewNote": ""
             },
             "5": {
@@ -11198,13 +11198,13 @@
                 720
               ],
               "positionDir": "北",
-              "windowDir": "東北 約44°",
+              "windowDir": "東北 約46°",
               "windowPoint": [
                 930,
                 673
               ],
-              "windowBearing": 44.0,
-              "orientation": "窗向東北 約44° · 大廈北面",
+              "windowBearing": 46.1,
+              "orientation": "窗向東北 約46° · 大廈北面",
               "viewNote": ""
             },
             "6": {
@@ -11503,13 +11503,13 @@
                 869
               ],
               "positionDir": "西南",
-              "windowDir": "西南 約224°",
+              "windowDir": "西南 約226°",
               "windowPoint": [
                 408,
                 921
               ],
-              "windowBearing": 224.0,
-              "orientation": "窗向西南 約224° · 大廈西南面",
+              "windowBearing": 226.1,
+              "orientation": "窗向西南 約226° · 大廈西南面",
               "viewNote": ""
             },
             "7": {
@@ -11824,13 +11824,13 @@
                 1160
               ],
               "positionDir": "南",
-              "windowDir": "西南 約224°",
+              "windowDir": "西南 約226°",
               "windowPoint": [
                 545,
                 1215
               ],
-              "windowBearing": 224.0,
-              "orientation": "窗向西南 約224° · 大廈南面",
+              "windowBearing": 226.1,
+              "orientation": "窗向西南 約226° · 大廈南面",
               "viewNote": ""
             },
             "8": {
@@ -12005,13 +12005,13 @@
                 1229
               ],
               "positionDir": "東南",
-              "windowDir": "南 約158°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 809,
                 1352
               ],
-              "windowBearing": 158.0,
-              "orientation": "窗向南 約158° · 大廈東南面",
+              "windowBearing": 160.1,
+              "orientation": "窗向南 約160° · 大廈東南面",
               "viewNote": ""
             },
             "10": {
@@ -12198,13 +12198,13 @@
                 912
               ],
               "positionDir": "東",
-              "windowDir": "北 約338°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 1002,
                 785
               ],
-              "windowBearing": 338.0,
-              "orientation": "窗向北 約338° · 大廈東面",
+              "windowBearing": 340.1,
+              "orientation": "窗向北 約340° · 大廈東面",
               "viewNote": ""
             },
             "11": {
@@ -12455,13 +12455,13 @@
                 1212
               ],
               "positionDir": "東南",
-              "windowDir": "南 約158°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 975,
                 1352
               ],
-              "windowBearing": 158.0,
-              "orientation": "窗向南 約158° · 大廈東南面",
+              "windowBearing": 160.1,
+              "orientation": "窗向南 約160° · 大廈東南面",
               "viewNote": ""
             },
             "12": {
@@ -12720,13 +12720,13 @@
                 897
               ],
               "positionDir": "東",
-              "windowDir": "北 約338°",
+              "windowDir": "北 約340°",
               "windowPoint": [
                 1225,
                 760
               ],
-              "windowBearing": 338.0,
-              "orientation": "窗向北 約338° · 大廈東面",
+              "windowBearing": 340.1,
+              "orientation": "窗向北 約340° · 大廈東面",
               "viewNote": ""
             },
             "13": {
@@ -12921,13 +12921,13 @@
                 1214
               ],
               "positionDir": "東",
-              "windowDir": "南 約158°",
+              "windowDir": "南 約160°",
               "windowPoint": [
                 1240,
                 1352
               ],
-              "windowBearing": 158.0,
-              "orientation": "窗向南 約158° · 大廈東面",
+              "windowBearing": 160.1,
+              "orientation": "窗向南 約160° · 大廈東面",
               "viewNote": ""
             }
           }
@@ -12938,7 +12938,7 @@
       "image": "floorplans/hemma-sky/137.webp",
       "width": 1630,
       "height": 1119,
-      "compassAngle": 251.0,
+      "compassAngle": 251.7,
       "units": {
         "1": {
           "points": [
@@ -13172,13 +13172,13 @@
             794
           ],
           "positionDir": "西南",
-          "windowDir": "西 約289°",
+          "windowDir": "西 約288°",
           "windowPoint": [
             1265,
             906
           ],
-          "windowBearing": 289.0,
-          "orientation": "窗向西 約289° · 大廈西南面",
+          "windowBearing": 288.3,
+          "orientation": "窗向西 約288° · 大廈西南面",
           "viewNote": ""
         },
         "2": {
@@ -13545,13 +13545,13 @@
             542
           ],
           "positionDir": "南",
-          "windowDir": "南 約199°",
+          "windowDir": "南 約198°",
           "windowPoint": [
             1478,
             542
           ],
-          "windowBearing": 199.0,
-          "orientation": "窗向南 約199° · 大廈南面",
+          "windowBearing": 198.3,
+          "orientation": "窗向南 約198° · 大廈南面",
           "viewNote": ""
         },
         "3": {
@@ -13862,13 +13862,13 @@
             807
           ],
           "positionDir": "西南",
-          "windowDir": "西 約289°",
+          "windowDir": "西 約288°",
           "windowPoint": [
             1078,
             907
           ],
-          "windowBearing": 289.0,
-          "orientation": "窗向西 約289° · 大廈西南面",
+          "windowBearing": 288.3,
+          "orientation": "窗向西 約288° · 大廈西南面",
           "viewNote": ""
         },
         "4": {
@@ -14159,13 +14159,13 @@
             320
           ],
           "positionDir": "東南",
-          "windowDir": "東 約109°",
+          "windowDir": "東 約108°",
           "windowPoint": [
             1000,
             200
           ],
-          "windowBearing": 109.0,
-          "orientation": "窗向東 約109° · 大廈東南面",
+          "windowBearing": 108.3,
+          "orientation": "窗向東 約108° · 大廈東南面",
           "viewNote": ""
         },
         "5": {
@@ -14356,13 +14356,13 @@
             682
           ],
           "positionDir": "西北",
-          "windowDir": "西 約289°",
+          "windowDir": "西 約288°",
           "windowPoint": [
             781,
             793
           ],
-          "windowBearing": 289.0,
-          "orientation": "窗向西 約289° · 大廈西北面",
+          "windowBearing": 288.3,
+          "orientation": "窗向西 約288° · 大廈西北面",
           "viewNote": ""
         },
         "6": {
@@ -14569,13 +14569,13 @@
             324
           ],
           "positionDir": "東",
-          "windowDir": "東 約109°",
+          "windowDir": "東 約108°",
           "windowPoint": [
             785,
             200
           ],
-          "windowBearing": 109.0,
-          "orientation": "窗向東 約109° · 大廈東面",
+          "windowBearing": 108.3,
+          "orientation": "窗向東 約108° · 大廈東面",
           "viewNote": ""
         },
         "7": {
@@ -14798,13 +14798,13 @@
             682
           ],
           "positionDir": "北",
-          "windowDir": "西 約289°",
+          "windowDir": "西 約288°",
           "windowPoint": [
             613,
             790
           ],
-          "windowBearing": 289.0,
-          "orientation": "窗向西 約289° · 大廈北面",
+          "windowBearing": 288.3,
+          "orientation": "窗向西 約288° · 大廈北面",
           "viewNote": ""
         },
         "8": {
@@ -15019,13 +15019,13 @@
             312
           ],
           "positionDir": "東",
-          "windowDir": "東 約109°",
+          "windowDir": "東 約108°",
           "windowPoint": [
             610,
             200
           ],
-          "windowBearing": 109.0,
-          "orientation": "窗向東 約109° · 大廈東面",
+          "windowBearing": 108.3,
+          "orientation": "窗向東 約108° · 大廈東面",
           "viewNote": ""
         },
         "10": {
@@ -15260,13 +15260,13 @@
             670
           ],
           "positionDir": "北",
-          "windowDir": "西 約289°",
+          "windowDir": "西 約288°",
           "windowPoint": [
             328,
             794
           ],
-          "windowBearing": 289.0,
-          "orientation": "窗向西 約289° · 大廈北面",
+          "windowBearing": 288.3,
+          "orientation": "窗向西 約288° · 大廈北面",
           "viewNote": ""
         },
         "11": {
@@ -15529,13 +15529,13 @@
             322
           ],
           "positionDir": "東北",
-          "windowDir": "東 約109°",
+          "windowDir": "東 約108°",
           "windowPoint": [
             328,
             200
           ],
-          "windowBearing": 109.0,
-          "orientation": "窗向東 約109° · 大廈東北面",
+          "windowBearing": 108.3,
+          "orientation": "窗向東 約108° · 大廈東北面",
           "viewNote": ""
         }
       },
@@ -15549,7 +15549,7 @@
           "removedUnits": [],
           "width": 1630,
           "height": 1119,
-          "compassAngle": 251.0,
+          "compassAngle": 251.7,
           "units": {
             "1": {
               "points": [
@@ -15747,13 +15747,13 @@
                 794
               ],
               "positionDir": "西南",
-              "windowDir": "西 約289°",
+              "windowDir": "西 約288°",
               "windowPoint": [
                 1265,
                 907
               ],
-              "windowBearing": 289.0,
-              "orientation": "窗向西 約289° · 大廈西南面",
+              "windowBearing": 288.3,
+              "orientation": "窗向西 約288° · 大廈西南面",
               "viewNote": ""
             },
             "2": {
@@ -16116,13 +16116,13 @@
                 542
               ],
               "positionDir": "南",
-              "windowDir": "南 約199°",
+              "windowDir": "南 約198°",
               "windowPoint": [
                 1478,
                 542
               ],
-              "windowBearing": 199.0,
-              "orientation": "窗向南 約199° · 大廈南面",
+              "windowBearing": 198.3,
+              "orientation": "窗向南 約198° · 大廈南面",
               "viewNote": ""
             },
             "3": {
@@ -16521,13 +16521,13 @@
                 807
               ],
               "positionDir": "西南",
-              "windowDir": "西 約289°",
+              "windowDir": "西 約288°",
               "windowPoint": [
                 1078,
                 905
               ],
-              "windowBearing": 289.0,
-              "orientation": "窗向西 約289° · 大廈西南面",
+              "windowBearing": 288.3,
+              "orientation": "窗向西 約288° · 大廈西南面",
               "viewNote": ""
             },
             "4": {
@@ -16818,13 +16818,13 @@
                 320
               ],
               "positionDir": "東南",
-              "windowDir": "東 約109°",
+              "windowDir": "東 約108°",
               "windowPoint": [
                 1000,
                 199
               ],
-              "windowBearing": 109.0,
-              "orientation": "窗向東 約109° · 大廈東南面",
+              "windowBearing": 108.3,
+              "orientation": "窗向東 約108° · 大廈東南面",
               "viewNote": ""
             },
             "5": {
@@ -17019,13 +17019,13 @@
                 682
               ],
               "positionDir": "西北",
-              "windowDir": "西 約289°",
+              "windowDir": "西 約288°",
               "windowPoint": [
                 781,
                 793
               ],
-              "windowBearing": 289.0,
-              "orientation": "窗向西 約289° · 大廈西北面",
+              "windowBearing": 288.3,
+              "orientation": "窗向西 約288° · 大廈西北面",
               "viewNote": ""
             },
             "6": {
@@ -17224,13 +17224,13 @@
                 324
               ],
               "positionDir": "東",
-              "windowDir": "東 約109°",
+              "windowDir": "東 約108°",
               "windowPoint": [
                 785,
                 200
               ],
-              "windowBearing": 109.0,
-              "orientation": "窗向東 約109° · 大廈東面",
+              "windowBearing": 108.3,
+              "orientation": "窗向東 約108° · 大廈東面",
               "viewNote": ""
             },
             "7": {
@@ -17445,13 +17445,13 @@
                 682
               ],
               "positionDir": "北",
-              "windowDir": "西 約289°",
+              "windowDir": "西 約288°",
               "windowPoint": [
                 613,
                 790
               ],
-              "windowBearing": 289.0,
-              "orientation": "窗向西 約289° · 大廈北面",
+              "windowBearing": 288.3,
+              "orientation": "窗向西 約288° · 大廈北面",
               "viewNote": ""
             },
             "8": {
@@ -17666,13 +17666,13 @@
                 312
               ],
               "positionDir": "東",
-              "windowDir": "東 約109°",
+              "windowDir": "東 約108°",
               "windowPoint": [
                 610,
                 200
               ],
-              "windowBearing": 109.0,
-              "orientation": "窗向東 約109° · 大廈東面",
+              "windowBearing": 108.3,
+              "orientation": "窗向東 約108° · 大廈東面",
               "viewNote": ""
             },
             "10": {
@@ -17919,13 +17919,13 @@
                 670
               ],
               "positionDir": "北",
-              "windowDir": "西 約289°",
+              "windowDir": "西 約288°",
               "windowPoint": [
                 328,
                 793
               ],
-              "windowBearing": 289.0,
-              "orientation": "窗向西 約289° · 大廈北面",
+              "windowBearing": 288.3,
+              "orientation": "窗向西 約288° · 大廈北面",
               "viewNote": ""
             },
             "11": {
@@ -18188,13 +18188,13 @@
                 322
               ],
               "positionDir": "東北",
-              "windowDir": "東 約109°",
+              "windowDir": "東 約108°",
               "windowPoint": [
                 328,
                 200
               ],
-              "windowBearing": 109.0,
-              "orientation": "窗向東 約109° · 大廈東北面",
+              "windowBearing": 108.3,
+              "orientation": "窗向東 約108° · 大廈東北面",
               "viewNote": ""
             }
           }
@@ -18205,7 +18205,7 @@
       "image": "floorplans/hemma-sky/141.webp",
       "width": 1569,
       "height": 1478,
-      "compassAngle": 251.9,
+      "compassAngle": 253.0,
       "units": {
         "1": {
           "points": [
@@ -18567,13 +18567,13 @@
             1251
           ],
           "positionDir": "西北",
-          "windowDir": "西南 約222°",
+          "windowDir": "西南 約221°",
           "windowPoint": [
             726,
             1305
           ],
-          "windowBearing": 222.1,
-          "orientation": "窗向西南 約222° · 大廈西北面",
+          "windowBearing": 221.0,
+          "orientation": "窗向西南 約221° · 大廈西北面",
           "viewNote": ""
         },
         "2": {
@@ -18880,13 +18880,13 @@
             1049
           ],
           "positionDir": "北",
-          "windowDir": "東北 約42°",
+          "windowDir": "東北 約41°",
           "windowPoint": [
             219,
             1000
           ],
-          "windowBearing": 42.1,
-          "orientation": "窗向東北 約42° · 大廈北面",
+          "windowBearing": 41.0,
+          "orientation": "窗向東北 約41° · 大廈北面",
           "viewNote": ""
         },
         "3": {
@@ -19213,13 +19213,13 @@
             1049
           ],
           "positionDir": "西北",
-          "windowDir": "西南 約222°",
+          "windowDir": "西南 約221°",
           "windowPoint": [
             826,
             1100
           ],
-          "windowBearing": 222.1,
-          "orientation": "窗向西南 約222° · 大廈西北面",
+          "windowBearing": 221.0,
+          "orientation": "窗向西南 約221° · 大廈西北面",
           "viewNote": ""
         },
         "4": {
@@ -19578,13 +19578,13 @@
             874
           ],
           "positionDir": "北",
-          "windowDir": "東北 約42°",
+          "windowDir": "東北 約41°",
           "windowPoint": [
             299,
             828
           ],
-          "windowBearing": 42.1,
-          "orientation": "窗向東北 約42° · 大廈北面",
+          "windowBearing": 41.0,
+          "orientation": "窗向東北 約41° · 大廈北面",
           "viewNote": ""
         },
         "5": {
@@ -19927,13 +19927,13 @@
             813
           ],
           "positionDir": "西",
-          "windowDir": "西南 約222°",
+          "windowDir": "西南 約221°",
           "windowPoint": [
             934,
             862
           ],
-          "windowBearing": 222.1,
-          "orientation": "窗向西南 約222° · 大廈西面",
+          "windowBearing": 221.0,
+          "orientation": "窗向西南 約221° · 大廈西面",
           "viewNote": ""
         },
         "6": {
@@ -20240,13 +20240,13 @@
             634
           ],
           "positionDir": "東北",
-          "windowDir": "東北 約42°",
+          "windowDir": "東北 約41°",
           "windowPoint": [
             411,
             588
           ],
-          "windowBearing": 42.1,
-          "orientation": "窗向東北 約42° · 大廈東北面",
+          "windowBearing": 41.0,
+          "orientation": "窗向東北 約41° · 大廈東北面",
           "viewNote": ""
         },
         "7": {
@@ -20513,13 +20513,13 @@
             356
           ],
           "positionDir": "東",
-          "windowDir": "東北 約42°",
+          "windowDir": "東北 約41°",
           "windowPoint": [
             543,
             309
           ],
-          "windowBearing": 42.1,
-          "orientation": "窗向東北 約42° · 大廈東面",
+          "windowBearing": 41.0,
+          "orientation": "窗向東北 約41° · 大廈東面",
           "viewNote": ""
         },
         "8": {
@@ -20678,13 +20678,13 @@
             313
           ],
           "positionDir": "東",
-          "windowDir": "東 約108°",
+          "windowDir": "東 約107°",
           "windowPoint": [
             797,
             186
           ],
-          "windowBearing": 108.1,
-          "orientation": "窗向東 約108° · 大廈東面",
+          "windowBearing": 107.0,
+          "orientation": "窗向東 約107° · 大廈東面",
           "viewNote": ""
         },
         "10": {
@@ -20863,13 +20863,13 @@
             608
           ],
           "positionDir": "南",
-          "windowDir": "西 約288°",
+          "windowDir": "西 約287°",
           "windowPoint": [
             999,
             754
           ],
-          "windowBearing": 288.1,
-          "orientation": "窗向西 約288° · 大廈南面",
+          "windowBearing": 287.0,
+          "orientation": "窗向西 約287° · 大廈南面",
           "viewNote": ""
         },
         "11": {
@@ -21128,13 +21128,13 @@
             323
           ],
           "positionDir": "東南",
-          "windowDir": "東 約108°",
+          "windowDir": "東 約107°",
           "windowPoint": [
             967,
             188
           ],
-          "windowBearing": 108.1,
-          "orientation": "窗向東 約108° · 大廈東南面",
+          "windowBearing": 107.0,
+          "orientation": "窗向東 約107° · 大廈東南面",
           "viewNote": ""
         },
         "12": {
@@ -21317,13 +21317,13 @@
             609
           ],
           "positionDir": "南",
-          "windowDir": "西 約288°",
+          "windowDir": "西 約287°",
           "windowPoint": [
             1240,
             778
           ],
-          "windowBearing": 288.1,
-          "orientation": "窗向西 約288° · 大廈南面",
+          "windowBearing": 287.0,
+          "orientation": "窗向西 約287° · 大廈南面",
           "viewNote": ""
         },
         "13": {
@@ -21522,13 +21522,13 @@
             316
           ],
           "positionDir": "南",
-          "windowDir": "東 約108°",
+          "windowDir": "東 約107°",
           "windowPoint": [
             1239,
             187
           ],
-          "windowBearing": 108.1,
-          "orientation": "窗向東 約108° · 大廈南面",
+          "windowBearing": 107.0,
+          "orientation": "窗向東 約107° · 大廈南面",
           "viewNote": ""
         }
       },
@@ -21542,7 +21542,7 @@
           "removedUnits": [],
           "width": 1569,
           "height": 1478,
-          "compassAngle": 251.9,
+          "compassAngle": 253.0,
           "units": {
             "1": {
               "points": [
@@ -21876,13 +21876,13 @@
                 1246
               ],
               "positionDir": "西北",
-              "windowDir": "西南 約222°",
+              "windowDir": "西南 約221°",
               "windowPoint": [
                 728,
                 1300
               ],
-              "windowBearing": 222.1,
-              "orientation": "窗向西南 約222° · 大廈西北面",
+              "windowBearing": 221.0,
+              "orientation": "窗向西南 約221° · 大廈西北面",
               "viewNote": ""
             },
             "2": {
@@ -22180,14 +22180,14 @@
                 329,
                 1049
               ],
-              "positionDir": "北",
-              "windowDir": "東北 約42°",
+              "positionDir": "西北",
+              "windowDir": "東北 約41°",
               "windowPoint": [
                 219,
                 1000
               ],
-              "windowBearing": 42.1,
-              "orientation": "窗向東北 約42° · 大廈北面",
+              "windowBearing": 41.0,
+              "orientation": "窗向東北 約41° · 大廈西北面",
               "viewNote": ""
             },
             "3": {
@@ -22426,13 +22426,13 @@
                 1049
               ],
               "positionDir": "西北",
-              "windowDir": "西南 約222°",
+              "windowDir": "西南 約221°",
               "windowPoint": [
                 823,
                 1099
               ],
-              "windowBearing": 222.1,
-              "orientation": "窗向西南 約222° · 大廈西北面",
+              "windowBearing": 221.0,
+              "orientation": "窗向西南 約221° · 大廈西北面",
               "viewNote": ""
             },
             "4": {
@@ -22759,13 +22759,13 @@
                 874
               ],
               "positionDir": "北",
-              "windowDir": "東北 約42°",
+              "windowDir": "東北 約41°",
               "windowPoint": [
                 298,
                 828
               ],
-              "windowBearing": 42.1,
-              "orientation": "窗向東北 約42° · 大廈北面",
+              "windowBearing": 41.0,
+              "orientation": "窗向東北 約41° · 大廈北面",
               "viewNote": ""
             },
             "5": {
@@ -23120,13 +23120,13 @@
                 813
               ],
               "positionDir": "西",
-              "windowDir": "西南 約222°",
+              "windowDir": "西南 約221°",
               "windowPoint": [
                 933,
                 861
               ],
-              "windowBearing": 222.1,
-              "orientation": "窗向西南 約222° · 大廈西面",
+              "windowBearing": 221.0,
+              "orientation": "窗向西南 約221° · 大廈西面",
               "viewNote": ""
             },
             "6": {
@@ -23461,13 +23461,13 @@
                 634
               ],
               "positionDir": "東北",
-              "windowDir": "東北 約42°",
+              "windowDir": "東北 約41°",
               "windowPoint": [
                 410,
                 588
               ],
-              "windowBearing": 42.1,
-              "orientation": "窗向東北 約42° · 大廈東北面",
+              "windowBearing": 41.0,
+              "orientation": "窗向東北 約41° · 大廈東北面",
               "viewNote": ""
             },
             "7": {
@@ -23726,13 +23726,13 @@
                 356
               ],
               "positionDir": "東",
-              "windowDir": "東北 約42°",
+              "windowDir": "東北 約41°",
               "windowPoint": [
                 543,
                 309
               ],
-              "windowBearing": 42.1,
-              "orientation": "窗向東北 約42° · 大廈東面",
+              "windowBearing": 41.0,
+              "orientation": "窗向東北 約41° · 大廈東面",
               "viewNote": ""
             },
             "8": {
@@ -23895,13 +23895,13 @@
                 313
               ],
               "positionDir": "東",
-              "windowDir": "東 約108°",
+              "windowDir": "東 約107°",
               "windowPoint": [
                 797,
                 187
               ],
-              "windowBearing": 108.1,
-              "orientation": "窗向東 約108° · 大廈東面",
+              "windowBearing": 107.0,
+              "orientation": "窗向東 約107° · 大廈東面",
               "viewNote": ""
             },
             "10": {
@@ -24052,13 +24052,13 @@
                 608
               ],
               "positionDir": "南",
-              "windowDir": "西 約288°",
+              "windowDir": "西 約287°",
               "windowPoint": [
                 999,
                 754
               ],
-              "windowBearing": 288.1,
-              "orientation": "窗向西 約288° · 大廈南面",
+              "windowBearing": 287.0,
+              "orientation": "窗向西 約287° · 大廈南面",
               "viewNote": ""
             },
             "11": {
@@ -24289,13 +24289,13 @@
                 323
               ],
               "positionDir": "東南",
-              "windowDir": "東 約108°",
+              "windowDir": "東 約107°",
               "windowPoint": [
                 967,
                 188
               ],
-              "windowBearing": 108.1,
-              "orientation": "窗向東 約108° · 大廈東南面",
+              "windowBearing": 107.0,
+              "orientation": "窗向東 約107° · 大廈東南面",
               "viewNote": ""
             },
             "12": {
@@ -24518,13 +24518,13 @@
                 609
               ],
               "positionDir": "南",
-              "windowDir": "西 約288°",
+              "windowDir": "西 約287°",
               "windowPoint": [
                 1240,
                 778
               ],
-              "windowBearing": 288.1,
-              "orientation": "窗向西 約288° · 大廈南面",
+              "windowBearing": 287.0,
+              "orientation": "窗向西 約287° · 大廈南面",
               "viewNote": ""
             },
             "13": {
@@ -24755,13 +24755,13 @@
                 316
               ],
               "positionDir": "南",
-              "windowDir": "東 約108°",
+              "windowDir": "東 約107°",
               "windowPoint": [
                 1239,
                 186
               ],
-              "windowBearing": 108.1,
-              "orientation": "窗向東 約108° · 大廈南面",
+              "windowBearing": 107.0,
+              "orientation": "窗向東 約107° · 大廈南面",
               "viewNote": ""
             }
           }
