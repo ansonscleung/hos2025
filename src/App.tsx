@@ -1,4 +1,4 @@
-import { t, english, flatCount, updateTime } from './i18n';
+import { t, english, flatCode, flatCount, updateTime } from './i18n';
 import { lazy, Suspense } from 'react';
 import { Map as MapIcon, Search, Star } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -14,6 +14,7 @@ import type {
   EstateSlug,
   FloorplanMode,
   MergedUnit,
+  SchemeId,
   SortColumn,
   SortDirection,
 } from './types';
@@ -24,6 +25,8 @@ const VALID_SLUGS = new Set<EstateSlug>([
   'ying-fai',
   'long-fung',
   'yu-fung',
+  'hemma-sky',
+  'hemma-sapphire',
 ]);
 
 interface DeepLinkTarget {
@@ -31,6 +34,14 @@ interface DeepLinkTarget {
   block: string;
   floor: number;
   unit: number;
+}
+
+function parseUnitParam(raw: string | null): number | null {
+  if (!raw) return null;
+  const trimmed = raw.trim().toUpperCase();
+  if (/^[A-Z]$/.test(trimmed)) return trimmed.charCodeAt(0) - 64;
+  const num = Number(trimmed);
+  return Number.isInteger(num) && num > 0 ? num : null;
 }
 
 function getInitialUrlParams(): {
@@ -41,20 +52,25 @@ function getInitialUrlParams(): {
 } {
   const sp = new URLSearchParams(window.location.search);
   const estateRaw = sp.get('estate') as EstateSlug | null;
-  const estate: EstateSlug = estateRaw && VALID_SLUGS.has(estateRaw) ? estateRaw : 'ying-fai';
+  const schemeRaw = sp.get('scheme');
+  const estate: EstateSlug =
+    estateRaw && VALID_SLUGS.has(estateRaw)
+      ? estateRaw
+      : schemeRaw === 'hkhs2026'
+        ? 'hemma-sky'
+        : 'ying-fai';
 
   const blockRaw = (sp.get('block') || '').trim().toUpperCase();
-  const block = /^[A-D]$/.test(blockRaw) ? blockRaw : 'A';
+  const isValidBlock = /^(?:[A-D]|[1-5][AB])$/.test(blockRaw);
+  const block = isValidBlock ? blockRaw : estate.startsWith('hemma-') ? '1A' : 'A';
 
   const floorNum = Number(sp.get('floor'));
   const hasValidFloor = Number.isInteger(floorNum) && floorNum > 0;
   const floor = hasValidFloor ? floorNum : 20;
 
-  const unitNum = Number(sp.get('unit'));
-  const hasValidUnit = Number.isInteger(unitNum) && unitNum > 0;
-
+  const unitNum = parseUnitParam(sp.get('unit'));
   const deepLink: DeepLinkTarget | null =
-    /^[A-D]$/.test(blockRaw) && hasValidFloor && hasValidUnit
+    isValidBlock && hasValidFloor && unitNum !== null
       ? { estate, block: blockRaw, floor: floorNum, unit: unitNum }
       : null;
 
@@ -85,6 +101,9 @@ export function App() {
     estateLoading,
     error,
     estatesIndex,
+    schemes,
+    activeScheme,
+    activeSchemeIndex,
     activeEstateMeta,
     unitsData,
     statusData,
@@ -113,8 +132,8 @@ export function App() {
   const [removed, setRemoved] = useState<{ item: Saved; index: number } | null>(null);
   const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
   const initialWindow = useMemo(() => {
-    const n = Number(new URLSearchParams(window.location.search).get('window'));
-    return !initialParams.deepLink && Number.isInteger(n) && n > 0 ? n : null;
+    const n = parseUnitParam(new URLSearchParams(window.location.search).get('window'));
+    return !initialParams.deepLink && n !== null ? n : null;
   }, [initialParams]);
   const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(initialWindow);
   const [focusMap, setFocusMap] = useState(false);
@@ -164,7 +183,15 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.estate = activeEstateSlug;
     if (activeEstateMeta) {
-      document.title = english ? `HOS 2025 · ${activeEstateMeta.name} | Available flats and floor plans` : `居屋2025 ${activeEstateMeta.name}｜每日剩餘單位與互動平面圖`;
+      if (activeEstateMeta.schemeId === 'hkhs2026') {
+        document.title = english
+          ? `HKHS 2026 · ${activeEstateMeta.name} | Price lists and floor plans`
+          : `房協2026 ${activeEstateMeta.name}｜價單與互動平面圖`;
+      } else {
+        document.title = english
+          ? `HOS 2025 · ${activeEstateMeta.name} | Available flats and floor plans`
+          : `居屋2025 ${activeEstateMeta.name}｜每日剩餘單位與互動平面圖`;
+      }
     }
   }, [activeEstateSlug, activeEstateMeta]);
 
@@ -172,11 +199,12 @@ export function App() {
     const url = new URL(window.location.href);
     url.searchParams.delete('window');
     url.searchParams.delete('landmark');
+    url.searchParams.delete('scheme');
     url.searchParams.set('estate', slug);
     if (unit) {
       url.searchParams.set('block', unit.block);
       url.searchParams.set('floor', String(unit.floor));
-      url.searchParams.set('unit', String(unit.unit));
+      url.searchParams.set('unit', unit.unitLabel ?? String(unit.unit));
     } else {
       url.searchParams.delete('block');
       url.searchParams.delete('floor');
@@ -194,8 +222,9 @@ export function App() {
     ) {
       return;
     }
+    const unitKey = flatCode(pendingDeepLink.unit, activeEstateMeta?.flatStyle);
     const found = unitsByKey.get(
-      `${pendingDeepLink.block}-${pendingDeepLink.floor}-${pendingDeepLink.unit}`,
+      `${pendingDeepLink.block}-${pendingDeepLink.floor}-${unitKey}`,
     );
     if (found) {
       setActiveBlock(found.block);
@@ -204,7 +233,7 @@ export function App() {
       setActiveDialogUnit(found);
     }
     setPendingDeepLink(null);
-  }, [pendingDeepLink, estateLoading, activeEstateSlug, unitsByKey]);
+  }, [pendingDeepLink, estateLoading, activeEstateSlug, activeEstateMeta, unitsByKey]);
 
   function handleOpenUnit(u: MergedUnit) {
     if (view === 'plan') {
@@ -227,12 +256,24 @@ export function App() {
     setActiveEstateSlug(slug);
     setFloorplanMode('estate');
     setOriginalPlan(false);
-    setActiveBlock(queryBlock(filters.query) ?? 'A');
     const meta = estatesIndex?.estates.find(e => e.slug === slug);
-    if (meta?.totalAvailable === 0 && filters.status === 'available') patch({status: 'all'});
+    const requestedBlock = queryBlock(filters.query);
+    setActiveBlock(requestedBlock && meta?.blocks.includes(requestedBlock) ? requestedBlock : (meta?.blocks[0] ?? 'A'));
+    patch({
+      priceList: '',
+      ...(meta?.totalAvailable === 0 && filters.status === 'available' ? { status: 'all' as const } : {}),
+    });
     setSelectedUnitStack(null);
     setActiveDialogUnit(null);
     syncUrl(slug, null);
+  }
+
+  function handleSelectScheme(schemeId: SchemeId) {
+    if (schemeId === activeScheme) return;
+    const list = schemes[schemeId]?.estates;
+    if (!list?.length) return;
+    const target = list.find(e => e.totalAvailable > 0) ?? list[0];
+    handleSelectEstate(target.slug);
   }
 
   const source = view === 'plan' ? mergedUnits : catalogue.units ?? [];
@@ -357,11 +398,14 @@ export function App() {
   return (
     <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5 sm:pt-2">
       <div className="space-y-1">
-        {estatesIndex && (
+        {activeSchemeIndex && (
           <EstateSwitcher
-            estatesIndex={estatesIndex}
+            estatesIndex={activeSchemeIndex}
             activeSlug={activeEstateSlug}
             onSelectEstate={handleSelectEstate}
+            schemes={schemes}
+            activeScheme={activeScheme}
+            onSelectScheme={handleSelectScheme}
           />
         )}
         <div role="tablist" aria-label={t('view')} className="flex border-b border-[var(--border-subtle)]">
@@ -417,11 +461,22 @@ export function App() {
           {view === 'search' && <section className="pick-panel flex flex-wrap items-center gap-2">
             <strong className="mr-2 text-sm">{t('chooseMultipleCourts')}</strong>
             <button className="pick-btn" aria-pressed={!filters.estates.length} onClick={()=>patch({estates:[]})}>{t('allCourts')}</button>
-            {estatesIndex?.estates.map(e => {
-              const checked = filters.estates.includes(e.slug);
-              return <button className="pick-btn" key={e.slug} aria-pressed={checked}
-                onClick={()=>patch({estates:checked ? filters.estates.filter(id=>id!==e.slug) : [...filters.estates,e.slug]})}>
-                {e.name}</button>;
+            {(['hos2025', 'hkhs2026'] as const).map(schemeId => {
+              const group = schemes[schemeId];
+              if (!group?.estates.length) return null;
+              return (
+                <span key={schemeId} className="inline-flex flex-wrap items-center gap-1.5 border-l border-[var(--border-subtle)] pl-2">
+                  <span className="text-xs font-semibold text-[var(--text-muted)]">
+                    {schemeId === 'hkhs2026' ? t('schemeHkhs2026') : t('schemeHos2025')}
+                  </span>
+                  {group.estates.map(e => {
+                    const checked = filters.estates.includes(e.slug);
+                    return <button className="pick-btn" key={e.slug} aria-pressed={checked}
+                      onClick={()=>patch({estates:checked ? filters.estates.filter(id=>id!==e.slug) : [...filters.estates,e.slug]})}>
+                      {e.name}</button>;
+                  })}
+                </span>
+              );
             })}
             <span className="text-xs text-[var(--text-muted)]">{t('updatedAt')} {updateTime(estatesIndex?.lastUpdatedText ?? '')}</span>
           </section>}
@@ -433,6 +488,9 @@ export function App() {
             floorOnly={restrictFloor} setFloorOnly={setFloorOnly}
             reset={()=>{setFilters(defaults);setSelectedUnitStack(null);setFloorOnly(false);}}
             blocks={estateBlocks}
+            blockStyle={activeEstateMeta.blockStyle}
+            flatStyle={activeEstateMeta.flatStyle}
+            priceLists={activeEstateMeta.priceLists}
             activeBlock={safeActiveBlock}
             onSelectBlock={handleSelectBlock}
             statusData={statusData}
@@ -486,6 +544,8 @@ export function App() {
                   estateSlug={activeEstateSlug}
                   estateName={unitsData.estate}
                   block={safeActiveBlock}
+                  blockStyle={activeEstateMeta.blockStyle}
+                  flatStyle={activeEstateMeta.flatStyle}
                   config={floorplanCoords.blocks[safeActiveBlock]}
                   mode={floorplanMode}
                   northUp={northUp}
@@ -539,11 +599,12 @@ export function App() {
               setFloorplanMode('floor');
               setSelectedUnitStack(u.unit);
               setFloorOnly(true);
-              patch({status:u.status, query:'', salePeriod:'', saleFrom:'', saleTo:''});
+              patch({status:u.status, query:'', salePeriod:'', saleFrom:'', saleTo:'', priceList:''});
               syncUrl(u.slug, null);
             }}
             toggle={toggleSaved} saved={savedKeys}
             estateSlug={activeDialogUnit?.slug ?? activeEstateSlug}
+            estateMeta={estatesIndex?.estates.find(e => e.slug === (activeDialogUnit?.slug ?? activeEstateSlug)) ?? activeEstateMeta}
             estateName={activeDialogUnit?.estate ?? unitsData.estate}
             unit={activeDialogUnit && (source.find(u => keyOf(u) === keyOf(activeDialogUnit)) ?? activeDialogUnit)}
             sameStackUnits={sameStackUnits}

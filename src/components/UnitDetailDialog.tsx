@@ -2,12 +2,13 @@ import { t, english, formatAddress, compactPrice } from '../i18n';
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
 import { unitType } from '../unitType';
-import { Check, Compass, Link2, MapPin, X } from 'lucide-react';
+import { Check, Compass, ExternalLink, Link2, MapPin, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { EstateSlug, MergedUnit } from '../types';
+import type { EstateIndexEntry, EstateSlug, MergedUnit } from '../types';
 
 interface UnitDetailDialogProps {
   estateSlug: EstateSlug;
+  estateMeta?: EstateIndexEntry | null;
   showPlan?: (unit: MergedUnit) => void;
   showMap: (unit: MergedUnit) => void;
   saved: Set<string>;
@@ -28,6 +29,7 @@ function calcMonthlyMortgage(loanAmount: number, annualRate: number, years: numb
 
 export function UnitDetailDialog({
   estateSlug,
+  estateMeta,
   showPlan, showMap, saved, toggle,
   estateName,
   unit,
@@ -54,7 +56,7 @@ export function UnitDetailDialog({
     url.searchParams.set('estate', estateSlug);
     url.searchParams.set('block', unit.block);
     url.searchParams.set('floor', String(unit.floor));
-    url.searchParams.set('unit', String(unit.unit));
+    url.searchParams.set('unit', unit.unitLabel ?? String(unit.unit));
     const deepLink = url.toString();
 
     const finish = () => {
@@ -132,6 +134,11 @@ export function UnitDetailDialog({
 
   const lastChange = unit?.history?.at(-1);
   const isAvail = unit?.status === 'available';
+  const isHkhs = unit?.schemeId === 'hkhs2026';
+  const matchedPriceList = unit?.priceListNo
+    ? estateMeta?.priceLists?.find((pl) => pl.no === unit.priceListNo)
+    : undefined;
+  const priceListPdfUrl = matchedPriceList?.url ?? estateMeta?.priceListUrl;
   const greenDown = unit ? Math.round(unit.price * 0.05) : 0;
   const whiteDown = unit ? Math.round(unit.price * 0.1) : 0;
   const greenMonthly = unit ? Math.round(calcMonthlyMortgage(unit.price * 0.95, 0.035, 30)) : 0;
@@ -211,6 +218,18 @@ export function UnitDetailDialog({
               <p className="mt-0.5 text-lg font-bold text-[var(--accent)]">
                 HK${unit.price.toLocaleString()}
               </p>
+              {unit.priceListNo && priceListPdfUrl && (
+                <a
+                  href={`${priceListPdfUrl}${unit.priceListPage ? `#page=${unit.priceListPage}` : ''}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-flex items-center gap-1 text-xs text-[var(--accent)] hover:underline"
+                >
+                  {t('priceListNoPrefix')}{unit.priceListNo}{t('priceListNoSuffix')}
+                  {unit.priceListPage ? ` · p.${unit.priceListPage}` : ''}
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
             </div>
             <div className="rounded-lg bg-[var(--surface-muted)] p-3">
               <p className="text-xs text-[var(--text-muted)]">{t('saleableArea')}</p>
@@ -292,26 +311,35 @@ export function UnitDetailDialog({
             <h2 className="text-xs font-bold text-[var(--text-muted)]">
               {t('mortgageEstimate')}
             </h2>
-            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
-                <p className="font-semibold">{t('greenFormMortgage')}</p>
-                <p className="mt-0.5 text-[var(--text-muted)]">
-                  {t('downPayment')}{greenDown.toLocaleString()} {t('monthlyPayment')}{greenMonthly.toLocaleString()}
-                </p>
-              </div>
-              <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
-                <p className="font-semibold">{t('whiteFormMortgage')}</p>
+            {isHkhs ? (
+              <div className="mt-2 rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
+                <p className="font-semibold">{t('hkhsMortgage')}</p>
                 <p className="mt-0.5 text-[var(--text-muted)]">
                   {t('downPayment')}{whiteDown.toLocaleString()} {t('monthlyPayment')}{whiteMonthly.toLocaleString()}
                 </p>
               </div>
-            </div>
+            ) : (
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
+                  <p className="font-semibold">{t('greenFormMortgage')}</p>
+                  <p className="mt-0.5 text-[var(--text-muted)]">
+                    {t('downPayment')}{greenDown.toLocaleString()} {t('monthlyPayment')}{greenMonthly.toLocaleString()}
+                  </p>
+                </div>
+                <div className="rounded-md bg-[var(--surface-muted)] px-3 py-2 text-xs">
+                  <p className="font-semibold">{t('whiteFormMortgage')}</p>
+                  <p className="mt-0.5 text-[var(--text-muted)]">
+                    {t('downPayment')}{whiteDown.toLocaleString()} {t('monthlyPayment')}{whiteMonthly.toLocaleString()}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Same Stack Floor Comparison */}
           <div className="mt-4">
             <h2 className="text-xs font-bold text-[var(--text-muted)]">
-              {t('otherFloorsPrefix')}{formatAddress({ block: unit.block, unit: unit.unit })}{t('otherFloorsSuffix')}
+              {t('otherFloorsPrefix')}{formatAddress({ block: unit.block, unit: unit.unit, blockStyle: unit.blockStyle, flatStyle: unit.flatStyle })}{t('otherFloorsSuffix')}
             </h2>
             <div className="mt-2 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto pr-1">
               {sameStackUnits.map((other) => {

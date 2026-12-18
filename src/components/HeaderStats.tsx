@@ -26,6 +26,13 @@ export function HeaderStats({
       : '0.0';
 
   const onePersonQuota = statusData.quotas['一人申請者'];
+  const isHkhs = estateMeta.schemeId === 'hkhs2026';
+  const priceLists = estateMeta.priceLists?.length
+    ? estateMeta.priceLists
+    : [{ no: unitsData.priceListNo, date: unitsData.priceListDate, url: unitsData.sourceUrl }];
+  const showStaleWarning =
+    estateMeta.salesStarted !== false &&
+    Date.now() - Date.parse(statusData.lastUpdatedIso) > 86400000;
 
   return (
     <header className="space-y-4">
@@ -41,10 +48,16 @@ export function HeaderStats({
             <div>
               <div><Availability count={statusData.totalAvailable} total={statusData.totalUnits}/>
                 {english ? ` (${remainPct}%)` : `（${remainPct}%）`}</div>
-              <span>{!english && t('onePersonQuota')} <strong className="text-[var(--text-main)]">{onePersonQuota ?? '—'}</strong> {english ? t('onePersonQuota') : t('quotaSuffix')}</span>
+              {onePersonQuota !== undefined ? (
+                <span>{!english && t('onePersonQuota')} <strong className="text-[var(--text-main)]">{onePersonQuota}</strong> {english ? t('onePersonQuota') : t('quotaSuffix')}</span>
+              ) : isHkhs ? (
+                <span>{estateMeta.salesStarted === false ? t('hkhsPreSaleNote') : t('hkhsRegisterNote')}</span>
+              ) : (
+                <span>{!english && t('onePersonQuota')} <strong className="text-[var(--text-main)]">—</strong> {english ? t('onePersonQuota') : t('quotaSuffix')}</span>
+              )}
             </div>
             {Boolean(estateMeta.totalSelected) && <span>{english ? `${flatCount(estateMeta.totalSelected ?? 0)} selected` : `已選 ${estateMeta.totalSelected} 伙`}{t('selectedExcludingSales')}</span>}
-            <span>{t('schemeScope')}</span>
+            <span>{isHkhs ? t('hkhsSchemeScope') : t('schemeScope')}</span>
           </div>
           <div className="flex flex-col gap-1 sm:items-end">
             <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]">
@@ -57,16 +70,19 @@ export function HeaderStats({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
             >
-              {t('authorityWebsite')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              {isHkhs ? t('hkhsWebsite') : t('authorityWebsite')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
-            <a
-              href={unitsData.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
-            >
-              {t('priceList')} {unitsData.priceListNo}{english ? ' (' : '（'}{unitsData.priceListDate}{english ? ')' : '）'} <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
+            {priceLists.map((pl, idx) => (
+              <a
+                key={pl.no ?? idx}
+                href={pl.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent)]"
+              >
+                {t('priceList')} {pl.no}{english ? ' (' : '（'}{pl.date}{english ? ')' : '）'} <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            ))}
             <a
               href={estateMeta.salesBrochureUrl}
               target="_blank"
@@ -80,7 +96,7 @@ export function HeaderStats({
         </div>
       </div>
 
-      {Date.now() - Date.parse(statusData.lastUpdatedIso) > 86400000 && <p role="status" className="text-xs text-amber-600">{t('staleData')}</p>}
+      {showStaleWarning && <p role="status" className="text-xs text-amber-600">{t('staleData')}</p>}
       {estateMeta.registerFailed && <p role="status" className="text-xs text-amber-600">{t('registerUpdateFailed')}</p>}
       {estateMeta.statusFailed && <p role="status" className="text-sm text-amber-600">{t('courtUpdateFailed')}</p>}
       {isPlaceholderFloorplan && !noticeDismissed && (

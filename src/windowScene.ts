@@ -7,9 +7,9 @@ export type Building={name:string;base:number;top:number;floors:number|null;poin
 import centres from './sceneCentres.json';
 import type {EstateSlug, EstateIndexEntry} from './types';
 export type World={slug:EstateSlug;routes:Record<string,number[][][]>;near:Uint16Array;far:Uint16Array;buildings:Building[]};
-type Section={first:number;base:number;last:number;roof:number;page:number;short?:Record<number,number>};
-function section(first:number,base:number,last:number,roof:number,page:number,short?:Record<number,number>):Section{
-  return {first,base,last,roof,page,short};
+type Section={first:number;base:number;last:number;roof:number;page:number;step?:number;short?:Record<number,number>};
+function section(first:number,base:number,last:number,roof:number,page:number,short?:Record<number,number>,step?:number):Section{
+  return {first,base,last,roof,page,short,step};
 }
 // PDF page numbers include the cover. Short wings use the final residential
 // floor specified in the brochure, independent of gaps in the price list.
@@ -26,13 +26,31 @@ export const sections:Record<EstateSlug,Record<string,Section>>={
   'yu-fung':{
     A:section(2,18.85,15,2.8,127),B:section(2,19.65,38,2.8,128),
     C:section(2,19.65,39,2.8,129,{17:28,18:28,19:28}),D:section(2,17.9,29,2.8,130)
+  },
+  'hemma-sky':{
+    '1A':section(1,16,40,2.8,0,undefined,2.8),
+    '1B':section(1,16,40,2.8,0,undefined,2.8),
+    '2A':section(1,16,40,2.8,0,undefined,2.8),
+    '2B':section(1,16,40,2.8,0,undefined,2.8)
+  },
+  'hemma-sapphire':{
+    '1A':section(1,204.1,21,2.8,0,undefined,2.8),
+    '1B':section(1,204.1,21,2.8,0,undefined,2.8),
+    '2A':section(1,203.5,15,2.8,0,undefined,2.8),
+    '2B':section(1,203.5,15,2.8,0,undefined,2.8),
+    '3A':section(1,203.5,15,2.8,0,undefined,2.8),
+    '3B':section(1,203.5,15,2.8,0,undefined,2.8),
+    '4A':section(1,203.5,15,2.8,0,undefined,2.8),
+    '4B':section(1,203.5,15,2.8,0,undefined,2.8),
+    '5A':section(1,203.5,21,2.8,0,undefined,2.8),
+    '5B':section(1,203.5,21,2.8,0,undefined,2.8)
   }
 };
 export function xy(slug:EstateSlug,{lat:y,lng:x}:{lat:number;lng:number}){
   const [lat,lng]=centres[slug];
   return [(x-lng)*102930,(y-lat)*110750];
 }
-export const level=(s:Section,floor:number)=>s.base+(floor-s.first)*2.75;
+export const level=(s:Section,floor:number)=>s.base+(floor-s.first)*(s.step??2.75);
 export const rad=Math.PI/180;
 export async function loadWorld(slug:EstateSlug,signal:AbortSignal):Promise<World>{
   async function read(name:string){
@@ -71,7 +89,7 @@ export function court(estate:EstateIndexEntry,plan:ReturnType<typeof useEstatePl
     const s=sections[slug][block];
     const last=s.short?.[unit]??s.last;
     return [{
-      local:true,name:formatAddress({ estate: estate.name, block, unit })+t('wingSuffix'),base:s.base,
+      local:true,name:formatAddress({ estate: estate.name, block, unit, blockStyle: estate.blockStyle, flatStyle: estate.flatStyle })+t('wingSuffix'),base:s.base,
       top:level(s,last)+s.roof,floors:last-s.first+1,
       points:plan.config.units[i].points.map(([x,y])=>xy(slug,maps[slug].position(x,y)))
     }];

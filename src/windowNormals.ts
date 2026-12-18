@@ -7,7 +7,7 @@ import type { EstateSlug, FloorplanCoordsData } from './types';
 // Mark the main living/dining window bank, excluding kitchen and bathroom vents.
 type WindowLine = [number,number,number];
 type Sheet = { north: number; windows: WindowLine[] };
-const sheets: Record<EstateSlug,Record<string,Sheet>> = {
+const sheets: Partial<Record<EstateSlug,Record<string,Sheet>>> = {
   'long-fung': {
     // PDF pp.24, 30/32, 36, 42/44
     A: {north:-47, windows:[
@@ -103,10 +103,26 @@ const sheets: Record<EstateSlug,Record<string,Sheet>> = {
 
 const names = english ? ['N','NE','E','SE','S','SW','W','NW'] : ['北','東北','東','東南','南','西南','西','西北'];
 
+function localizeUnit(unit: FloorplanCoordsData['blocks'][string]['units'][string]) {
+  if (unit.windowBearing === undefined) return;
+  const bearing = unit.windowBearing;
+  unit.windowDir = names[Math.round(bearing/45)%8] + (english ? ' ≈' : ' 約') + Math.round(bearing)%360 + '°';
+  if (english && unit.positionDir) unit.positionDir = unit.positionDir.replace(/北/g,'N').replace(/南/g,'S').replace(/東/g,'E').replace(/西/g,'W').replace(/([EW])([NS])/,'$2$1');
+  unit.orientation = english ? unit.windowDir : '窗向' + unit.windowDir + ' · 大廈' + unit.positionDir + '面';
+}
+
 export function applyWindowNormals(slug: EstateSlug, data: FloorplanCoordsData) {
+  if (data.isPlaceholder) return;
+  const estateSheets = sheets[slug];
   for (const [block, config] of Object.entries(data.blocks)) {
-    const sheet = sheets[slug][block];
-    if (!sheet || data.isPlaceholder) continue;
+    const sheet = estateSheets?.[block];
+    if (!sheet) {
+      for (const unit of Object.values(config.units)) localizeUnit(unit);
+      for (const variant of config.floorVariants ?? []) {
+        for (const other of Object.values(variant.units ?? {})) localizeUnit(other);
+      }
+      continue;
+    }
     sheet.windows.forEach(([x,y,tangent], index) => {
       const unit = config.units[index+1];
       if (!unit?.labelPoint) return;
@@ -118,9 +134,7 @@ export function applyWindowNormals(slug: EstateSlug, data: FloorplanCoordsData) 
       const bearing = (tangent + (inward ? 180 : 0) - sheet.north + 360) % 360;
       unit.windowBearing = bearing;
       unit.windowPoint = [2*x,2*y];
-      unit.windowDir = names[Math.round(bearing/45)%8] + (english ? ' ≈' : ' 約') + Math.round(bearing)%360 + '°';
-      if (english && unit.positionDir) unit.positionDir = unit.positionDir.replace(/北/g,'N').replace(/南/g,'S').replace(/東/g,'E').replace(/西/g,'W').replace(/([EW])([NS])/,'$2$1');
-      unit.orientation = english ? unit.windowDir : '窗向' + unit.windowDir + ' · 大廈' + unit.positionDir + '面';
+      localizeUnit(unit);
       for (const variant of config.floorVariants ?? []) {
         const other = variant.units?.[index+1];
         if (other) Object.assign(other, {positionDir: unit.positionDir, windowDir: unit.windowDir, windowBearing: bearing, orientation: unit.orientation});
