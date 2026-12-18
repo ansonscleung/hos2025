@@ -1,3 +1,4 @@
+import { calcMonthlyMortgage } from '../mortgage';
 import { t, english, formatAddress, compactPrice } from '../i18n';
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
@@ -19,12 +20,7 @@ interface UnitDetailDialogProps {
   onSelectUnit: (unit: MergedUnit) => void;
 }
 
-function calcMonthlyMortgage(loanAmount: number, annualRate: number, years: number): number {
-  const r = annualRate / 12;
-  const n = years * 12;
-  if (r <= 0) return loanAmount / n;
-  return (loanAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-}
+
 
 export function UnitDetailDialog({
   estateSlug,

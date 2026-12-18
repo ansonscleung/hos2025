@@ -44,6 +44,7 @@ jobs:
       - name: Check sales and transaction registers
         run: |
           pip install -r scripts/requirements.txt
+          python scripts/hkhs_register.py
           python scripts/fetch_daily_status.py
 
       - name: Commit data changes and decide whether to publish
@@ -57,7 +58,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "chore(data): sync HOS sales and transaction registers"
             git push origin HEAD:main
-          elif [[ "$SKIP_UNCHANGED" == true ]] && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/estates.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/estates.json; then
+          elif [[ "$SKIP_UNCHANGED" == true ]] && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/estates.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/estates.json && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/hkhs/sapphire.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/hkhs/sapphire.json && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/hkhs/sky.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/hkhs/sky.json; then
             echo "No changes, Pages is current. Skipping deployment." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
