@@ -1,10 +1,17 @@
 import { useMemo } from 'react';
 import transforms from '../estateTransforms.json';
+import { maps } from '../mapProjection';
 import type { EstateIndexEntry, FloorplanCoordsData, FloorplanUnitCoord } from '../types';
 import type { useEstateData } from '../hooks/useEstateData';
 import { InteractiveFloorplan } from './InteractiveFloorplan';
 
-const pages = { 'kai-yeung': 23, 'wui-hei': 19, 'ying-fai': 23, 'long-fung': 20, 'yu-fung': 26 };
+const pages: Partial<Record<EstateIndexEntry['slug'], number>> = {
+  'kai-yeung': 23,
+  'wui-hei': 19,
+  'ying-fai': 23,
+  'long-fung': 20,
+  'yu-fung': 26,
+};
 
 export interface EstateProps {
   measure: string;
@@ -21,18 +28,24 @@ export interface EstateProps {
   select: (block: string, unit: number) => void;
 }
 
+type TransformBlock = {
+  matrix: number[];
+  unitIds?: number[];
+  labels: number[][];
+};
+
 // Each PDF label is a unique target across all blocks. Project the single-floor
 // polygons into brochure coordinates at 4x scale for the shared SVG renderer.
 export function useEstatePlan({estate,coords,stacks}: Pick<EstateProps,'estate'|'coords'|'stacks'>) {
   return useMemo(() => {
-    const { north, blocks } = transforms[estate.slug];
+    const { north, blocks } = transforms[estate.slug] as { north: number; blocks: Record<string, TransformBlock> };
     const units: Record<string, FloorplanUnitCoord> = {};
     const targets: { block: string; unit: number }[] = [];
     const summary: EstateProps['stacks'][string] = new Map();
-    for (const [id, { matrix, labels }] of Object.entries(blocks)) {
+    for (const [id, { matrix, labels, unitIds }] of Object.entries(blocks)) {
       const [a, b, c, d] = matrix;
       labels.forEach(([x, y], index) => {
-        const unit = index + 1;
+        const unit = unitIds?.[index] ?? index + 1;
         const source = coords.blocks[id]?.units[unit];
         if (!source) return;
         const key = targets.length;
@@ -50,11 +63,13 @@ export function useEstatePlan({estate,coords,stacks}: Pick<EstateProps,'estate'|
         };
       });
     }
+    const page = pages[estate.slug];
+    const hasPlates = maps[estate.slug].hasBrochurePlates;
     return {
       targets, summary,
-      config: { units, image: 'floorplans/' + estate.slug + '/layout.png',
+      config: { units, image: hasPlates ? 'floorplans/' + estate.slug + '/layout.png' : '',
         width: 4762.2, height: 3367.56, compassAngle: north },
-      brochure: estate.salesBrochureUrl + '#page=' + pages[estate.slug],
+      brochure: page ? estate.salesBrochureUrl + '#page=' + page : estate.salesBrochureUrl,
     };
   }, [estate, coords, stacks]);
 
@@ -65,6 +80,7 @@ export function EstatePlan({ measure, filtered, estate, coords, stacks, northUp,
   return (
     <InteractiveFloorplan
       estateSlug={estate.slug} estateName={estate.name} block={block}
+      blockStyle={estate.blockStyle} flatStyle={estate.flatStyle}
       config={plan.config} mode="estate" measure={measure} filtered={filtered} overview={plan}
       northUp={northUp} onToggleNorthUp={toggleNorth}
       expanded={expanded} onToggleExpanded={toggleExpanded}

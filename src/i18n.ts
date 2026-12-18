@@ -1,4 +1,5 @@
 import { messages } from './messages';
+import type { BlockStyle, FlatStyle } from './types';
 
 function readLanguage() {
   const requested = new URLSearchParams(location.search).get('lang');
@@ -14,7 +15,7 @@ function readLanguage() {
 export const language = readLanguage();
 export const english = language === 'en';
 document.documentElement.lang = language;
-if (english) document.title = 'HOS 2025';
+if (english) document.title = 'HOS 2025 · HKHS 2026';
 
 export function switchLanguage() {
   const next = english ? 'zh-HK' : 'en';
@@ -33,12 +34,20 @@ export function t(key: keyof typeof messages, values?: Record<string, string | n
   return values ? text.replace(/\{(\w+)\}/g, (token, name) => String(values[name] ?? token)) : text;
 }
 
-export function blockName(block: string) {
-  return english ? 'Block ' + block : block + '座';
+export function blockName(block: string, blockStyle: BlockStyle = 'block') {
+  return english ? (blockStyle === 'tower' ? 'Tower ' : 'Block ') + block : block + '座';
 }
 
-export function flatName(flat: number | string) {
-  return english ? 'Flat ' + flat : flat + '室';
+export function flatCode(flat: number | string, flatStyle: FlatStyle = 'number') {
+  if (flatStyle === 'letter' && typeof flat === 'number') {
+    return String.fromCharCode(64 + flat);
+  }
+  return String(flat);
+}
+
+export function flatName(flat: number | string, flatStyle: FlatStyle = 'number') {
+  const code = flatCode(flat, flatStyle);
+  return english ? 'Flat ' + code : code + '室';
 }
 
 export function compactPrice(price: number) {
@@ -53,16 +62,18 @@ type AddressParts = {
   estate?: string;
   block?: string;
   floor?: number;
-  unit?: number;
+  unit?: number | string;
+  blockStyle?: BlockStyle;
+  flatStyle?: FlatStyle;
 };
 
 // Tables and stack views omit the parts already shown in their headings.
-export function formatAddress({ estate, block, floor, unit }: AddressParts) {
+export function formatAddress({ estate, block, floor, unit, blockStyle, flatStyle }: AddressParts) {
   const parts = [
     estate,
-    block && blockName(block),
+    block && blockName(block, blockStyle),
     floor != null && floor + t('floorSuffix'),
-    unit != null && flatName(unit),
+    unit != null && flatName(unit, flatStyle),
   ].filter(Boolean);
   return english ? parts.reverse().join(', ') : parts.join(' ');
 }

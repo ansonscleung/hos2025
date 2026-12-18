@@ -146,6 +146,8 @@ export function UnitTable({
                         unit: u.unit, floor: u.floor,
                         block: cross || allBlocks ? u.block : undefined,
                         estate: cross ? u.estate : undefined,
+                        blockStyle: u.blockStyle,
+                        flatStyle: u.flatStyle,
                       })}</span>
                     </th>
                     <td className="col-area">
@@ -170,6 +172,7 @@ export function UnitTable({
                       <span className="font-semibold">HK${u.price.toLocaleString()}</span>
                       <span className="ml-1.5 text-xs text-[var(--text-muted)]">
                         ${u.pricePerSqft.toLocaleString()}{t('perSqFt')}
+                        {u.slug === 'hemma-sapphire' && u.priceListNo ? ` · №${u.priceListNo}` : ''}
                       </span>
                     </td>
                     <td className="col-status">

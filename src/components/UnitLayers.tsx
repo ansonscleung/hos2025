@@ -1,4 +1,4 @@
-import { t, heatMapLabel, formatAddress, statusCount } from '../i18n';
+import { t, heatMapLabel, formatAddress, flatCode, statusCount } from '../i18n';
 import { HeatLegend, heatStyle } from './HeatLegend';
 import { useEffect, useState, type ReactNode } from 'react';
 import L from 'leaflet';
@@ -18,7 +18,9 @@ function destination(origin: L.LatLng, degrees: number, metres: number) {
 }
 
 export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: L.Map; toolbar: ReactNode; settings: ReactNode}) {
-  const {block, selected, select, filtered, measure, onList} = props;
+  const {block, selected, select, filtered, measure, onList, estate} = props;
+  const blockStyle = estate.blockStyle;
+  const flatStyle = estate.flatStyle;
   const plan = useEstatePlan(props);
   const geo = maps[props.estate.slug];
   const {position} = geo;
@@ -44,7 +46,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
   }, [map]);
 
   useEffect(() => {
-    if (!layout) return;
+    if (!layout || !plan.config.image) return;
     // The square SVG and the unit polygons share a centre, rotation and scale.
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns,'svg');
@@ -99,7 +101,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
         fillColor: fill, fillOpacity: opacity,
         smoothFactor: .2, bubblingMouseEvents:false,
       }).addTo(group);
-      const name = formatAddress(target);
+      const name = formatAddress({ ...target, blockStyle, flatStyle });
       const label = name + ' · ' + statusCount(measure, n, total) + t('windowDirectionPrefix') + unit.windowDir;
       const pick = () => select(target.block,target.unit);
       shape.on('click',pick);
@@ -117,7 +119,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
       });
       if (zoom >= Math.min(initialZoom, 18.5) || active) {
         const badge = document.createElement('span');
-        badge.textContent = zoom >= 21.5 ? target.block + target.unit + ' · ' + n + '/' + total : String(n);
+        badge.textContent = zoom >= 21.5 ? target.block + flatCode(target.unit, flatStyle) + ' · ' + n + '/' + total : String(n);
         if (zoom < 19.25) {
           badge.style.font = 'bold ' + (zoom < 18.75 ? '9px/10px' : '10px/11px') + ' system-ui';
           badge.style.padding = '0';
@@ -152,7 +154,7 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
       <select className="pick-input" aria-label={t('chooseBlockAndFlat')} value={index}
         onChange={e=>{const t=plan.targets[+e.target.value]; if(t) select(t.block,t.unit); else if(selected) select(block,selected);}}>
         <option value="-1">{t('chooseFlatForDirection')}</option>
-        {plan.targets.map((item,i)=>visible(item.block) && <option key={i} value={i}>{formatAddress(item)} · {statusCount(measure, plan.summary.get(i)?.available ?? 0)}</option>)}
+        {plan.targets.map((item,i)=>visible(item.block) && <option key={i} value={i}>{formatAddress({ ...item, blockStyle, flatStyle })} · {statusCount(measure, plan.summary.get(i)?.available ?? 0)}</option>)}
       </select>
       {toolbar}
       {heat && <div className="sm:ml-auto"><HeatLegend measure={measure} filtered={filtered}/></div>}
@@ -160,14 +162,14 @@ export function UnitLayers({map, toolbar, settings, ...props}: MapProps & {map: 
     <div id="map-layers" hidden={!settings}>
       {settings && <div className="flex flex-wrap items-center gap-3 rounded-lg bg-[var(--surface-muted)] p-2">
         {settings}
-      <label><input type="checkbox" checked={layout} onChange={e=>setLayout(e.target.checked)}/> {t('courtLayout')}</label>
+      {geo.hasBrochurePlates && <label><input type="checkbox" checked={layout} onChange={e=>setLayout(e.target.checked)}/> {t('courtLayout')}</label>}
       <label><input type="checkbox" checked={heat} onChange={e=>setHeat(e.target.checked)}/> {heatMapLabel(measure)}</label>
       <label><input type="checkbox" checked={fan} onChange={e=>setFan(e.target.checked)}/> {t('windowDirection')}</label>
-      <a href={plan.brochure} target="_blank" rel="noreferrer" className="text-[var(--accent)]">{t('layoutPlanPage')}</a>
+      {geo.hasBrochurePlates && <a href={plan.brochure} target="_blank" rel="noreferrer" className="text-[var(--accent)]">{t('layoutPlanPage')}</a>}
       </div>}
     </div>
     {coord && stack ? <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--surface-muted)] p-2">
-      <strong>{formatAddress({ block, unit: selected! })} · {stack.areaSqft} {t('areaSeparator')} {filtered?t('matchingSeparator'):''}{statusCount(measure, stack.available, stack.total)}</strong>
+      <strong>{formatAddress({ block, unit: selected!, blockStyle, flatStyle })} · {stack.areaSqft} {t('areaSeparator')} {filtered?t('matchingSeparator'):''}{statusCount(measure, stack.available, stack.total)}</strong>
       <span>{t('mainWindows')} {coord.windowDir}</span>
       {fan && origin && bearing !== undefined && <>
         <select className="pick-input" aria-label={t('fieldOfView')} value={angle} onChange={e=>setAngle(+e.target.value)}>

@@ -4,5 +4,6 @@ export function unitType(area: number) {
   if (area < 300) return { category: 'studio', label: t('largeStudio') };
   if (area <= 410) return { category: 'oneBed', label: t('oneBedroom') };
   if (area <= 480) return { category: 'twoBed', label: t('smallTwoBedroom') };
-  return { category: 'twoBed', label: t('largeTwoBedroom') };
+  if (area <= 580) return { category: 'twoBed', label: t('largeTwoBedroom') };
+  return { category: 'threeBed', label: t('threeBedroom') };
 }

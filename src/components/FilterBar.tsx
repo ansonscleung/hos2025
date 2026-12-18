@@ -5,8 +5,11 @@ import { useState, type KeyboardEvent } from 'react';
 import type {
   AreaCategory,
   BlockId,
+  BlockStyle,
+  FlatStyle,
   FloorplanMode,
   FloorplanVariant,
+  PriceListRef,
   StatusData,
   StatusFilter,
 } from '../types';
@@ -15,6 +18,9 @@ interface FilterBarProps {
   originalPlan: boolean;
   toggleOriginal: () => void;
   blocks: BlockId[];
+  blockStyle?: BlockStyle;
+  flatStyle?: FlatStyle;
+  priceLists?: PriceListRef[];
   activeBlock: BlockId;
   onSelectBlock: (block: BlockId) => void;
   statusData: StatusData;
@@ -37,7 +43,7 @@ interface FilterBarProps {
 }
 
 export function FilterBar({
-  blocks: estateBlocks, originalPlan, toggleOriginal,
+  blocks: estateBlocks, blockStyle = 'block', flatStyle = 'number', priceLists, originalPlan, toggleOriginal,
   activeBlock,
   onSelectBlock,
   statusData,
@@ -57,10 +63,10 @@ export function FilterBar({
   const blocks = ['estate', ...estateBlocks];
   const [expanded, setExpanded] = useState(false);
   const extraCount = [filters.minPrice, filters.minArea, filters.maxArea, filters.minFloor,
-    filters.maxFloor, filters.maxPsf, filters.exclude].filter(Boolean).length;
+    filters.maxFloor, filters.maxPsf, filters.exclude, filters.priceList].filter(Boolean).length;
   const summary = [
     statusFilter === 'available' ? t('availableOnly') : statusFilter === 'selected' ? t('selectedOnly') : statusFilter === 'sold' ? t('soldOnly') : t('allFlats'),
-    {all:'', studio:t('studio'), oneBed:t('oneBedroom'), twoBed:t('twoBedrooms')}[areaCategory],
+    {all:'', studio:t('studio'), oneBed:t('oneBedroom'), twoBed:t('twoBedrooms'), threeBed:t('threeBedrooms')}[areaCategory],
     maxPriceWan && '≤ ' + maxPriceWan + t('tenThousandDollars'), searchQuery, floorOnly && t('thisFloor'),
     filters.salePeriod && {today:t('soldToday'), week:t('soldLastWeek'), custom:t('customTransactionDates')}[filters.salePeriod],
     extraCount > 0 && t('extraCountPrefix') + extraCount + t('extraCountSuffix'),
@@ -113,7 +119,7 @@ export function FilterBar({
                   className="flex-1 whitespace-nowrap cursor-pointer px-0.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition-colors hover:text-[var(--accent)]"
                 >
                   {blk === 'estate' ? t('layoutPlan') : <>
-                    {blockName(blk)}
+                    {blockName(blk, blockStyle)}
                     <span className="block text-[11px] font-medium tabular-nums sm:ml-1.5 sm:inline">
                       <span className="sm:hidden">{statusCount(t('remaining'), stats?.available ?? 0)}</span>
                       <span className="hidden sm:inline">{statusCount(t('remaining'), stats?.available ?? 0, stats?.total)}</span>
@@ -195,7 +201,7 @@ export function FilterBar({
         )}
         <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
           {!expanded && selectedUnitStack !== null && <button className="pick-btn" onClick={onClearUnitStack}>
-            {formatAddress({ block: activeBlock, unit: selectedUnitStack })} <X size={13}/>
+            {formatAddress({ block: activeBlock, unit: selectedUnitStack, blockStyle, flatStyle })} <X size={13}/>
           </button>}
           <button type="button" className="pick-btn max-w-full" aria-expanded={expanded} aria-controls="unit-filters"
             onClick={()=>setExpanded(v=>!v)}>
@@ -244,6 +250,7 @@ export function FilterBar({
           <option value="studio">{t('studio')}</option>
           <option value="oneBed">{t('oneBedroom')}</option>
           <option value="twoBed">{t('twoBedrooms')}</option>
+          <option value="threeBed">{t('threeBedrooms')}</option>
         </select>
 
         <div className="flex items-center gap-1.5">
@@ -271,7 +278,7 @@ export function FilterBar({
           <input
             type="search"
             aria-label={t('searchFloorOrFlat')}
-            placeholder={t('flatSearchExample')}
+            placeholder={flatStyle === 'letter' ? t('hkhsFlatSearchExample') : t('flatSearchExample')}
             value={searchQuery}
             onChange={(e) => onChangeSearchQuery(e.target.value)}
             className="h-8 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-page)] pl-8 pr-2.5 text-xs"
@@ -288,7 +295,7 @@ export function FilterBar({
             onClick={onClearUnitStack}
             className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-semibold text-[var(--accent-text)]"
           >
-            {t('activeFilter')}{formatAddress({ block: activeBlock, unit: selectedUnitStack })}
+            {t('activeFilter')}{formatAddress({ block: activeBlock, unit: selectedUnitStack, blockStyle, flatStyle })}
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         )}
@@ -319,8 +326,18 @@ export function FilterBar({
             value={filters.saleTo} onChange={e=>patch({saleTo:e.target.value})}/></label>
           {filters.saleTo && filters.saleFrom > filters.saleTo && <span role="alert">{t('invalidDateRange')}</span>}
         </>}
+        {priceLists && priceLists.length > 1 && (
+          <label className="flex items-center gap-1">{t('filterByPriceList')}
+            <select className="pick-input" value={filters.priceList} onChange={e=>patch({priceList: e.target.value})}>
+              <option value="">{t('allPriceLists')}</option>
+              {priceLists.map(pl => (
+                <option key={pl.no} value={String(pl.no)}>№{pl.no} ({pl.date})</option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className="flex items-center gap-1">{t('exclude')}
-          <input className="pick-input w-40" placeholder={t('exclusionExample')} value={filters.exclude}
+          <input className="pick-input w-40" placeholder={flatStyle === 'letter' ? t('hkhsExclusionExample') : t('exclusionExample')} value={filters.exclude}
             onChange={e=>patch({exclude:e.target.value})}/>
         </label>
       </div>

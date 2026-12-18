@@ -10,13 +10,13 @@ const modes = ["streetMap", "locationPlan", "mapOverlay"] as const;
 type Mode = typeof modes[number];
 export default function LocationMap(props: MapProps) {
   const {estate} = props;
-  const {bounds,site,page,buildings} = maps[estate.slug];
+  const {bounds,site,page,buildings,hasBrochurePlates} = maps[estate.slug];
   const base = import.meta.env.BASE_URL + 'floorplans/' + estate.slug + '/';
   const focus = props.overview ? undefined : props.block;
   const [ready, setReady] = useState<L.Map | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
-  const layers = useRef<{ map: L.Map; tiles: L.TileLayer; image: L.ImageOverlay } | null>(null);
+  const layers = useRef<{ map: L.Map; tiles: L.TileLayer; image: L.ImageOverlay | null } | null>(null);
   const [mode, setMode] = useState<Mode>("streetMap");
   const [layersOpen, setLayersOpen] = useState(false);
   const [opacity, setOpacity] = useState(50);
@@ -40,12 +40,14 @@ export default function LocationMap(props: MapProps) {
     tiles.on('tileerror', () => {
       if (!loaded && map.hasLayer(tiles)) {
         setOffline(true);
-        setMode("locationPlan");
+        if (hasBrochurePlates) setMode("locationPlan");
       }
     });
-    const image = L.imageOverlay(base + 'location.png', bounds, {
-      pane: 'brochure', alt: estate.name+t('locationPlanSuffix'), attribution: t('mapAttribution'),
-    }).on('error', () => setImageError(true));
+    const image = hasBrochurePlates
+      ? L.imageOverlay(base + 'location.png', bounds, {
+          pane: 'brochure', alt: estate.name+t('locationPlanSuffix'), attribution: t('mapAttribution'),
+        }).on('error', () => setImageError(true))
+      : null;
     setReady(map);
     L.control.scale({imperial: false}).addTo(map);
     map.on('moveend', () => setOutside(!map.getBounds().intersects(bounds)));
@@ -64,12 +66,14 @@ export default function LocationMap(props: MapProps) {
 
   useEffect(() => {
     const {map, tiles, image} = layers.current!;
-    if (mode === "locationPlan") tiles.remove();
+    if (mode === "locationPlan" && image) tiles.remove();
     else if (!map.hasLayer(tiles)) tiles.addTo(map);
-    if (mode === "streetMap") image.remove();
-    else {
-      image.setOpacity(mode === "mapOverlay" ? opacity / 100 : 1);
-      if (!map.hasLayer(image)) image.addTo(map);
+    if (image) {
+      if (mode === "streetMap") image.remove();
+      else {
+        image.setOpacity(mode === "mapOverlay" ? opacity / 100 : 1);
+        if (!map.hasLayer(image)) image.addTo(map);
+      }
     }
   }, [mode, opacity]);
 
@@ -93,11 +97,13 @@ export default function LocationMap(props: MapProps) {
           </button>}
         </>}
         settings={layersOpen && <>
-        <div className="inline-flex max-w-full flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5">
-          {modes.map(m => <button key={m} className="plan-mode max-sm:px-2" aria-pressed={mode === m}
-            onClick={() => setMode(m)}>{t(m)}</button>)}
-        </div>
-        {mode === "mapOverlay" && <>
+        {hasBrochurePlates && (
+          <div className="inline-flex max-w-full flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5">
+            {modes.map(m => <button key={m} className="plan-mode max-sm:px-2" aria-pressed={mode === m}
+              onClick={() => setMode(m)}>{t(m)}</button>)}
+          </div>
+        )}
+        {hasBrochurePlates && mode === "mapOverlay" && <>
           <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2"><Layers size={14}/>{t('planOpacity')}
             <input className="w-28" type="range" min="0" max="100" value={opacity}
@@ -106,23 +112,23 @@ export default function LocationMap(props: MapProps) {
           {[25,50,75,100].map(n => <button className="pick-btn" key={n} aria-pressed={n===opacity} onClick={()=>setOpacity(n)}>{n}%</button>)}
           </div>
         </>}
-        <a className="text-[var(--accent)]" href={estate.salesBrochureUrl+'#page='+page} target="_blank" rel="noreferrer">{t('locationPlanPage')}</a>
+        {hasBrochurePlates && <a className="text-[var(--accent)]" href={estate.salesBrochureUrl+'#page='+page} target="_blank" rel="noreferrer">{t('locationPlanPage')}</a>}
         </>}
       />}
-      {offline && <p role="status">{t('streetMapUnavailable')}</p>}
+      {offline && hasBrochurePlates && <p role="status">{t('streetMapUnavailable')}</p>}
       {imageError && <p role="alert">{t('locationPlanUnavailable')}</p>}
-      {outside && mode !== "streetMap" && <button className="pick-btn" onClick={reset}>{t('outsidePlan')}</button>}
+      {outside && mode !== "streetMap" && hasBrochurePlates && <button className="pick-btn" onClick={reset}>{t('outsidePlan')}</button>}
       <div ref={container} className="relative isolate z-0 h-[clamp(420px,72vh,740px)] rounded-lg border border-[var(--border-subtle)] bg-slate-100 text-slate-900 fullscreen:h-full"
         style={fullscreen ? { height: 'calc(100dvh - 12rem)' } : undefined} aria-label={estate.name+t('nearbyStreets')}/>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span>{t('mapDisclaimer')}</span>
         <a className="inline-flex items-center gap-1 text-[var(--accent)]" href={"https://www.google.com/maps/search/?api=1&query="+site.join(",")} target="_blank" rel="noreferrer">Google Maps <ExternalLink size={13}/></a>
       </div>
-      <details>
+      {hasBrochurePlates && <details>
         <summary className="cursor-pointer font-semibold">{t('mapSources')}</summary>
         <img loading="lazy" className="my-2 w-full max-w-2xl rounded-md" src={base+'legend.png'} alt={estate.name+t('locationLegend')}/>
         <p>{t('brochureSourcePrefix')}{estate.name}{t('brochureSourceSuffix')}</p>
-      </details>
+      </details>}
     </section>
   );
 }
