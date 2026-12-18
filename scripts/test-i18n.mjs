@@ -16,6 +16,7 @@ for (const lang of ['zh-HK', 'en']) {
     const { Shortlist } = await server.ssrLoadModule('/src/components/Shortlist.tsx');
     const { defaults, makeFilter, queryBlock, address } = await server.ssrLoadModule('/src/selection.ts');
     const { switchLanguage, formatAddress, flatCount, statusCount, t } = await server.ssrLoadModule('/src/i18n.ts');
+    const { unitType } = await server.ssrLoadModule('/src/unitType.ts');
     const { FilterBar } = await server.ssrLoadModule('/src/components/FilterBar.tsx');
     const { HeaderStats } = await server.ssrLoadModule('/src/components/HeaderStats.tsx');
     const { EstateSwitcher } = await server.ssrLoadModule('/src/components/EstateSwitcher.tsx');
@@ -60,6 +61,44 @@ for (const lang of ['zh-HK', 'en']) {
     assert.equal(formatAddress({ unit: 6, floor: 25 }), lang === 'en' ? 'Flat 6, 25/F' : '25樓 6室');
     assert.equal(flatCount(1), lang === 'en' ? '1 flat' : '1 伙');
     assert.equal(flatCount(0), lang === 'en' ? '0 flats' : '0 伙');
+    assert.equal(unitType(657).category, 'threeBed');
+
+    // HKHS 2026 tower/letter formatting, filtering, and scheme switching
+    const hkhsUnit = {
+      slug: 'hemma-sky', id: '1A-12-A', block: '1A', floor: 12, unit: 1, unitLabel: 'A',
+      blockStyle: 'tower', flatStyle: 'letter', schemeId: 'hkhs2026', priceListNo: 1,
+      estate: lang === 'en' ? 'Hemma Sky' : '翱然',
+      price: 5000000, areaSqft: 430, status: 'available',
+    };
+    for (const query of ['1A-12-A', '1A12A', '1A座12樓A室', 'Tower 1A 12/F Flat A', 'Flat A, 12/F, Tower 1A', address(hkhsUnit)]) {
+      assert(makeFilter({ ...defaults, query })(hkhsUnit), query);
+    }
+    for (const query of ['Flat B', '1A-13-A', '2A-12-A']) {
+      assert(!makeFilter({ ...defaults, query })(hkhsUnit), query);
+    }
+    assert.equal(queryBlock('Flat A, 12/F, Tower 1A, Hemma Sky'), '1A');
+    assert.equal(
+      formatAddress({ estate: hkhsUnit.estate, block: '1A', floor: 12, unit: 1, blockStyle: 'tower', flatStyle: 'letter' }),
+      lang === 'en' ? 'Flat A, 12/F, Tower 1A, Hemma Sky' : '翱然 1A座 12樓 A室',
+    );
+    const hkhsMeta = {
+      slug: 'hemma-sky', schemeId: 'hkhs2026', name: lang === 'en' ? 'Hemma Sky' : '翱然',
+      district: lang === 'en' ? 'Kai Tak' : '啟德', blocks: ['1A', '1B', '2A', '2B'],
+      blockStyle: 'tower', flatStyle: 'letter', salesStarted: false, totalAvailable: 1800, totalUnits: 1800,
+    };
+    const hkhsStatus = { lastUpdatedText: '2026年12月17日 價單', totalAvailable: 1800, totalUnits: 1800, quotas: {}, blocks: { '1A': { available: 450, total: 450 } } };
+    const hkhsHeader = renderText(HeaderStats, { statusData: hkhsStatus, unitsData: { estate: hkhsMeta.name, priceListNo: 1, priceListDate: '2026-12-17', sourceUrl: 'https://example.org' }, estateMeta: hkhsMeta });
+    assert(hkhsHeader.includes(lang === 'en' ? 'HKHS website' : '房協項目網站'), hkhsHeader);
+    const switcher = renderText(EstateSwitcher, {
+      estatesIndex: { totalAvailable: 1800, totalUnits: 1800, estates: [hkhsMeta] },
+      activeSlug: 'hemma-sky',
+      activeScheme: 'hkhs2026',
+      schemes: { hos2025: { estates: [{ slug: 'ying-fai' }] }, hkhs2026: { estates: [hkhsMeta] } },
+      onSelectEstate: () => {},
+      onSelectScheme: () => {},
+    });
+    assert(switcher.includes(lang === 'en' ? 'HKHS 2026' : '房協 2026'), switcher);
+    assert(switcher.includes(lang === 'en' ? '4 wings' : '4翼'), switcher);
     const html = renderToStaticMarkup(createElement(Shortlist, {
       units: [unit], saved: [{ key: 'kai-yeung/A2506', category: '後備', note: '私人' }],
     }));

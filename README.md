@@ -2,9 +2,11 @@
 
 [English](#english)
 
-結合香港房屋委員會「出售居者有其屋計劃單位 2025」全部 5 個新屋苑（共 14 座、6,926 個居屋2025單位）的官方價單、互動平面圖及每日自動抓取的銷售情況網頁。
+結合香港房屋委員會「出售居者有其屋計劃單位 2025」全部 5 個新屋苑（共 14 座、6,926 個單位）及香港房屋協會「資助出售房屋項目 2026」2 個新項目（共 14 翼、3,202 個單位）的官方價單、互動平面圖、3D 窗景模擬及每日自動抓取的銷售／成交紀錄網頁。
 
 ## 涵蓋屋苑
+
+### 房委會 居屋 2025
 
 | 屋苑 | 地區 | 座數 | 居屋2025推售單位 |
 |---|---|---|---:|
@@ -14,11 +16,18 @@
 | **朗風苑** (`long-fung`) | 屏山 | A–D 座 | 1,730 伙 |
 | **裕豐苑** (`yu-fung`) | 東涌擴展區 | A–D 座 | 1,878 伙 |
 
+### 房協 資助出售房屋 2026
+
+| 項目 | 地區 | 座翼 | 推售單位 |
+|---|---|---|---:|
+| **翱然** (`hemma-sky`) | 啟德（沐禮街3號） | 1A–2B 座（4 翼） | 1,800 伙 |
+| **灝然** (`hemma-sapphire`) | 觀塘（北部）（安禧街21號） | 1A–5B 座（10 翼） | 1,402 伙 |
+
 ## 功能特色
 
-- **嚴格隔離計劃資料**：爬蟲只讀取各屋苑頁「出售居者有其屋計劃單位 2025」表格內的純文字 PDF（`/mini-site/hos2025/...`），完全排除「宏福苑業主『特設銷售計劃』」（`/mini-site/ssewfc/...`）。
-- **屋苑快速切換與 URL 同步**：頂部切換列顯示各屋苑尚餘單位數目，支援 `?estate=ying-fai` 等連結直接分享指定屋苑。
-- **互動平面圖雙模式**：單層即時平面圖（點擊看售價、首期月供估算及同室各樓層比較）與全座各室剩餘熱圖。
+- **嚴格隔離計劃資料**：居屋 2025 爬蟲只讀取「出售居者有其屋計劃單位 2025」純文字 PDF（`/mini-site/hos2025/...`），完全排除「宏福苑業主『特設銷售計劃』」（`/mini-site/ssewfc/...`）。房協 2026 項目則獨立存放於 `public/data/hkhs-estates.json` 及由 `scripts/fetch_hkhs_status.py` 更新。
+- **計劃與屋苑快速切換與 URL 同步**：頂部切換列可切換「居屋 2025」及「房協 2026」並顯示尚餘單位數目，支援 `?estate=ying-fai`、`?estate=hemma-sky`、`?scheme=hkhs2026` 等連結直接分享。
+- **互動平面圖雙模式與 3D 窗景模擬**：單層即時平面圖（點擊看售價、首期月供估算及同室各樓層比較）、全座熱圖、Leaflet 地圖視角扇形，以及包含地政總署 5 米地形、CSDI 周邊樓宇、日照與地標測距的 WebGL 3D 模擬窗景。
 - **本機平面圖標註工具**：`tools/floorplan-annotator.html` 支援全部 5 個屋苑與各座單位數，離線標註多邊形座標與座向景觀。
 - **自動化更新與部署**：GitHub Actions 每日香港時間 09:04 至 19:04 每 15 分鐘檢查一次，21:30 補查。排程可能延遲，實際資料以官方發布為準。
 
@@ -40,10 +49,13 @@ npm run build
 ```bash
 pip install -r scripts/requirements.txt
 
-# 更新全部 5 個屋苑每日銷售情況 (public/data/estates.json 及 estates/<slug>/{status,transactions}.json)
+# 更新全部 5 個居屋 2025 屋苑每日銷售情況 (public/data/estates.json 及 estates/<slug>/{status,transactions}.json)
 python scripts/fetch_daily_status.py
 
-# 重新解析全部官方價單 PDF (public/data/estates/<slug>/units.json)
+# 更新房協 2026 兩大項目成交紀錄冊狀態 (public/data/hkhs-estates.json 及 estates/hemma-*/{status,transactions}.json)
+python scripts/fetch_hkhs_status.py
+
+# 重新解析全部居屋 2025 官方價單 PDF (public/data/estates/<slug>/units.json)
 python scripts/parse_price_list.py
 ```
 
@@ -80,9 +92,11 @@ python scripts/parse_price_list.py
 
 ## HOS 2025 daily flat availability and interactive floor plans
 
-Explore all five new courts under the Hong Kong Housing Authority’s Sale of Home Ownership Scheme Flats 2025. The tracker combines official price lists, interactive floor plans and daily sales updates for 6,926 flats across 14 blocks.
+Explore all five new courts under the Hong Kong Housing Authority’s Sale of Home Ownership Scheme Flats 2025 (6,926 flats across 14 blocks) alongside the two Hong Kong Housing Society Subsidised Sale Flats 2026 developments (3,202 flats across 14 wings). The tracker combines official price lists, interactive floor plans, Leaflet sightline maps, a WebGL 3D window-view simulator, and automated sales updates.
 
-### Courts
+### Developments
+
+#### HKHA HOS 2025
 
 | Court | District | Blocks | HOS 2025 flats |
 |---|---|---|---:|
@@ -92,11 +106,18 @@ Explore all five new courts under the Hong Kong Housing Authority’s Sale of Ho
 | **Long Fung Court** (`long-fung`) | Ping Shan | A–D | 1,730 |
 | **Yu Fung Court** (`yu-fung`) | Tung Chung Extension | A–D | 1,878 |
 
+#### HKHS Subsidised Sale Flats 2026
+
+| Development | District | Wings | Listed flats |
+|---|---|---|---:|
+| **Hemma Sky** (`hemma-sky`) | Kai Tak (3 Muk Lai Street) | 1A–2B (4 wings) | 1,800 |
+| **Hemma Sapphire** (`hemma-sapphire`) | Anderson Road, Kwun Tong (21 On Hei Street) | 1A–5B (10 wings) | 1,402 |
+
 ### Features
 
-- **HOS 2025 data only.** The scraper reads plain-text PDFs from the HOS 2025 table on each court’s page (`/mini-site/hos2025/...`). It excludes the Special Sales Exercise for Wang Fuk Court Owners (`/mini-site/ssewfc/...`).
-- **Court selection.** The top bar shows the number of available flats in each court. Share a link with `?estate=ying-fai` to open Ying Fai Court directly.
-- **Interactive floor plans.** Select a flat to see its price, estimated down payment and monthly mortgage payment, and compare the same flat number across floors. Switch to the heat map to see availability across the block.
+- **Isolated scheme data.** The HOS 2025 scraper reads plain-text PDFs from the HOS 2025 table (`/mini-site/hos2025/...`), excluding the Special Sales Exercise for Wang Fuk Court Owners (`/mini-site/ssewfc/...`). HKHS 2026 metadata and register updates live independently in `public/data/hkhs-estates.json` and `scripts/fetch_hkhs_status.py`.
+- **Scheme & estate switching.** Switch seamlessly between HOS 2025 and HKHS 2026 in the top bar or share deep links such as `?estate=ying-fai`, `?estate=hemma-sky`, or `?scheme=hkhs2026`.
+- **Interactive floor plans & 3D window view.** View prices, mortgage estimates, block heat maps, Leaflet window sectors, and a Lands Department 5 m terrain + CSDI 3D building window-view simulator with sunlight and landmark tracking.
 - **Offline annotation.** Use `tools/floorplan-annotator.html` to trace flat boundaries and record orientations and views for every block in all five courts.
 - **Automatic updates.** GitHub Actions checks every 15 minutes from 09:04 to 19:04 Hong Kong time, with an additional check at 21:30. Scheduled runs may be delayed. Refer to the Authority’s latest figures for confirmation.
 
@@ -118,10 +139,13 @@ npm run build
 ```bash
 pip install -r scripts/requirements.txt
 
-# Refresh public/data/estates.json and each court’s status.json and transactions.json
+# Refresh public/data/estates.json and each HOS court’s status.json and transactions.json
 python scripts/fetch_daily_status.py
 
-# Rebuild public/data/estates/<slug>/units.json from the official price lists
+# Refresh public/data/hkhs-estates.json and each HKHS estate’s status.json and transactions.json
+python scripts/fetch_hkhs_status.py
+
+# Rebuild public/data/estates/<slug>/units.json from the official HOS price lists
 python scripts/parse_price_list.py
 ```
 
