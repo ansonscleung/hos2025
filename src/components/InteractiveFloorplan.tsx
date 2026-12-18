@@ -1,6 +1,6 @@
 import { t, english, formatAddress, compactPrice, statusCount } from '../i18n';
 import { HeatLegend, heatStyle } from './HeatLegend';
-import { keyOf } from '../selection';
+
 import { Eye, EyeOff, ExternalLink, Compass, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
@@ -13,17 +13,19 @@ import type {
 
 const ZOOM_STEPS = [1, 1.5, 2, 2.5, 3];
 
-type InteractiveFloorplanProps = ({
+type PlanUnit=Pick<MergedUnit,'id'|'price'|'areaSqft'|'unit'> & {status:MergedUnit['status']|'unknown';slug?:string};
+type InteractiveFloorplanProps<U extends PlanUnit> = ({
   mode: Exclude<FloorplanMode, 'estate'>;
   selectedFloor: number;
-  unitsByKey: Map<string, MergedUnit>;
-  onSelectUnit: (unit: MergedUnit) => void;
+  unitsByKey: Map<string, U>;
+  onSelectUnit: (unit: U) => void;
 } | {
   mode: 'estate';
   selectedFloor?: never;
   unitsByKey?: never;
   onSelectUnit?: never;
 }) & {
+  registerOnly?: boolean;
   estateSlug: string;
   estateName: string;
   block: BlockId;
@@ -54,8 +56,8 @@ function centroid(points: [number, number][]): [number, number] {
   return [x, y];
 }
 
-export function InteractiveFloorplan({
-  measure, filtered, matching, saved,
+export function InteractiveFloorplan<U extends PlanUnit>({
+  measure, filtered, matching, saved, registerOnly,
   overview,
   estateSlug,
   estateName,
@@ -72,7 +74,7 @@ export function InteractiveFloorplan({
   selectedUnitStack,
   onSelectUnit,
   onToggleUnitStack,
-}: InteractiveFloorplanProps) {
+}: InteractiveFloorplanProps<U>) {
   const [hoveredUnitNum, setHoveredUnitNum] = useState<number | null>(null);
   const [zoomIndex, setZoomIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -85,11 +87,14 @@ export function InteractiveFloorplan({
   }>({ active: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0 });
   const didDragRef = useRef(false);
 
-  const [overlay, setOverlay] = useState(false);
+  const [overlay, setOverlay] = useState(Boolean(registerOnly));
   const showHeat = mode === 'floor' || overlay;
   const steps = overview ? [...ZOOM_STEPS, 3.5, 4] : ZOOM_STEPS;
   const zoom = steps[zoomIndex];
   const planName = overview ? estateName + ' ' + t('layoutPlan') : formatAddress({ estate: estateName, block });
+  const display = (n:number) => registerOnly ? String.fromCharCode(64+n) : n;
+  const unknown = english ? 'No record' : '未見成交';
+  const preliminary = registerOnly ? (english ? 'PASP' : '臨約') : t('selected');
   const base = import.meta.env.BASE_URL;
 
   const activeVariant =
@@ -341,7 +346,7 @@ export function InteractiveFloorplan({
       </div>
 
       {/* Legend (WCAG 1.4.1: icon/pattern + color, never color alone) */}
-      {mode === 'floor' ? (
+      {registerOnly && mode==='floor' ? <p className="mb-3 text-xs">? {unknown} · ✕ {t('sold')} · {preliminary}</p> : mode === 'floor' ? (
         <div className="mb-3 flex flex-wrap gap-3 text-xs">
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-emerald-700 bg-emerald-500/35 text-[10px] font-bold text-emerald-900 dark:text-emerald-200">
@@ -355,7 +360,7 @@ export function InteractiveFloorplan({
             </span>
             {t('soldHatched')}
           </span>
-          <span className="inline-flex items-center gap-1"><span className="h-3 w-3 rounded bg-violet-500"/>{t('selected')}
+          <span className="inline-flex items-center gap-1"><span className="h-3 w-3 rounded bg-violet-500"/>{preliminary}
           </span>
           <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded border border-amber-700 bg-amber-500/25"/>{t('otherAvailable')}</span>
           <span className="inline-flex items-center gap-1.5">
@@ -470,7 +475,7 @@ export function InteractiveFloorplan({
                   pillBorder = '#64748b';
                 }
 
-                const favorite = unitRec && saved?.has(keyOf(unitRec));
+                const favorite = unitRec && saved?.has(unitRec.slug+'/'+unitRec.id);
                 const excluded = unitRec && matching && !matching.has(unitRec.id);
                 if (excluded && isAvail) {
                   fill = 'rgba(245,158,11,.25)';
@@ -489,8 +494,8 @@ export function InteractiveFloorplan({
                     role="button"
                     aria-label={
                       unitRec
-                        ? english ? `${formatAddress({ estate: estateName, block, floor: selectedFloor, unit: unitNum })}, ${unitRec.areaSqft} sq ft, HK$${unitRec.price}, ${unitRec.status}` : `${estateName} ${block}座 ${selectedFloor}${t('floorSuffix')} ${unitNum}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(2)} 萬，${isAvail ? t('unsold') : isSold ? t('sold') : t('selected')}`
-                        : english ? `${formatAddress({ estate: estateName, block, floor: selectedFloor, unit: unitNum })}, outside HOS 2025` : `${estateName} ${block}座 ${selectedFloor}${t('floorSuffix')} ${unitNum}室，非居屋2025單位`
+                        ? english ? `${formatAddress({ estate: estateName, block, floor: selectedFloor, unit: display(unitNum) })}, ${unitRec.areaSqft} sq ft, HK$${unitRec.price}, ${unitRec.status==='selected'?preliminary:unitRec.status}` : `${estateName} ${block}座 ${selectedFloor}${t('floorSuffix')} ${display(unitNum)}室，${unitRec.areaSqft}呎，售價 ${(unitRec.price / 10000).toFixed(2)} 萬，${unitRec.status==='unknown'? unknown : isAvail ? t('unsold') : isSold ? t('sold') : preliminary}`
+                        : english ? `${formatAddress({ estate: estateName, block, floor: selectedFloor, unit: display(unitNum) })}, outside HOS 2025` : `${estateName} ${block}座 ${selectedFloor}${t('floorSuffix')} ${display(unitNum)}室，非居屋2025單位`
                     }
                     onMouseEnter={() => setHoveredUnitNum(unitNum)}
                     onMouseLeave={() => setHoveredUnitNum(null)}
@@ -538,7 +543,7 @@ export function InteractiveFloorplan({
                         fontWeight="800"
                         fill={isAvail ? '#064e3b' : '#334155'}
                       >
-                        {favorite && '★'}{unitNum}{t('flatSuffix')} {isAvail ? excluded ? '–' : '✓' : isSold ? '✕' : unitRec ? t('selected') : '—'}
+                        {favorite && '★'}{display(unitNum)}{t('flatSuffix')} {isAvail ? excluded ? '–' : '✓' : isSold ? '✕' : unitRec?.status==='unknown'?'?':unitRec ? preliminary : '—'}
                       </text>
                       {unitRec && (
                         <text
@@ -574,7 +579,7 @@ export function InteractiveFloorplan({
                   tabIndex={0}
                   role="button"
                   aria-pressed={isStackSelected}
-                  aria-label={english ? `${formatAddress({ estate: estateName, block: target?.block ?? block, unit: target?.unit ?? unitNum })}, ${statusCount(measure, avail, total)}. Select to filter` : `${estateName} ${target?.block ?? block}座 ${target?.unit ?? unitNum}室，${measure} ${avail} / ${total} 伙，點擊篩選`}
+                  aria-label={english ? `${formatAddress({ estate: estateName, block: target?.block ?? block, unit: target?.unit ?? display(unitNum) })}, ${statusCount(measure, avail, total)}. Select to filter` : `${estateName} ${target?.block ?? block}座 ${target?.unit ?? display(unitNum)}室，${measure} ${avail} / ${total} 伙，點擊篩選`}
                   onMouseEnter={() => setHoveredUnitNum(unitNum)}
                   onMouseLeave={() => setHoveredUnitNum(null)}
                   onFocus={() => setHoveredUnitNum(unitNum)}
@@ -615,7 +620,7 @@ export function InteractiveFloorplan({
                       fontWeight="800"
                       fill="#0f172a"
                     >
-                      {countOnly ? avail : target ? target.block + target.unit : unitNum + t('flatSuffix')}
+                      {countOnly ? avail : target ? target.block + target.unit : display(unitNum) + t('flatSuffix')}
                     </text>
                     {!countOnly && <text
                       x={cx}
@@ -644,7 +649,7 @@ export function InteractiveFloorplan({
               {formatAddress({
                 estate: estateName, block: hoveredTarget?.block ?? block,
                 floor: mode === 'floor' ? selectedFloor : undefined,
-                unit: hoveredTarget?.unit ?? hoveredUnitNum,
+                unit: hoveredTarget?.unit ?? display(hoveredUnitNum),
               })}{' '}
               {hoveredCoord?.windowDir && hoveredCoord?.positionDir
                 ? english ? `(Windows ${hoveredCoord.windowDir} · ${hoveredCoord.positionDir} side)` : `（窗向${hoveredCoord.windowDir} · 大廈${hoveredCoord.positionDir}面）`
@@ -656,7 +661,7 @@ export function InteractiveFloorplan({
               hoveredUnitRecord ? (
                 <span>
                   {hoveredUnitRecord.areaSqft} {t('areaPriceSeparator')}{hoveredUnitRecord.price.toLocaleString()} ·{' '}
-                  <strong>{hoveredUnitRecord.status === 'available' ? t('unsold') : hoveredUnitRecord.status === 'selected' ? t('selected') : t('sold')}</strong>
+                  <strong>{hoveredUnitRecord.status==='unknown'?unknown:hoveredUnitRecord.status === 'available' ? t('unsold') : hoveredUnitRecord.status === 'selected' ? preliminary : t('sold')}</strong>
                 </span>
               ) : (
                 <span className="text-[var(--text-muted)]">{t('outsidePriceList')}</span>

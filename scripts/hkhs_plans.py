@@ -1,5 +1,5 @@
 """Run in project root with PyMuPDF and Pillow. Pass directory containing
-b0.pdf (Sky brochure), b1.pdf (Sapphire brochure), b2.pdf (17 Dec 2026 register).
+b0.pdf (Sky brochure), b1.pdf (Sapphire brochure).
 The +100 offset separates Sky and Sapphire page identifiers.
 """
 import sys
@@ -30,17 +30,15 @@ for i,groups in enumerate([[[27,29],[31,33],[35,37],[39,41]],[[30,32,35],[37,39,
     pts={}
     for x,y,r,t,v,*_ in p.get_text('words'):
      if v in flats and 190<x<970 and 120<y<710:pts.setdefault(v,[(x+r)/2,(y+t)/2])
-    if set(pts)!=set(flats):print(n,flats,pts)
+    assert set(pts)==set(flats)
    xs,ys=zip(*pts.values())
    rect=fitz.Rect(max(0,min(xs)-164),max(0,min(ys)-156),min(1190,max(xs)+164),min(842,max(ys)+156))
    if not i:n+=100
    pix=p.get_pixmap(matrix=fitz.Matrix(2,2),clip=rect)
    Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(out/f'{n}.webp',quality=86)
-   plans[n]={u:[round((2*x-pix.x)*100/pix.width,2),round((2*y-pix.y)*100/pix.height,2)] for u,(x,y) in pts.items()}
-s=''.join(p.get_text() for p in fitz.open(f'{folder}/b2.pdf'))
-sold={}
-for date,b,f,u,price in re.findall(r'(\d\d-\d\d-2026)\s+([1-5][AB])\s+(\d+)\s+([A-Z])\s+\$([\d,]+)',s):
- assert any(x[0]=='sapphire1' and x[1:4]==[b,int(f),u] and x[5]==int(price.replace(',','')) for x in rows),(b,f,u)
- sold[b+'-'+f+u]=date
-assert len(sold)==78
-json.dump(dict(plans=plans,sold=sold),open('src/planData.json','w'))
+   markers={}
+   for u,(x,y) in pts.items():
+    cx,cy=round(2*x-pix.x),round(2*y-pix.y)
+    markers[str(ord(u)-64)]=dict(labelPoint=[cx,cy],points=[[cx+dx,cy+dy] for dx,dy in [(-36,-32),(36,-32),(36,32),(-36,32)]],orientation='',viewNote='')
+   plans[n]=dict(image=f'hkhs/{n}.webp',width=pix.width,height=pix.height,units=markers)
+Path('src/planData.json').write_text(json.dumps(plans,separators=(',',':')))

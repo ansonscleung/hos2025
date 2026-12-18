@@ -53,7 +53,7 @@ type AddressParts = {
   estate?: string;
   block?: string;
   floor?: number;
-  unit?: number;
+  unit?: number | string;
 };
 
 // Tables and stack views omit the parts already shown in their headings.
