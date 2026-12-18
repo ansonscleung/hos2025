@@ -9,7 +9,7 @@
   "totalSelected": 1,
   "estates": [
     {
-      "revision": "4efba47b6424cf692018",
+      "revision": "257f10f38a31f0994fa0",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "hemma-sky",
@@ -46,7 +46,7 @@
       "lastUpdatedIso": "2026-12-17T14:00:00+08:00"
     },
     {
-      "revision": "74dd5adbd9b7fca55e69",
+      "revision": "5a521ea1ae414c50aff2",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "hemma-sapphire",
