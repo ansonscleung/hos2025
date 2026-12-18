@@ -1,0 +1,6219 @@
+{
+  "isPlaceholder": false,
+  "note": "已從 灝然 官方售樓說明書擷取各座標準層及特色層平面圖與單位座標。",
+  "blocks": {
+    "1A": {
+      "image": "floorplans/hemma-sapphire/32.webp",
+      "width": 1821,
+      "height": 1329,
+      "compassAngle": 188,
+      "units": {
+        "1": {
+          "points": [
+            [
+              1284,
+              985
+            ],
+            [
+              1356,
+              985
+            ],
+            [
+              1356,
+              1049
+            ],
+            [
+              1284,
+              1049
+            ]
+          ],
+          "labelPoint": [
+            1320,
+            1017
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            1320,
+            1045
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈西北面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              1378,
+              985
+            ],
+            [
+              1450,
+              985
+            ],
+            [
+              1450,
+              1049
+            ],
+            [
+              1378,
+              1049
+            ]
+          ],
+          "labelPoint": [
+            1414,
+            1017
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            1414,
+            1045
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈西北面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              1456,
+              695
+            ],
+            [
+              1528,
+              695
+            ],
+            [
+              1528,
+              759
+            ],
+            [
+              1456,
+              759
+            ]
+          ],
+          "labelPoint": [
+            1492,
+            727
+          ],
+          "positionDir": "西",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            1492,
+            699
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈西面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              1288,
+              651
+            ],
+            [
+              1360,
+              651
+            ],
+            [
+              1360,
+              715
+            ],
+            [
+              1288,
+              715
+            ]
+          ],
+          "labelPoint": [
+            1324,
+            683
+          ],
+          "positionDir": "西",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            1324,
+            655
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈西面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              1094,
+              647
+            ],
+            [
+              1166,
+              647
+            ],
+            [
+              1166,
+              711
+            ],
+            [
+              1094,
+              711
+            ]
+          ],
+          "labelPoint": [
+            1130,
+            679
+          ],
+          "positionDir": "西",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            1130,
+            651
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈西面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              627,
+              470
+            ],
+            [
+              699,
+              470
+            ],
+            [
+              699,
+              534
+            ],
+            [
+              627,
+              534
+            ]
+          ],
+          "labelPoint": [
+            663,
+            502
+          ],
+          "positionDir": "東南",
+          "windowDir": "西南 約217°",
+          "windowPoint": [
+            683,
+            482
+          ],
+          "windowBearing": 217.0,
+          "orientation": "窗向西南 約217° · 大廈東南面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              593,
+              280
+            ],
+            [
+              665,
+              280
+            ],
+            [
+              665,
+              344
+            ],
+            [
+              593,
+              344
+            ]
+          ],
+          "labelPoint": [
+            629,
+            312
+          ],
+          "positionDir": "東南",
+          "windowDir": "西南 約217°",
+          "windowPoint": [
+            649,
+            292
+          ],
+          "windowBearing": 217.0,
+          "orientation": "窗向西南 約217° · 大廈東南面",
+          "viewNote": ""
+        },
+        "8": {
+          "points": [
+            [
+              293,
+              318
+            ],
+            [
+              365,
+              318
+            ],
+            [
+              365,
+              382
+            ],
+            [
+              293,
+              382
+            ]
+          ],
+          "labelPoint": [
+            329,
+            350
+          ],
+          "positionDir": "東",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            329,
+            322
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈東面",
+          "viewNote": ""
+        },
+        "10": {
+          "points": [
+            [
+              390,
+              745
+            ],
+            [
+              462,
+              745
+            ],
+            [
+              462,
+              809
+            ],
+            [
+              390,
+              809
+            ]
+          ],
+          "labelPoint": [
+            426,
+            777
+          ],
+          "positionDir": "東",
+          "windowDir": "東 約82°",
+          "windowPoint": [
+            398,
+            777
+          ],
+          "windowBearing": 82.0,
+          "orientation": "窗向東 約82° · 大廈東面",
+          "viewNote": ""
+        },
+        "11": {
+          "points": [
+            [
+              439,
+              828
+            ],
+            [
+              511,
+              828
+            ],
+            [
+              511,
+              892
+            ],
+            [
+              439,
+              892
+            ]
+          ],
+          "labelPoint": [
+            475,
+            860
+          ],
+          "positionDir": "東北",
+          "windowDir": "東 約82°",
+          "windowPoint": [
+            447,
+            860
+          ],
+          "windowBearing": 82.0,
+          "orientation": "窗向東 約82° · 大廈東北面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/30.webp",
+          "removedUnits": [
+            8,
+            10,
+            11
+          ],
+          "width": 1521,
+          "height": 1329,
+          "compassAngle": 188,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  984,
+                  985
+                ],
+                [
+                  1056,
+                  985
+                ],
+                [
+                  1056,
+                  1049
+                ],
+                [
+                  984,
+                  1049
+                ]
+              ],
+              "labelPoint": [
+                1020,
+                1017
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1020,
+                1045
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西北面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1078,
+                  985
+                ],
+                [
+                  1150,
+                  985
+                ],
+                [
+                  1150,
+                  1049
+                ],
+                [
+                  1078,
+                  1049
+                ]
+              ],
+              "labelPoint": [
+                1114,
+                1017
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1114,
+                1045
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  1156,
+                  695
+                ],
+                [
+                  1228,
+                  695
+                ],
+                [
+                  1228,
+                  759
+                ],
+                [
+                  1156,
+                  759
+                ]
+              ],
+              "labelPoint": [
+                1192,
+                727
+              ],
+              "positionDir": "西",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1192,
+                699
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  988,
+                  651
+                ],
+                [
+                  1060,
+                  651
+                ],
+                [
+                  1060,
+                  715
+                ],
+                [
+                  988,
+                  715
+                ]
+              ],
+              "labelPoint": [
+                1024,
+                683
+              ],
+              "positionDir": "西",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1024,
+                655
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  794,
+                  648
+                ],
+                [
+                  866,
+                  648
+                ],
+                [
+                  866,
+                  712
+                ],
+                [
+                  794,
+                  712
+                ]
+              ],
+              "labelPoint": [
+                830,
+                680
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                830,
+                652
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈東南面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  327,
+                  470
+                ],
+                [
+                  399,
+                  470
+                ],
+                [
+                  399,
+                  534
+                ],
+                [
+                  327,
+                  534
+                ]
+              ],
+              "labelPoint": [
+                363,
+                502
+              ],
+              "positionDir": "東",
+              "windowDir": "西南 約217°",
+              "windowPoint": [
+                383,
+                482
+              ],
+              "windowBearing": 217.0,
+              "orientation": "窗向西南 約217° · 大廈東面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  293,
+                  281
+                ],
+                [
+                  365,
+                  281
+                ],
+                [
+                  365,
+                  345
+                ],
+                [
+                  293,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                329,
+                313
+              ],
+              "positionDir": "東南",
+              "windowDir": "西南 約217°",
+              "windowPoint": [
+                349,
+                293
+              ],
+              "windowBearing": 217.0,
+              "orientation": "窗向西南 約217° · 大廈東南面",
+              "viewNote": ""
+            }
+          }
+        },
+        {
+          "minFloor": 18,
+          "maxFloor": 21,
+          "kind": "roof",
+          "label": "18–21樓",
+          "image": "floorplans/hemma-sapphire/35.webp",
+          "removedUnits": [],
+          "width": 1821,
+          "height": 1329,
+          "compassAngle": 188,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  1284,
+                  985
+                ],
+                [
+                  1356,
+                  985
+                ],
+                [
+                  1356,
+                  1049
+                ],
+                [
+                  1284,
+                  1049
+                ]
+              ],
+              "labelPoint": [
+                1320,
+                1017
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1320,
+                1045
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西北面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1378,
+                  985
+                ],
+                [
+                  1450,
+                  985
+                ],
+                [
+                  1450,
+                  1049
+                ],
+                [
+                  1378,
+                  1049
+                ]
+              ],
+              "labelPoint": [
+                1414,
+                1017
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1414,
+                1045
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  1456,
+                  695
+                ],
+                [
+                  1528,
+                  695
+                ],
+                [
+                  1528,
+                  759
+                ],
+                [
+                  1456,
+                  759
+                ]
+              ],
+              "labelPoint": [
+                1492,
+                727
+              ],
+              "positionDir": "西",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1492,
+                699
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  1288,
+                  651
+                ],
+                [
+                  1360,
+                  651
+                ],
+                [
+                  1360,
+                  715
+                ],
+                [
+                  1288,
+                  715
+                ]
+              ],
+              "labelPoint": [
+                1324,
+                683
+              ],
+              "positionDir": "西",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1324,
+                655
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  1094,
+                  648
+                ],
+                [
+                  1166,
+                  648
+                ],
+                [
+                  1166,
+                  712
+                ],
+                [
+                  1094,
+                  712
+                ]
+              ],
+              "labelPoint": [
+                1130,
+                680
+              ],
+              "positionDir": "西",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1130,
+                652
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  627,
+                  470
+                ],
+                [
+                  699,
+                  470
+                ],
+                [
+                  699,
+                  534
+                ],
+                [
+                  627,
+                  534
+                ]
+              ],
+              "labelPoint": [
+                663,
+                502
+              ],
+              "positionDir": "東南",
+              "windowDir": "西南 約217°",
+              "windowPoint": [
+                683,
+                482
+              ],
+              "windowBearing": 217.0,
+              "orientation": "窗向西南 約217° · 大廈東南面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  593,
+                  281
+                ],
+                [
+                  665,
+                  281
+                ],
+                [
+                  665,
+                  345
+                ],
+                [
+                  593,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                629,
+                313
+              ],
+              "positionDir": "東南",
+              "windowDir": "西南 約217°",
+              "windowPoint": [
+                649,
+                293
+              ],
+              "windowBearing": 217.0,
+              "orientation": "窗向西南 約217° · 大廈東南面",
+              "viewNote": ""
+            },
+            "8": {
+              "points": [
+                [
+                  293,
+                  318
+                ],
+                [
+                  365,
+                  318
+                ],
+                [
+                  365,
+                  382
+                ],
+                [
+                  293,
+                  382
+                ]
+              ],
+              "labelPoint": [
+                329,
+                350
+              ],
+              "positionDir": "東",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                329,
+                322
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈東面",
+              "viewNote": ""
+            },
+            "10": {
+              "points": [
+                [
+                  390,
+                  746
+                ],
+                [
+                  462,
+                  746
+                ],
+                [
+                  462,
+                  810
+                ],
+                [
+                  390,
+                  810
+                ]
+              ],
+              "labelPoint": [
+                426,
+                778
+              ],
+              "positionDir": "東",
+              "windowDir": "東 約82°",
+              "windowPoint": [
+                398,
+                778
+              ],
+              "windowBearing": 82.0,
+              "orientation": "窗向東 約82° · 大廈東面",
+              "viewNote": ""
+            },
+            "11": {
+              "points": [
+                [
+                  439,
+                  828
+                ],
+                [
+                  511,
+                  828
+                ],
+                [
+                  511,
+                  892
+                ],
+                [
+                  439,
+                  892
+                ]
+              ],
+              "labelPoint": [
+                475,
+                860
+              ],
+              "positionDir": "東北",
+              "windowDir": "東 約82°",
+              "windowPoint": [
+                447,
+                860
+              ],
+              "windowBearing": 82.0,
+              "orientation": "窗向東 約82° · 大廈東北面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "1B": {
+      "image": "floorplans/hemma-sapphire/39.webp",
+      "width": 1681,
+      "height": 963,
+      "compassAngle": 8,
+      "units": {
+        "1": {
+          "points": [
+            [
+              452,
+              280
+            ],
+            [
+              524,
+              280
+            ],
+            [
+              524,
+              344
+            ],
+            [
+              452,
+              344
+            ]
+          ],
+          "labelPoint": [
+            488,
+            312
+          ],
+          "positionDir": "西",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            488,
+            284
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈西面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              363,
+              280
+            ],
+            [
+              435,
+              280
+            ],
+            [
+              435,
+              344
+            ],
+            [
+              363,
+              344
+            ]
+          ],
+          "labelPoint": [
+            399,
+            312
+          ],
+          "positionDir": "西",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            399,
+            284
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈西面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              292,
+              619
+            ],
+            [
+              364,
+              619
+            ],
+            [
+              364,
+              683
+            ],
+            [
+              292,
+              683
+            ]
+          ],
+          "labelPoint": [
+            328,
+            651
+          ],
+          "positionDir": "西南",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            328,
+            679
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈西南面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              466,
+              571
+            ],
+            [
+              538,
+              571
+            ],
+            [
+              538,
+              635
+            ],
+            [
+              466,
+              635
+            ]
+          ],
+          "labelPoint": [
+            502,
+            603
+          ],
+          "positionDir": "西南",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            502,
+            631
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈西南面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              971,
+              571
+            ],
+            [
+              1043,
+              571
+            ],
+            [
+              1043,
+              635
+            ],
+            [
+              971,
+              635
+            ]
+          ],
+          "labelPoint": [
+            1007,
+            603
+          ],
+          "positionDir": "東南",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            1007,
+            631
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈東南面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              1243,
+              566
+            ],
+            [
+              1315,
+              566
+            ],
+            [
+              1315,
+              630
+            ],
+            [
+              1243,
+              630
+            ]
+          ],
+          "labelPoint": [
+            1279,
+            598
+          ],
+          "positionDir": "東",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            1279,
+            626
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈東面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              1317,
+              364
+            ],
+            [
+              1389,
+              364
+            ],
+            [
+              1389,
+              428
+            ],
+            [
+              1317,
+              428
+            ]
+          ],
+          "labelPoint": [
+            1353,
+            396
+          ],
+          "positionDir": "東",
+          "windowDir": "東 約82°",
+          "windowPoint": [
+            1381,
+            396
+          ],
+          "windowBearing": 82.0,
+          "orientation": "窗向東 約82° · 大廈東面",
+          "viewNote": ""
+        },
+        "8": {
+          "points": [
+            [
+              1194,
+              290
+            ],
+            [
+              1266,
+              290
+            ],
+            [
+              1266,
+              354
+            ],
+            [
+              1194,
+              354
+            ]
+          ],
+          "labelPoint": [
+            1230,
+            322
+          ],
+          "positionDir": "東北",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            1230,
+            294
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈東北面",
+          "viewNote": ""
+        },
+        "10": {
+          "points": [
+            [
+              930,
+              280
+            ],
+            [
+              1002,
+              280
+            ],
+            [
+              1002,
+              344
+            ],
+            [
+              930,
+              344
+            ]
+          ],
+          "labelPoint": [
+            966,
+            312
+          ],
+          "positionDir": "東北",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            966,
+            284
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈東北面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/37.webp",
+          "removedUnits": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "width": 1611,
+          "height": 708,
+          "compassAngle": 8,
+          "units": {
+            "2": {
+              "points": [
+                [
+                  293,
+                  280
+                ],
+                [
+                  365,
+                  280
+                ],
+                [
+                  365,
+                  344
+                ],
+                [
+                  293,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                329,
+                312
+              ],
+              "positionDir": "西",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                329,
+                284
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  1246,
+                  364
+                ],
+                [
+                  1318,
+                  364
+                ],
+                [
+                  1318,
+                  428
+                ],
+                [
+                  1246,
+                  428
+                ]
+              ],
+              "labelPoint": [
+                1282,
+                396
+              ],
+              "positionDir": "東",
+              "windowDir": "東 約82°",
+              "windowPoint": [
+                1310,
+                396
+              ],
+              "windowBearing": 82.0,
+              "orientation": "窗向東 約82° · 大廈東面",
+              "viewNote": ""
+            },
+            "8": {
+              "points": [
+                [
+                  1123,
+                  290
+                ],
+                [
+                  1195,
+                  290
+                ],
+                [
+                  1195,
+                  354
+                ],
+                [
+                  1123,
+                  354
+                ]
+              ],
+              "labelPoint": [
+                1159,
+                322
+              ],
+              "positionDir": "東",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1159,
+                294
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈東面",
+              "viewNote": ""
+            },
+            "10": {
+              "points": [
+                [
+                  860,
+                  280
+                ],
+                [
+                  932,
+                  280
+                ],
+                [
+                  932,
+                  344
+                ],
+                [
+                  860,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                896,
+                312
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                896,
+                284
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西北面",
+              "viewNote": ""
+            }
+          }
+        },
+        {
+          "minFloor": 19,
+          "maxFloor": 21,
+          "kind": "roof",
+          "label": "19–21樓",
+          "image": "floorplans/hemma-sapphire/42.webp",
+          "removedUnits": [],
+          "width": 1682,
+          "height": 963,
+          "compassAngle": 8,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  452,
+                  281
+                ],
+                [
+                  524,
+                  281
+                ],
+                [
+                  524,
+                  345
+                ],
+                [
+                  452,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                488,
+                313
+              ],
+              "positionDir": "西",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                488,
+                285
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  364,
+                  281
+                ],
+                [
+                  436,
+                  281
+                ],
+                [
+                  436,
+                  345
+                ],
+                [
+                  364,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                400,
+                313
+              ],
+              "positionDir": "西",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                400,
+                285
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  293,
+                  619
+                ],
+                [
+                  365,
+                  619
+                ],
+                [
+                  365,
+                  683
+                ],
+                [
+                  293,
+                  683
+                ]
+              ],
+              "labelPoint": [
+                329,
+                651
+              ],
+              "positionDir": "西南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                329,
+                679
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西南面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  467,
+                  571
+                ],
+                [
+                  539,
+                  571
+                ],
+                [
+                  539,
+                  635
+                ],
+                [
+                  467,
+                  635
+                ]
+              ],
+              "labelPoint": [
+                503,
+                603
+              ],
+              "positionDir": "西南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                503,
+                631
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西南面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  971,
+                  571
+                ],
+                [
+                  1043,
+                  571
+                ],
+                [
+                  1043,
+                  635
+                ],
+                [
+                  971,
+                  635
+                ]
+              ],
+              "labelPoint": [
+                1007,
+                603
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1007,
+                631
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈東南面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  1244,
+                  566
+                ],
+                [
+                  1316,
+                  566
+                ],
+                [
+                  1316,
+                  630
+                ],
+                [
+                  1244,
+                  630
+                ]
+              ],
+              "labelPoint": [
+                1280,
+                598
+              ],
+              "positionDir": "東",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1280,
+                626
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈東面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  1317,
+                  364
+                ],
+                [
+                  1389,
+                  364
+                ],
+                [
+                  1389,
+                  428
+                ],
+                [
+                  1317,
+                  428
+                ]
+              ],
+              "labelPoint": [
+                1353,
+                396
+              ],
+              "positionDir": "東",
+              "windowDir": "東 約82°",
+              "windowPoint": [
+                1381,
+                396
+              ],
+              "windowBearing": 82.0,
+              "orientation": "窗向東 約82° · 大廈東面",
+              "viewNote": ""
+            },
+            "8": {
+              "points": [
+                [
+                  1194,
+                  290
+                ],
+                [
+                  1266,
+                  290
+                ],
+                [
+                  1266,
+                  354
+                ],
+                [
+                  1194,
+                  354
+                ]
+              ],
+              "labelPoint": [
+                1230,
+                322
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1230,
+                294
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈東北面",
+              "viewNote": ""
+            },
+            "10": {
+              "points": [
+                [
+                  930,
+                  280
+                ],
+                [
+                  1002,
+                  280
+                ],
+                [
+                  1002,
+                  344
+                ],
+                [
+                  930,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                966,
+                312
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                966,
+                284
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈東北面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "2A": {
+      "image": "floorplans/hemma-sapphire/46.webp",
+      "width": 1499,
+      "height": 981,
+      "compassAngle": 4,
+      "units": {
+        "1": {
+          "points": [
+            [
+              666,
+              281
+            ],
+            [
+              738,
+              281
+            ],
+            [
+              738,
+              345
+            ],
+            [
+              666,
+              345
+            ]
+          ],
+          "labelPoint": [
+            702,
+            313
+          ],
+          "positionDir": "北",
+          "windowDir": "北 約356°",
+          "windowPoint": [
+            702,
+            285
+          ],
+          "windowBearing": 356.0,
+          "orientation": "窗向北 約356° · 大廈北面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              561,
+              281
+            ],
+            [
+              633,
+              281
+            ],
+            [
+              633,
+              345
+            ],
+            [
+              561,
+              345
+            ]
+          ],
+          "labelPoint": [
+            597,
+            313
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約356°",
+          "windowPoint": [
+            597,
+            285
+          ],
+          "windowBearing": 356.0,
+          "orientation": "窗向北 約356° · 大廈西北面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              293,
+              571
+            ],
+            [
+              365,
+              571
+            ],
+            [
+              365,
+              635
+            ],
+            [
+              293,
+              635
+            ]
+          ],
+          "labelPoint": [
+            329,
+            603
+          ],
+          "positionDir": "西",
+          "windowDir": "西 約266°",
+          "windowPoint": [
+            301,
+            603
+          ],
+          "windowBearing": 266.0,
+          "orientation": "窗向西 約266° · 大廈西面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              669,
+              636
+            ],
+            [
+              741,
+              636
+            ],
+            [
+              741,
+              700
+            ],
+            [
+              669,
+              700
+            ]
+          ],
+          "labelPoint": [
+            705,
+            668
+          ],
+          "positionDir": "南",
+          "windowDir": "南 約176°",
+          "windowPoint": [
+            705,
+            696
+          ],
+          "windowBearing": 176.0,
+          "orientation": "窗向南 約176° · 大廈南面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              756,
+              636
+            ],
+            [
+              828,
+              636
+            ],
+            [
+              828,
+              700
+            ],
+            [
+              756,
+              700
+            ]
+          ],
+          "labelPoint": [
+            792,
+            668
+          ],
+          "positionDir": "東南",
+          "windowDir": "南 約176°",
+          "windowPoint": [
+            792,
+            696
+          ],
+          "windowBearing": 176.0,
+          "orientation": "窗向南 約176° · 大廈東南面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              1135,
+              281
+            ],
+            [
+              1207,
+              281
+            ],
+            [
+              1207,
+              345
+            ],
+            [
+              1135,
+              345
+            ]
+          ],
+          "labelPoint": [
+            1171,
+            313
+          ],
+          "positionDir": "東北",
+          "windowDir": "北 約356°",
+          "windowPoint": [
+            1171,
+            285
+          ],
+          "windowBearing": 356.0,
+          "orientation": "窗向北 約356° · 大廈東北面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/44.webp",
+          "removedUnits": [],
+          "width": 1499,
+          "height": 981,
+          "compassAngle": 4,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  666,
+                  281
+                ],
+                [
+                  738,
+                  281
+                ],
+                [
+                  738,
+                  345
+                ],
+                [
+                  666,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                702,
+                313
+              ],
+              "positionDir": "北",
+              "windowDir": "北 約356°",
+              "windowPoint": [
+                702,
+                285
+              ],
+              "windowBearing": 356.0,
+              "orientation": "窗向北 約356° · 大廈北面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  561,
+                  281
+                ],
+                [
+                  633,
+                  281
+                ],
+                [
+                  633,
+                  345
+                ],
+                [
+                  561,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                597,
+                313
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約356°",
+              "windowPoint": [
+                597,
+                285
+              ],
+              "windowBearing": 356.0,
+              "orientation": "窗向北 約356° · 大廈西北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  293,
+                  571
+                ],
+                [
+                  365,
+                  571
+                ],
+                [
+                  365,
+                  635
+                ],
+                [
+                  293,
+                  635
+                ]
+              ],
+              "labelPoint": [
+                329,
+                603
+              ],
+              "positionDir": "西",
+              "windowDir": "西 約266°",
+              "windowPoint": [
+                301,
+                603
+              ],
+              "windowBearing": 266.0,
+              "orientation": "窗向西 約266° · 大廈西面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  668,
+                  636
+                ],
+                [
+                  740,
+                  636
+                ],
+                [
+                  740,
+                  700
+                ],
+                [
+                  668,
+                  700
+                ]
+              ],
+              "labelPoint": [
+                704,
+                668
+              ],
+              "positionDir": "南",
+              "windowDir": "南 約176°",
+              "windowPoint": [
+                704,
+                696
+              ],
+              "windowBearing": 176.0,
+              "orientation": "窗向南 約176° · 大廈南面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  756,
+                  636
+                ],
+                [
+                  828,
+                  636
+                ],
+                [
+                  828,
+                  700
+                ],
+                [
+                  756,
+                  700
+                ]
+              ],
+              "labelPoint": [
+                792,
+                668
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約176°",
+              "windowPoint": [
+                792,
+                696
+              ],
+              "windowBearing": 176.0,
+              "orientation": "窗向南 約176° · 大廈東南面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  1135,
+                  281
+                ],
+                [
+                  1207,
+                  281
+                ],
+                [
+                  1207,
+                  345
+                ],
+                [
+                  1135,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                1171,
+                313
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約356°",
+              "windowPoint": [
+                1171,
+                285
+              ],
+              "windowBearing": 356.0,
+              "orientation": "窗向北 約356° · 大廈東北面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "2B": {
+      "image": "floorplans/hemma-sapphire/50.webp",
+      "width": 1578,
+      "height": 1022,
+      "compassAngle": 38,
+      "units": {
+        "1": {
+          "points": [
+            [
+              852,
+              678
+            ],
+            [
+              924,
+              678
+            ],
+            [
+              924,
+              742
+            ],
+            [
+              852,
+              742
+            ]
+          ],
+          "labelPoint": [
+            888,
+            710
+          ],
+          "positionDir": "東南",
+          "windowDir": "東南 約142°",
+          "windowPoint": [
+            888,
+            738
+          ],
+          "windowBearing": 142.0,
+          "orientation": "窗向東南 約142° · 大廈東南面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              1118,
+              618
+            ],
+            [
+              1190,
+              618
+            ],
+            [
+              1190,
+              682
+            ],
+            [
+              1118,
+              682
+            ]
+          ],
+          "labelPoint": [
+            1154,
+            650
+          ],
+          "positionDir": "東",
+          "windowDir": "東南 約142°",
+          "windowPoint": [
+            1154,
+            678
+          ],
+          "windowBearing": 142.0,
+          "orientation": "窗向東南 約142° · 大廈東面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              1214,
+              618
+            ],
+            [
+              1286,
+              618
+            ],
+            [
+              1286,
+              682
+            ],
+            [
+              1214,
+              682
+            ]
+          ],
+          "labelPoint": [
+            1250,
+            650
+          ],
+          "positionDir": "東北",
+          "windowDir": "東南 約142°",
+          "windowPoint": [
+            1250,
+            678
+          ],
+          "windowBearing": 142.0,
+          "orientation": "窗向東南 約142° · 大廈東北面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              1160,
+              280
+            ],
+            [
+              1232,
+              280
+            ],
+            [
+              1232,
+              344
+            ],
+            [
+              1160,
+              344
+            ]
+          ],
+          "labelPoint": [
+            1196,
+            312
+          ],
+          "positionDir": "北",
+          "windowDir": "西北 約322°",
+          "windowPoint": [
+            1196,
+            284
+          ],
+          "windowBearing": 322.0,
+          "orientation": "窗向西北 約322° · 大廈北面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              878,
+              280
+            ],
+            [
+              950,
+              280
+            ],
+            [
+              950,
+              344
+            ],
+            [
+              878,
+              344
+            ]
+          ],
+          "labelPoint": [
+            914,
+            312
+          ],
+          "positionDir": "北",
+          "windowDir": "西北 約322°",
+          "windowPoint": [
+            914,
+            284
+          ],
+          "windowBearing": 322.0,
+          "orientation": "窗向西北 約322° · 大廈北面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              357,
+              280
+            ],
+            [
+              429,
+              280
+            ],
+            [
+              429,
+              344
+            ],
+            [
+              357,
+              344
+            ]
+          ],
+          "labelPoint": [
+            393,
+            312
+          ],
+          "positionDir": "西",
+          "windowDir": "西北 約322°",
+          "windowPoint": [
+            393,
+            284
+          ],
+          "windowBearing": 322.0,
+          "orientation": "窗向西北 約322° · 大廈西面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              292,
+              618
+            ],
+            [
+              364,
+              618
+            ],
+            [
+              364,
+              682
+            ],
+            [
+              292,
+              682
+            ]
+          ],
+          "labelPoint": [
+            328,
+            650
+          ],
+          "positionDir": "西南",
+          "windowDir": "東南 約142°",
+          "windowPoint": [
+            328,
+            678
+          ],
+          "windowBearing": 142.0,
+          "orientation": "窗向東南 約142° · 大廈西南面",
+          "viewNote": ""
+        },
+        "8": {
+          "points": [
+            [
+              384,
+              678
+            ],
+            [
+              456,
+              678
+            ],
+            [
+              456,
+              742
+            ],
+            [
+              384,
+              742
+            ]
+          ],
+          "labelPoint": [
+            420,
+            710
+          ],
+          "positionDir": "西南",
+          "windowDir": "東南 約142°",
+          "windowPoint": [
+            420,
+            738
+          ],
+          "windowBearing": 142.0,
+          "orientation": "窗向東南 約142° · 大廈西南面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/48.webp",
+          "removedUnits": [
+            8
+          ],
+          "width": 1579,
+          "height": 1022,
+          "compassAngle": 38,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  853,
+                  678
+                ],
+                [
+                  925,
+                  678
+                ],
+                [
+                  925,
+                  742
+                ],
+                [
+                  853,
+                  742
+                ]
+              ],
+              "labelPoint": [
+                889,
+                710
+              ],
+              "positionDir": "東南",
+              "windowDir": "東南 約142°",
+              "windowPoint": [
+                889,
+                738
+              ],
+              "windowBearing": 142.0,
+              "orientation": "窗向東南 約142° · 大廈東南面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1119,
+                  618
+                ],
+                [
+                  1191,
+                  618
+                ],
+                [
+                  1191,
+                  682
+                ],
+                [
+                  1119,
+                  682
+                ]
+              ],
+              "labelPoint": [
+                1155,
+                650
+              ],
+              "positionDir": "東",
+              "windowDir": "東南 約142°",
+              "windowPoint": [
+                1155,
+                678
+              ],
+              "windowBearing": 142.0,
+              "orientation": "窗向東南 約142° · 大廈東面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  1215,
+                  618
+                ],
+                [
+                  1287,
+                  618
+                ],
+                [
+                  1287,
+                  682
+                ],
+                [
+                  1215,
+                  682
+                ]
+              ],
+              "labelPoint": [
+                1251,
+                650
+              ],
+              "positionDir": "東",
+              "windowDir": "東南 約142°",
+              "windowPoint": [
+                1251,
+                678
+              ],
+              "windowBearing": 142.0,
+              "orientation": "窗向東南 約142° · 大廈東面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  1161,
+                  280
+                ],
+                [
+                  1233,
+                  280
+                ],
+                [
+                  1233,
+                  344
+                ],
+                [
+                  1161,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                1197,
+                312
+              ],
+              "positionDir": "北",
+              "windowDir": "西北 約322°",
+              "windowPoint": [
+                1197,
+                284
+              ],
+              "windowBearing": 322.0,
+              "orientation": "窗向西北 約322° · 大廈北面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  879,
+                  280
+                ],
+                [
+                  951,
+                  280
+                ],
+                [
+                  951,
+                  344
+                ],
+                [
+                  879,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                915,
+                312
+              ],
+              "positionDir": "西北",
+              "windowDir": "西北 約322°",
+              "windowPoint": [
+                915,
+                284
+              ],
+              "windowBearing": 322.0,
+              "orientation": "窗向西北 約322° · 大廈西北面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  358,
+                  280
+                ],
+                [
+                  430,
+                  280
+                ],
+                [
+                  430,
+                  344
+                ],
+                [
+                  358,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                394,
+                312
+              ],
+              "positionDir": "西",
+              "windowDir": "西北 約322°",
+              "windowPoint": [
+                394,
+                284
+              ],
+              "windowBearing": 322.0,
+              "orientation": "窗向西北 約322° · 大廈西面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  293,
+                  618
+                ],
+                [
+                  365,
+                  618
+                ],
+                [
+                  365,
+                  682
+                ],
+                [
+                  293,
+                  682
+                ]
+              ],
+              "labelPoint": [
+                329,
+                650
+              ],
+              "positionDir": "西南",
+              "windowDir": "東南 約142°",
+              "windowPoint": [
+                329,
+                678
+              ],
+              "windowBearing": 142.0,
+              "orientation": "窗向東南 約142° · 大廈西南面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "3A": {
+      "image": "floorplans/hemma-sapphire/54.webp",
+      "width": 1540,
+      "height": 926,
+      "compassAngle": 8,
+      "units": {
+        "1": {
+          "points": [
+            [
+              1128,
+              582
+            ],
+            [
+              1200,
+              582
+            ],
+            [
+              1200,
+              646
+            ],
+            [
+              1128,
+              646
+            ]
+          ],
+          "labelPoint": [
+            1164,
+            614
+          ],
+          "positionDir": "東",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            1164,
+            642
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈東面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              1175,
+              280
+            ],
+            [
+              1247,
+              280
+            ],
+            [
+              1247,
+              344
+            ],
+            [
+              1175,
+              344
+            ]
+          ],
+          "labelPoint": [
+            1211,
+            312
+          ],
+          "positionDir": "東北",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            1211,
+            284
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈東北面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              750,
+              281
+            ],
+            [
+              822,
+              281
+            ],
+            [
+              822,
+              345
+            ],
+            [
+              750,
+              345
+            ]
+          ],
+          "labelPoint": [
+            786,
+            313
+          ],
+          "positionDir": "北",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            786,
+            285
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈北面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              558,
+              281
+            ],
+            [
+              630,
+              281
+            ],
+            [
+              630,
+              345
+            ],
+            [
+              558,
+              345
+            ]
+          ],
+          "labelPoint": [
+            594,
+            313
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            594,
+            285
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈西北面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              293,
+              281
+            ],
+            [
+              365,
+              281
+            ],
+            [
+              365,
+              345
+            ],
+            [
+              293,
+              345
+            ]
+          ],
+          "labelPoint": [
+            329,
+            313
+          ],
+          "positionDir": "西",
+          "windowDir": "北 約352°",
+          "windowPoint": [
+            329,
+            285
+          ],
+          "windowBearing": 352.0,
+          "orientation": "窗向北 約352° · 大廈西面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              483,
+              582
+            ],
+            [
+              555,
+              582
+            ],
+            [
+              555,
+              646
+            ],
+            [
+              483,
+              646
+            ]
+          ],
+          "labelPoint": [
+            519,
+            614
+          ],
+          "positionDir": "西南",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            519,
+            642
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈西南面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              654,
+              582
+            ],
+            [
+              726,
+              582
+            ],
+            [
+              726,
+              646
+            ],
+            [
+              654,
+              646
+            ]
+          ],
+          "labelPoint": [
+            690,
+            614
+          ],
+          "positionDir": "南",
+          "windowDir": "南 約172°",
+          "windowPoint": [
+            690,
+            642
+          ],
+          "windowBearing": 172.0,
+          "orientation": "窗向南 約172° · 大廈南面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/52.webp",
+          "removedUnits": [],
+          "width": 1540,
+          "height": 926,
+          "compassAngle": 8,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  1128,
+                  582
+                ],
+                [
+                  1200,
+                  582
+                ],
+                [
+                  1200,
+                  646
+                ],
+                [
+                  1128,
+                  646
+                ]
+              ],
+              "labelPoint": [
+                1164,
+                614
+              ],
+              "positionDir": "東",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1164,
+                642
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈東面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1176,
+                  280
+                ],
+                [
+                  1248,
+                  280
+                ],
+                [
+                  1248,
+                  344
+                ],
+                [
+                  1176,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                1212,
+                312
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1212,
+                284
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈東北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  751,
+                  282
+                ],
+                [
+                  823,
+                  282
+                ],
+                [
+                  823,
+                  346
+                ],
+                [
+                  751,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                787,
+                314
+              ],
+              "positionDir": "北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                787,
+                286
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈北面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  558,
+                  282
+                ],
+                [
+                  630,
+                  282
+                ],
+                [
+                  630,
+                  346
+                ],
+                [
+                  558,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                594,
+                314
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                594,
+                286
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西北面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  293,
+                  282
+                ],
+                [
+                  365,
+                  282
+                ],
+                [
+                  365,
+                  346
+                ],
+                [
+                  293,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                329,
+                314
+              ],
+              "positionDir": "西",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                329,
+                286
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  484,
+                  582
+                ],
+                [
+                  556,
+                  582
+                ],
+                [
+                  556,
+                  646
+                ],
+                [
+                  484,
+                  646
+                ]
+              ],
+              "labelPoint": [
+                520,
+                614
+              ],
+              "positionDir": "西南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                520,
+                642
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西南面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  654,
+                  582
+                ],
+                [
+                  726,
+                  582
+                ],
+                [
+                  726,
+                  646
+                ],
+                [
+                  654,
+                  646
+                ]
+              ],
+              "labelPoint": [
+                690,
+                614
+              ],
+              "positionDir": "南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                690,
+                642
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈南面",
+              "viewNote": ""
+            }
+          }
+        },
+        {
+          "minFloor": 14,
+          "maxFloor": 15,
+          "kind": "roof",
+          "label": "14–15樓",
+          "image": "floorplans/hemma-sapphire/56.webp",
+          "removedUnits": [],
+          "width": 1540,
+          "height": 926,
+          "compassAngle": 8,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  1128,
+                  582
+                ],
+                [
+                  1200,
+                  582
+                ],
+                [
+                  1200,
+                  646
+                ],
+                [
+                  1128,
+                  646
+                ]
+              ],
+              "labelPoint": [
+                1164,
+                614
+              ],
+              "positionDir": "東",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                1164,
+                642
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈東面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1176,
+                  280
+                ],
+                [
+                  1248,
+                  280
+                ],
+                [
+                  1248,
+                  344
+                ],
+                [
+                  1176,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                1212,
+                312
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                1212,
+                284
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈東北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  751,
+                  282
+                ],
+                [
+                  823,
+                  282
+                ],
+                [
+                  823,
+                  346
+                ],
+                [
+                  751,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                787,
+                314
+              ],
+              "positionDir": "北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                787,
+                286
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈北面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  558,
+                  282
+                ],
+                [
+                  630,
+                  282
+                ],
+                [
+                  630,
+                  346
+                ],
+                [
+                  558,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                594,
+                314
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                594,
+                286
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西北面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  293,
+                  282
+                ],
+                [
+                  365,
+                  282
+                ],
+                [
+                  365,
+                  346
+                ],
+                [
+                  293,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                329,
+                314
+              ],
+              "positionDir": "西",
+              "windowDir": "北 約352°",
+              "windowPoint": [
+                329,
+                286
+              ],
+              "windowBearing": 352.0,
+              "orientation": "窗向北 約352° · 大廈西面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  484,
+                  582
+                ],
+                [
+                  556,
+                  582
+                ],
+                [
+                  556,
+                  646
+                ],
+                [
+                  484,
+                  646
+                ]
+              ],
+              "labelPoint": [
+                520,
+                614
+              ],
+              "positionDir": "西南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                520,
+                642
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈西南面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  654,
+                  582
+                ],
+                [
+                  726,
+                  582
+                ],
+                [
+                  726,
+                  646
+                ],
+                [
+                  654,
+                  646
+                ]
+              ],
+              "labelPoint": [
+                690,
+                614
+              ],
+              "positionDir": "南",
+              "windowDir": "南 約172°",
+              "windowPoint": [
+                690,
+                642
+              ],
+              "windowBearing": 172.0,
+              "orientation": "窗向南 約172° · 大廈南面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "3B": {
+      "image": "floorplans/hemma-sapphire/60.webp",
+      "width": 1470,
+      "height": 930,
+      "compassAngle": 352,
+      "units": {
+        "1": {
+          "points": [
+            [
+              919,
+              586
+            ],
+            [
+              991,
+              586
+            ],
+            [
+              991,
+              650
+            ],
+            [
+              919,
+              650
+            ]
+          ],
+          "labelPoint": [
+            955,
+            618
+          ],
+          "positionDir": "東南",
+          "windowDir": "南 約188°",
+          "windowPoint": [
+            955,
+            646
+          ],
+          "windowBearing": 188.0,
+          "orientation": "窗向南 約188° · 大廈東南面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              1016,
+              563
+            ],
+            [
+              1088,
+              563
+            ],
+            [
+              1088,
+              627
+            ],
+            [
+              1016,
+              627
+            ]
+          ],
+          "labelPoint": [
+            1052,
+            595
+          ],
+          "positionDir": "東南",
+          "windowDir": "南 約188°",
+          "windowPoint": [
+            1052,
+            623
+          ],
+          "windowBearing": 188.0,
+          "orientation": "窗向南 約188° · 大廈東南面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              1105,
+              280
+            ],
+            [
+              1177,
+              280
+            ],
+            [
+              1177,
+              344
+            ],
+            [
+              1105,
+              344
+            ]
+          ],
+          "labelPoint": [
+            1141,
+            312
+          ],
+          "positionDir": "東",
+          "windowDir": "北 約8°",
+          "windowPoint": [
+            1141,
+            284
+          ],
+          "windowBearing": 8.0,
+          "orientation": "窗向北 約8° · 大廈東面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              825,
+              280
+            ],
+            [
+              897,
+              280
+            ],
+            [
+              897,
+              344
+            ],
+            [
+              825,
+              344
+            ]
+          ],
+          "labelPoint": [
+            861,
+            312
+          ],
+          "positionDir": "東北",
+          "windowDir": "北 約8°",
+          "windowPoint": [
+            861,
+            284
+          ],
+          "windowBearing": 8.0,
+          "orientation": "窗向北 約8° · 大廈東北面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              391,
+              280
+            ],
+            [
+              463,
+              280
+            ],
+            [
+              463,
+              344
+            ],
+            [
+              391,
+              344
+            ]
+          ],
+          "labelPoint": [
+            427,
+            312
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約8°",
+          "windowPoint": [
+            427,
+            284
+          ],
+          "windowBearing": 8.0,
+          "orientation": "窗向北 約8° · 大廈西北面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              293,
+              280
+            ],
+            [
+              365,
+              280
+            ],
+            [
+              365,
+              344
+            ],
+            [
+              293,
+              344
+            ]
+          ],
+          "labelPoint": [
+            329,
+            312
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約8°",
+          "windowPoint": [
+            329,
+            284
+          ],
+          "windowBearing": 8.0,
+          "orientation": "窗向北 約8° · 大廈西北面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              350,
+              563
+            ],
+            [
+              422,
+              563
+            ],
+            [
+              422,
+              627
+            ],
+            [
+              350,
+              627
+            ]
+          ],
+          "labelPoint": [
+            386,
+            595
+          ],
+          "positionDir": "西",
+          "windowDir": "南 約188°",
+          "windowPoint": [
+            386,
+            623
+          ],
+          "windowBearing": 188.0,
+          "orientation": "窗向南 約188° · 大廈西面",
+          "viewNote": ""
+        },
+        "8": {
+          "points": [
+            [
+              455,
+              586
+            ],
+            [
+              527,
+              586
+            ],
+            [
+              527,
+              650
+            ],
+            [
+              455,
+              650
+            ]
+          ],
+          "labelPoint": [
+            491,
+            618
+          ],
+          "positionDir": "西南",
+          "windowDir": "南 約188°",
+          "windowPoint": [
+            491,
+            646
+          ],
+          "windowBearing": 188.0,
+          "orientation": "窗向南 約188° · 大廈西南面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/58.webp",
+          "removedUnits": [
+            7,
+            8
+          ],
+          "width": 1470,
+          "height": 930,
+          "compassAngle": 352,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  919,
+                  586
+                ],
+                [
+                  991,
+                  586
+                ],
+                [
+                  991,
+                  650
+                ],
+                [
+                  919,
+                  650
+                ]
+              ],
+              "labelPoint": [
+                955,
+                618
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約188°",
+              "windowPoint": [
+                955,
+                646
+              ],
+              "windowBearing": 188.0,
+              "orientation": "窗向南 約188° · 大廈東南面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1016,
+                  563
+                ],
+                [
+                  1088,
+                  563
+                ],
+                [
+                  1088,
+                  627
+                ],
+                [
+                  1016,
+                  627
+                ]
+              ],
+              "labelPoint": [
+                1052,
+                595
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約188°",
+              "windowPoint": [
+                1052,
+                623
+              ],
+              "windowBearing": 188.0,
+              "orientation": "窗向南 約188° · 大廈東南面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  1105,
+                  280
+                ],
+                [
+                  1177,
+                  280
+                ],
+                [
+                  1177,
+                  344
+                ],
+                [
+                  1105,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                1141,
+                312
+              ],
+              "positionDir": "東",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                1141,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈東面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  826,
+                  280
+                ],
+                [
+                  898,
+                  280
+                ],
+                [
+                  898,
+                  344
+                ],
+                [
+                  826,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                862,
+                312
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                862,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈東北面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  391,
+                  280
+                ],
+                [
+                  463,
+                  280
+                ],
+                [
+                  463,
+                  344
+                ],
+                [
+                  391,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                427,
+                312
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                427,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈西北面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  293,
+                  280
+                ],
+                [
+                  365,
+                  280
+                ],
+                [
+                  365,
+                  344
+                ],
+                [
+                  293,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                329,
+                312
+              ],
+              "positionDir": "西",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                329,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈西面",
+              "viewNote": ""
+            }
+          }
+        },
+        {
+          "minFloor": 14,
+          "maxFloor": 15,
+          "kind": "roof",
+          "label": "14–15樓",
+          "image": "floorplans/hemma-sapphire/62.webp",
+          "removedUnits": [],
+          "width": 1470,
+          "height": 930,
+          "compassAngle": 352,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  919,
+                  586
+                ],
+                [
+                  991,
+                  586
+                ],
+                [
+                  991,
+                  650
+                ],
+                [
+                  919,
+                  650
+                ]
+              ],
+              "labelPoint": [
+                955,
+                618
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約188°",
+              "windowPoint": [
+                955,
+                646
+              ],
+              "windowBearing": 188.0,
+              "orientation": "窗向南 約188° · 大廈東南面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1016,
+                  563
+                ],
+                [
+                  1088,
+                  563
+                ],
+                [
+                  1088,
+                  627
+                ],
+                [
+                  1016,
+                  627
+                ]
+              ],
+              "labelPoint": [
+                1052,
+                595
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約188°",
+              "windowPoint": [
+                1052,
+                623
+              ],
+              "windowBearing": 188.0,
+              "orientation": "窗向南 約188° · 大廈東南面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  1105,
+                  280
+                ],
+                [
+                  1177,
+                  280
+                ],
+                [
+                  1177,
+                  344
+                ],
+                [
+                  1105,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                1141,
+                312
+              ],
+              "positionDir": "東",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                1141,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈東面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  826,
+                  280
+                ],
+                [
+                  898,
+                  280
+                ],
+                [
+                  898,
+                  344
+                ],
+                [
+                  826,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                862,
+                312
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                862,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈東北面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  391,
+                  280
+                ],
+                [
+                  463,
+                  280
+                ],
+                [
+                  463,
+                  344
+                ],
+                [
+                  391,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                427,
+                312
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                427,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈西北面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  293,
+                  280
+                ],
+                [
+                  365,
+                  280
+                ],
+                [
+                  365,
+                  344
+                ],
+                [
+                  293,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                329,
+                312
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約8°",
+              "windowPoint": [
+                329,
+                284
+              ],
+              "windowBearing": 8.0,
+              "orientation": "窗向北 約8° · 大廈西北面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  351,
+                  563
+                ],
+                [
+                  423,
+                  563
+                ],
+                [
+                  423,
+                  627
+                ],
+                [
+                  351,
+                  627
+                ]
+              ],
+              "labelPoint": [
+                387,
+                595
+              ],
+              "positionDir": "西",
+              "windowDir": "南 約188°",
+              "windowPoint": [
+                387,
+                623
+              ],
+              "windowBearing": 188.0,
+              "orientation": "窗向南 約188° · 大廈西面",
+              "viewNote": ""
+            },
+            "8": {
+              "points": [
+                [
+                  455,
+                  586
+                ],
+                [
+                  527,
+                  586
+                ],
+                [
+                  527,
+                  650
+                ],
+                [
+                  455,
+                  650
+                ]
+              ],
+              "labelPoint": [
+                491,
+                618
+              ],
+              "positionDir": "西南",
+              "windowDir": "南 約188°",
+              "windowPoint": [
+                491,
+                646
+              ],
+              "windowBearing": 188.0,
+              "orientation": "窗向南 約188° · 大廈西南面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "4A": {
+      "image": "floorplans/hemma-sapphire/66.webp",
+      "width": 1714,
+      "height": 895,
+      "compassAngle": 305,
+      "units": {
+        "1": {
+          "points": [
+            [
+              1066,
+              282
+            ],
+            [
+              1138,
+              282
+            ],
+            [
+              1138,
+              346
+            ],
+            [
+              1066,
+              346
+            ]
+          ],
+          "labelPoint": [
+            1102,
+            314
+          ],
+          "positionDir": "東",
+          "windowDir": "東北 約55°",
+          "windowPoint": [
+            1102,
+            286
+          ],
+          "windowBearing": 55.0,
+          "orientation": "窗向東北 約55° · 大廈東面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              543,
+              282
+            ],
+            [
+              615,
+              282
+            ],
+            [
+              615,
+              346
+            ],
+            [
+              543,
+              346
+            ]
+          ],
+          "labelPoint": [
+            579,
+            314
+          ],
+          "positionDir": "北",
+          "windowDir": "東北 約55°",
+          "windowPoint": [
+            579,
+            286
+          ],
+          "windowBearing": 55.0,
+          "orientation": "窗向東北 約55° · 大廈北面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              293,
+              282
+            ],
+            [
+              365,
+              282
+            ],
+            [
+              365,
+              346
+            ],
+            [
+              293,
+              346
+            ]
+          ],
+          "labelPoint": [
+            329,
+            314
+          ],
+          "positionDir": "北",
+          "windowDir": "東北 約55°",
+          "windowPoint": [
+            329,
+            286
+          ],
+          "windowBearing": 55.0,
+          "orientation": "窗向東北 約55° · 大廈北面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              434,
+              550
+            ],
+            [
+              506,
+              550
+            ],
+            [
+              506,
+              614
+            ],
+            [
+              434,
+              614
+            ]
+          ],
+          "labelPoint": [
+            470,
+            582
+          ],
+          "positionDir": "西北",
+          "windowDir": "西南 約235°",
+          "windowPoint": [
+            470,
+            610
+          ],
+          "windowBearing": 235.0,
+          "orientation": "窗向西南 約235° · 大廈西北面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              714,
+              550
+            ],
+            [
+              786,
+              550
+            ],
+            [
+              786,
+              614
+            ],
+            [
+              714,
+              614
+            ]
+          ],
+          "labelPoint": [
+            750,
+            582
+          ],
+          "positionDir": "西",
+          "windowDir": "西南 約235°",
+          "windowPoint": [
+            750,
+            610
+          ],
+          "windowBearing": 235.0,
+          "orientation": "窗向西南 約235° · 大廈西面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              1150,
+              550
+            ],
+            [
+              1222,
+              550
+            ],
+            [
+              1222,
+              614
+            ],
+            [
+              1150,
+              614
+            ]
+          ],
+          "labelPoint": [
+            1186,
+            582
+          ],
+          "positionDir": "南",
+          "windowDir": "西南 約235°",
+          "windowPoint": [
+            1186,
+            610
+          ],
+          "windowBearing": 235.0,
+          "orientation": "窗向西南 約235° · 大廈南面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              1318,
+              550
+            ],
+            [
+              1390,
+              550
+            ],
+            [
+              1390,
+              614
+            ],
+            [
+              1318,
+              614
+            ]
+          ],
+          "labelPoint": [
+            1354,
+            582
+          ],
+          "positionDir": "南",
+          "windowDir": "西南 約235°",
+          "windowPoint": [
+            1354,
+            610
+          ],
+          "windowBearing": 235.0,
+          "orientation": "窗向西南 約235° · 大廈南面",
+          "viewNote": ""
+        },
+        "8": {
+          "points": [
+            [
+              1349,
+              281
+            ],
+            [
+              1421,
+              281
+            ],
+            [
+              1421,
+              345
+            ],
+            [
+              1349,
+              345
+            ]
+          ],
+          "labelPoint": [
+            1385,
+            313
+          ],
+          "positionDir": "東南",
+          "windowDir": "東北 約55°",
+          "windowPoint": [
+            1385,
+            285
+          ],
+          "windowBearing": 55.0,
+          "orientation": "窗向東北 約55° · 大廈東南面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/64.webp",
+          "removedUnits": [
+            7
+          ],
+          "width": 1714,
+          "height": 895,
+          "compassAngle": 305,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  1066,
+                  282
+                ],
+                [
+                  1138,
+                  282
+                ],
+                [
+                  1138,
+                  346
+                ],
+                [
+                  1066,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                1102,
+                314
+              ],
+              "positionDir": "東南",
+              "windowDir": "東北 約55°",
+              "windowPoint": [
+                1102,
+                286
+              ],
+              "windowBearing": 55.0,
+              "orientation": "窗向東北 約55° · 大廈東南面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  543,
+                  282
+                ],
+                [
+                  615,
+                  282
+                ],
+                [
+                  615,
+                  346
+                ],
+                [
+                  543,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                579,
+                314
+              ],
+              "positionDir": "北",
+              "windowDir": "東北 約55°",
+              "windowPoint": [
+                579,
+                286
+              ],
+              "windowBearing": 55.0,
+              "orientation": "窗向東北 約55° · 大廈北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  292,
+                  282
+                ],
+                [
+                  364,
+                  282
+                ],
+                [
+                  364,
+                  346
+                ],
+                [
+                  292,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                328,
+                314
+              ],
+              "positionDir": "北",
+              "windowDir": "東北 約55°",
+              "windowPoint": [
+                328,
+                286
+              ],
+              "windowBearing": 55.0,
+              "orientation": "窗向東北 約55° · 大廈北面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  433,
+                  550
+                ],
+                [
+                  505,
+                  550
+                ],
+                [
+                  505,
+                  614
+                ],
+                [
+                  433,
+                  614
+                ]
+              ],
+              "labelPoint": [
+                469,
+                582
+              ],
+              "positionDir": "西北",
+              "windowDir": "西南 約235°",
+              "windowPoint": [
+                469,
+                610
+              ],
+              "windowBearing": 235.0,
+              "orientation": "窗向西南 約235° · 大廈西北面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  714,
+                  550
+                ],
+                [
+                  786,
+                  550
+                ],
+                [
+                  786,
+                  614
+                ],
+                [
+                  714,
+                  614
+                ]
+              ],
+              "labelPoint": [
+                750,
+                582
+              ],
+              "positionDir": "西",
+              "windowDir": "西南 約235°",
+              "windowPoint": [
+                750,
+                610
+              ],
+              "windowBearing": 235.0,
+              "orientation": "窗向西南 約235° · 大廈西面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  1150,
+                  550
+                ],
+                [
+                  1222,
+                  550
+                ],
+                [
+                  1222,
+                  614
+                ],
+                [
+                  1150,
+                  614
+                ]
+              ],
+              "labelPoint": [
+                1186,
+                582
+              ],
+              "positionDir": "南",
+              "windowDir": "西南 約235°",
+              "windowPoint": [
+                1186,
+                610
+              ],
+              "windowBearing": 235.0,
+              "orientation": "窗向西南 約235° · 大廈南面",
+              "viewNote": ""
+            },
+            "8": {
+              "points": [
+                [
+                  1349,
+                  280
+                ],
+                [
+                  1421,
+                  280
+                ],
+                [
+                  1421,
+                  344
+                ],
+                [
+                  1349,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                1385,
+                312
+              ],
+              "positionDir": "東南",
+              "windowDir": "東北 約55°",
+              "windowPoint": [
+                1385,
+                284
+              ],
+              "windowBearing": 55.0,
+              "orientation": "窗向東北 約55° · 大廈東南面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "4B": {
+      "image": "floorplans/hemma-sapphire/70.webp",
+      "width": 1652,
+      "height": 1075,
+      "compassAngle": 344,
+      "units": {
+        "1": {
+          "points": [
+            [
+              853,
+              559
+            ],
+            [
+              925,
+              559
+            ],
+            [
+              925,
+              623
+            ],
+            [
+              853,
+              623
+            ]
+          ],
+          "labelPoint": [
+            889,
+            591
+          ],
+          "positionDir": "東南",
+          "windowDir": "南 約196°",
+          "windowPoint": [
+            889,
+            619
+          ],
+          "windowBearing": 196.0,
+          "orientation": "窗向南 約196° · 大廈東南面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              925,
+              610
+            ],
+            [
+              997,
+              610
+            ],
+            [
+              997,
+              674
+            ],
+            [
+              925,
+              674
+            ]
+          ],
+          "labelPoint": [
+            961,
+            642
+          ],
+          "positionDir": "東南",
+          "windowDir": "南 約196°",
+          "windowPoint": [
+            961,
+            670
+          ],
+          "windowBearing": 196.0,
+          "orientation": "窗向南 約196° · 大廈東南面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              1218,
+              731
+            ],
+            [
+              1290,
+              731
+            ],
+            [
+              1290,
+              795
+            ],
+            [
+              1218,
+              795
+            ]
+          ],
+          "labelPoint": [
+            1254,
+            763
+          ],
+          "positionDir": "東南",
+          "windowDir": "東 約106°",
+          "windowPoint": [
+            1282,
+            763
+          ],
+          "windowBearing": 106.0,
+          "orientation": "窗向東 約106° · 大廈東南面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              1288,
+              629
+            ],
+            [
+              1360,
+              629
+            ],
+            [
+              1360,
+              693
+            ],
+            [
+              1288,
+              693
+            ]
+          ],
+          "labelPoint": [
+            1324,
+            661
+          ],
+          "positionDir": "東南",
+          "windowDir": "東 約106°",
+          "windowPoint": [
+            1352,
+            661
+          ],
+          "windowBearing": 106.0,
+          "orientation": "窗向東 約106° · 大廈東南面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              1197,
+              320
+            ],
+            [
+              1269,
+              320
+            ],
+            [
+              1269,
+              384
+            ],
+            [
+              1197,
+              384
+            ]
+          ],
+          "labelPoint": [
+            1233,
+            352
+          ],
+          "positionDir": "東",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            1233,
+            324
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈東面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              927,
+              281
+            ],
+            [
+              999,
+              281
+            ],
+            [
+              999,
+              345
+            ],
+            [
+              927,
+              345
+            ]
+          ],
+          "labelPoint": [
+            963,
+            313
+          ],
+          "positionDir": "東北",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            963,
+            285
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈東北面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              482,
+              280
+            ],
+            [
+              554,
+              280
+            ],
+            [
+              554,
+              344
+            ],
+            [
+              482,
+              344
+            ]
+          ],
+          "labelPoint": [
+            518,
+            312
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            518,
+            284
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈西北面",
+          "viewNote": ""
+        },
+        "8": {
+          "points": [
+            [
+              311,
+              320
+            ],
+            [
+              383,
+              320
+            ],
+            [
+              383,
+              384
+            ],
+            [
+              311,
+              384
+            ]
+          ],
+          "labelPoint": [
+            347,
+            352
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            347,
+            324
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈西北面",
+          "viewNote": ""
+        },
+        "10": {
+          "points": [
+            [
+              293,
+              610
+            ],
+            [
+              365,
+              610
+            ],
+            [
+              365,
+              674
+            ],
+            [
+              293,
+              674
+            ]
+          ],
+          "labelPoint": [
+            329,
+            642
+          ],
+          "positionDir": "西",
+          "windowDir": "南 約196°",
+          "windowPoint": [
+            329,
+            670
+          ],
+          "windowBearing": 196.0,
+          "orientation": "窗向南 約196° · 大廈西面",
+          "viewNote": ""
+        },
+        "11": {
+          "points": [
+            [
+              373,
+              568
+            ],
+            [
+              445,
+              568
+            ],
+            [
+              445,
+              632
+            ],
+            [
+              373,
+              632
+            ]
+          ],
+          "labelPoint": [
+            409,
+            600
+          ],
+          "positionDir": "西",
+          "windowDir": "南 約196°",
+          "windowPoint": [
+            409,
+            628
+          ],
+          "windowBearing": 196.0,
+          "orientation": "窗向南 約196° · 大廈西面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/68.webp",
+          "removedUnits": [
+            1,
+            2,
+            10,
+            11
+          ],
+          "width": 1633,
+          "height": 1075,
+          "compassAngle": 344,
+          "units": {
+            "3": {
+              "points": [
+                [
+                  1199,
+                  731
+                ],
+                [
+                  1271,
+                  731
+                ],
+                [
+                  1271,
+                  795
+                ],
+                [
+                  1199,
+                  795
+                ]
+              ],
+              "labelPoint": [
+                1235,
+                763
+              ],
+              "positionDir": "東南",
+              "windowDir": "東 約106°",
+              "windowPoint": [
+                1263,
+                763
+              ],
+              "windowBearing": 106.0,
+              "orientation": "窗向東 約106° · 大廈東南面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  1269,
+                  629
+                ],
+                [
+                  1341,
+                  629
+                ],
+                [
+                  1341,
+                  693
+                ],
+                [
+                  1269,
+                  693
+                ]
+              ],
+              "labelPoint": [
+                1305,
+                661
+              ],
+              "positionDir": "東南",
+              "windowDir": "東 約106°",
+              "windowPoint": [
+                1333,
+                661
+              ],
+              "windowBearing": 106.0,
+              "orientation": "窗向東 約106° · 大廈東南面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  1178,
+                  320
+                ],
+                [
+                  1250,
+                  320
+                ],
+                [
+                  1250,
+                  384
+                ],
+                [
+                  1178,
+                  384
+                ]
+              ],
+              "labelPoint": [
+                1214,
+                352
+              ],
+              "positionDir": "東",
+              "windowDir": "北 約16°",
+              "windowPoint": [
+                1214,
+                324
+              ],
+              "windowBearing": 16.0,
+              "orientation": "窗向北 約16° · 大廈東面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  907,
+                  281
+                ],
+                [
+                  979,
+                  281
+                ],
+                [
+                  979,
+                  345
+                ],
+                [
+                  907,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                943,
+                313
+              ],
+              "positionDir": "東北",
+              "windowDir": "北 約16°",
+              "windowPoint": [
+                943,
+                285
+              ],
+              "windowBearing": 16.0,
+              "orientation": "窗向北 約16° · 大廈東北面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  463,
+                  280
+                ],
+                [
+                  535,
+                  280
+                ],
+                [
+                  535,
+                  344
+                ],
+                [
+                  463,
+                  344
+                ]
+              ],
+              "labelPoint": [
+                499,
+                312
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約16°",
+              "windowPoint": [
+                499,
+                284
+              ],
+              "windowBearing": 16.0,
+              "orientation": "窗向北 約16° · 大廈西北面",
+              "viewNote": ""
+            },
+            "8": {
+              "points": [
+                [
+                  292,
+                  320
+                ],
+                [
+                  364,
+                  320
+                ],
+                [
+                  364,
+                  384
+                ],
+                [
+                  292,
+                  384
+                ]
+              ],
+              "labelPoint": [
+                328,
+                352
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約16°",
+              "windowPoint": [
+                328,
+                324
+              ],
+              "windowBearing": 16.0,
+              "orientation": "窗向北 約16° · 大廈西北面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "5A": {
+      "image": "floorplans/hemma-sapphire/74.webp",
+      "width": 1624,
+      "height": 906,
+      "compassAngle": 344,
+      "units": {
+        "1": {
+          "points": [
+            [
+              697,
+              282
+            ],
+            [
+              769,
+              282
+            ],
+            [
+              769,
+              346
+            ],
+            [
+              697,
+              346
+            ]
+          ],
+          "labelPoint": [
+            733,
+            314
+          ],
+          "positionDir": "北",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            733,
+            286
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈北面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              449,
+              287
+            ],
+            [
+              521,
+              287
+            ],
+            [
+              521,
+              351
+            ],
+            [
+              449,
+              351
+            ]
+          ],
+          "labelPoint": [
+            485,
+            319
+          ],
+          "positionDir": "西北",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            485,
+            291
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈西北面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              293,
+              370
+            ],
+            [
+              365,
+              370
+            ],
+            [
+              365,
+              434
+            ],
+            [
+              293,
+              434
+            ]
+          ],
+          "labelPoint": [
+            329,
+            402
+          ],
+          "positionDir": "西",
+          "windowDir": "西 約286°",
+          "windowPoint": [
+            301,
+            402
+          ],
+          "windowBearing": 286.0,
+          "orientation": "窗向西 約286° · 大廈西面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              366,
+              561
+            ],
+            [
+              438,
+              561
+            ],
+            [
+              438,
+              625
+            ],
+            [
+              366,
+              625
+            ]
+          ],
+          "labelPoint": [
+            402,
+            593
+          ],
+          "positionDir": "西",
+          "windowDir": "南 約196°",
+          "windowPoint": [
+            402,
+            621
+          ],
+          "windowBearing": 196.0,
+          "orientation": "窗向南 約196° · 大廈西面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              667,
+              561
+            ],
+            [
+              739,
+              561
+            ],
+            [
+              739,
+              625
+            ],
+            [
+              667,
+              625
+            ]
+          ],
+          "labelPoint": [
+            703,
+            593
+          ],
+          "positionDir": "西南",
+          "windowDir": "南 約196°",
+          "windowPoint": [
+            703,
+            621
+          ],
+          "windowBearing": 196.0,
+          "orientation": "窗向南 約196° · 大廈西南面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              1148,
+              561
+            ],
+            [
+              1220,
+              561
+            ],
+            [
+              1220,
+              625
+            ],
+            [
+              1148,
+              625
+            ]
+          ],
+          "labelPoint": [
+            1184,
+            593
+          ],
+          "positionDir": "東南",
+          "windowDir": "南 約196°",
+          "windowPoint": [
+            1184,
+            621
+          ],
+          "windowBearing": 196.0,
+          "orientation": "窗向南 約196° · 大廈東南面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              1260,
+              281
+            ],
+            [
+              1332,
+              281
+            ],
+            [
+              1332,
+              345
+            ],
+            [
+              1260,
+              345
+            ]
+          ],
+          "labelPoint": [
+            1296,
+            313
+          ],
+          "positionDir": "東",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            1296,
+            285
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈東面",
+          "viewNote": ""
+        },
+        "8": {
+          "points": [
+            [
+              1172,
+              281
+            ],
+            [
+              1244,
+              281
+            ],
+            [
+              1244,
+              345
+            ],
+            [
+              1172,
+              345
+            ]
+          ],
+          "labelPoint": [
+            1208,
+            313
+          ],
+          "positionDir": "東",
+          "windowDir": "北 約16°",
+          "windowPoint": [
+            1208,
+            285
+          ],
+          "windowBearing": 16.0,
+          "orientation": "窗向北 約16° · 大廈東面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/72.webp",
+          "removedUnits": [
+            8
+          ],
+          "width": 1624,
+          "height": 906,
+          "compassAngle": 344,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  697,
+                  282
+                ],
+                [
+                  769,
+                  282
+                ],
+                [
+                  769,
+                  346
+                ],
+                [
+                  697,
+                  346
+                ]
+              ],
+              "labelPoint": [
+                733,
+                314
+              ],
+              "positionDir": "北",
+              "windowDir": "北 約16°",
+              "windowPoint": [
+                733,
+                286
+              ],
+              "windowBearing": 16.0,
+              "orientation": "窗向北 約16° · 大廈北面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  449,
+                  287
+                ],
+                [
+                  521,
+                  287
+                ],
+                [
+                  521,
+                  351
+                ],
+                [
+                  449,
+                  351
+                ]
+              ],
+              "labelPoint": [
+                485,
+                319
+              ],
+              "positionDir": "西北",
+              "windowDir": "北 約16°",
+              "windowPoint": [
+                485,
+                291
+              ],
+              "windowBearing": 16.0,
+              "orientation": "窗向北 約16° · 大廈西北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  293,
+                  370
+                ],
+                [
+                  365,
+                  370
+                ],
+                [
+                  365,
+                  434
+                ],
+                [
+                  293,
+                  434
+                ]
+              ],
+              "labelPoint": [
+                329,
+                402
+              ],
+              "positionDir": "西",
+              "windowDir": "西 約286°",
+              "windowPoint": [
+                301,
+                402
+              ],
+              "windowBearing": 286.0,
+              "orientation": "窗向西 約286° · 大廈西面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  366,
+                  561
+                ],
+                [
+                  438,
+                  561
+                ],
+                [
+                  438,
+                  625
+                ],
+                [
+                  366,
+                  625
+                ]
+              ],
+              "labelPoint": [
+                402,
+                593
+              ],
+              "positionDir": "西",
+              "windowDir": "南 約196°",
+              "windowPoint": [
+                402,
+                621
+              ],
+              "windowBearing": 196.0,
+              "orientation": "窗向南 約196° · 大廈西面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  667,
+                  561
+                ],
+                [
+                  739,
+                  561
+                ],
+                [
+                  739,
+                  625
+                ],
+                [
+                  667,
+                  625
+                ]
+              ],
+              "labelPoint": [
+                703,
+                593
+              ],
+              "positionDir": "西南",
+              "windowDir": "南 約196°",
+              "windowPoint": [
+                703,
+                621
+              ],
+              "windowBearing": 196.0,
+              "orientation": "窗向南 約196° · 大廈西南面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  1148,
+                  561
+                ],
+                [
+                  1220,
+                  561
+                ],
+                [
+                  1220,
+                  625
+                ],
+                [
+                  1148,
+                  625
+                ]
+              ],
+              "labelPoint": [
+                1184,
+                593
+              ],
+              "positionDir": "東南",
+              "windowDir": "南 約196°",
+              "windowPoint": [
+                1184,
+                621
+              ],
+              "windowBearing": 196.0,
+              "orientation": "窗向南 約196° · 大廈東南面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  1259,
+                  281
+                ],
+                [
+                  1331,
+                  281
+                ],
+                [
+                  1331,
+                  345
+                ],
+                [
+                  1259,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                1295,
+                313
+              ],
+              "positionDir": "東",
+              "windowDir": "北 約16°",
+              "windowPoint": [
+                1295,
+                285
+              ],
+              "windowBearing": 16.0,
+              "orientation": "窗向北 約16° · 大廈東面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    },
+    "5B": {
+      "image": "floorplans/hemma-sapphire/78.webp",
+      "width": 1395,
+      "height": 987,
+      "compassAngle": 58,
+      "units": {
+        "1": {
+          "points": [
+            [
+              949,
+              643
+            ],
+            [
+              1021,
+              643
+            ],
+            [
+              1021,
+              707
+            ],
+            [
+              949,
+              707
+            ]
+          ],
+          "labelPoint": [
+            985,
+            675
+          ],
+          "positionDir": "東北",
+          "windowDir": "東南 約122°",
+          "windowPoint": [
+            985,
+            703
+          ],
+          "windowBearing": 122.0,
+          "orientation": "窗向東南 約122° · 大廈東北面",
+          "viewNote": ""
+        },
+        "2": {
+          "points": [
+            [
+              1030,
+              626
+            ],
+            [
+              1102,
+              626
+            ],
+            [
+              1102,
+              690
+            ],
+            [
+              1030,
+              690
+            ]
+          ],
+          "labelPoint": [
+            1066,
+            658
+          ],
+          "positionDir": "東北",
+          "windowDir": "東南 約122°",
+          "windowPoint": [
+            1066,
+            686
+          ],
+          "windowBearing": 122.0,
+          "orientation": "窗向東南 約122° · 大廈東北面",
+          "viewNote": ""
+        },
+        "3": {
+          "points": [
+            [
+              1006,
+              281
+            ],
+            [
+              1078,
+              281
+            ],
+            [
+              1078,
+              345
+            ],
+            [
+              1006,
+              345
+            ]
+          ],
+          "labelPoint": [
+            1042,
+            313
+          ],
+          "positionDir": "北",
+          "windowDir": "西北 約302°",
+          "windowPoint": [
+            1042,
+            285
+          ],
+          "windowBearing": 302.0,
+          "orientation": "窗向西北 約302° · 大廈北面",
+          "viewNote": ""
+        },
+        "4": {
+          "points": [
+            [
+              916,
+              281
+            ],
+            [
+              988,
+              281
+            ],
+            [
+              988,
+              345
+            ],
+            [
+              916,
+              345
+            ]
+          ],
+          "labelPoint": [
+            952,
+            313
+          ],
+          "positionDir": "北",
+          "windowDir": "西北 約302°",
+          "windowPoint": [
+            952,
+            285
+          ],
+          "windowBearing": 302.0,
+          "orientation": "窗向西北 約302° · 大廈北面",
+          "viewNote": ""
+        },
+        "5": {
+          "points": [
+            [
+              292,
+              363
+            ],
+            [
+              364,
+              363
+            ],
+            [
+              364,
+              427
+            ],
+            [
+              292,
+              427
+            ]
+          ],
+          "labelPoint": [
+            328,
+            395
+          ],
+          "positionDir": "西南",
+          "windowDir": "西南 約212°",
+          "windowPoint": [
+            300,
+            395
+          ],
+          "windowBearing": 212.0,
+          "orientation": "窗向西南 約212° · 大廈西南面",
+          "viewNote": ""
+        },
+        "6": {
+          "points": [
+            [
+              292,
+              559
+            ],
+            [
+              364,
+              559
+            ],
+            [
+              364,
+              623
+            ],
+            [
+              292,
+              623
+            ]
+          ],
+          "labelPoint": [
+            328,
+            591
+          ],
+          "positionDir": "南",
+          "windowDir": "西南 約212°",
+          "windowPoint": [
+            300,
+            591
+          ],
+          "windowBearing": 212.0,
+          "orientation": "窗向西南 約212° · 大廈南面",
+          "viewNote": ""
+        },
+        "7": {
+          "points": [
+            [
+              474,
+              642
+            ],
+            [
+              546,
+              642
+            ],
+            [
+              546,
+              706
+            ],
+            [
+              474,
+              706
+            ]
+          ],
+          "labelPoint": [
+            510,
+            674
+          ],
+          "positionDir": "南",
+          "windowDir": "東南 約122°",
+          "windowPoint": [
+            510,
+            702
+          ],
+          "windowBearing": 122.0,
+          "orientation": "窗向東南 約122° · 大廈南面",
+          "viewNote": ""
+        }
+      },
+      "floorVariants": [
+        {
+          "minFloor": 1,
+          "maxFloor": 1,
+          "kind": "podium",
+          "label": "1樓",
+          "image": "floorplans/hemma-sapphire/76.webp",
+          "removedUnits": [],
+          "width": 1395,
+          "height": 988,
+          "compassAngle": 58,
+          "units": {
+            "1": {
+              "points": [
+                [
+                  949,
+                  643
+                ],
+                [
+                  1021,
+                  643
+                ],
+                [
+                  1021,
+                  707
+                ],
+                [
+                  949,
+                  707
+                ]
+              ],
+              "labelPoint": [
+                985,
+                675
+              ],
+              "positionDir": "東北",
+              "windowDir": "東南 約122°",
+              "windowPoint": [
+                985,
+                703
+              ],
+              "windowBearing": 122.0,
+              "orientation": "窗向東南 約122° · 大廈東北面",
+              "viewNote": ""
+            },
+            "2": {
+              "points": [
+                [
+                  1030,
+                  626
+                ],
+                [
+                  1102,
+                  626
+                ],
+                [
+                  1102,
+                  690
+                ],
+                [
+                  1030,
+                  690
+                ]
+              ],
+              "labelPoint": [
+                1066,
+                658
+              ],
+              "positionDir": "東北",
+              "windowDir": "東南 約122°",
+              "windowPoint": [
+                1066,
+                686
+              ],
+              "windowBearing": 122.0,
+              "orientation": "窗向東南 約122° · 大廈東北面",
+              "viewNote": ""
+            },
+            "3": {
+              "points": [
+                [
+                  1007,
+                  281
+                ],
+                [
+                  1079,
+                  281
+                ],
+                [
+                  1079,
+                  345
+                ],
+                [
+                  1007,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                1043,
+                313
+              ],
+              "positionDir": "北",
+              "windowDir": "西北 約302°",
+              "windowPoint": [
+                1043,
+                285
+              ],
+              "windowBearing": 302.0,
+              "orientation": "窗向西北 約302° · 大廈北面",
+              "viewNote": ""
+            },
+            "4": {
+              "points": [
+                [
+                  916,
+                  281
+                ],
+                [
+                  988,
+                  281
+                ],
+                [
+                  988,
+                  345
+                ],
+                [
+                  916,
+                  345
+                ]
+              ],
+              "labelPoint": [
+                952,
+                313
+              ],
+              "positionDir": "北",
+              "windowDir": "西北 約302°",
+              "windowPoint": [
+                952,
+                285
+              ],
+              "windowBearing": 302.0,
+              "orientation": "窗向西北 約302° · 大廈北面",
+              "viewNote": ""
+            },
+            "5": {
+              "points": [
+                [
+                  292,
+                  363
+                ],
+                [
+                  364,
+                  363
+                ],
+                [
+                  364,
+                  427
+                ],
+                [
+                  292,
+                  427
+                ]
+              ],
+              "labelPoint": [
+                328,
+                395
+              ],
+              "positionDir": "西南",
+              "windowDir": "西南 約212°",
+              "windowPoint": [
+                300,
+                395
+              ],
+              "windowBearing": 212.0,
+              "orientation": "窗向西南 約212° · 大廈西南面",
+              "viewNote": ""
+            },
+            "6": {
+              "points": [
+                [
+                  292,
+                  559
+                ],
+                [
+                  364,
+                  559
+                ],
+                [
+                  364,
+                  623
+                ],
+                [
+                  292,
+                  623
+                ]
+              ],
+              "labelPoint": [
+                328,
+                591
+              ],
+              "positionDir": "南",
+              "windowDir": "西南 約212°",
+              "windowPoint": [
+                300,
+                591
+              ],
+              "windowBearing": 212.0,
+              "orientation": "窗向西南 約212° · 大廈南面",
+              "viewNote": ""
+            },
+            "7": {
+              "points": [
+                [
+                  474,
+                  642
+                ],
+                [
+                  546,
+                  642
+                ],
+                [
+                  546,
+                  706
+                ],
+                [
+                  474,
+                  706
+                ]
+              ],
+              "labelPoint": [
+                510,
+                674
+              ],
+              "positionDir": "南",
+              "windowDir": "東南 約122°",
+              "windowPoint": [
+                510,
+                702
+              ],
+              "windowBearing": 122.0,
+              "orientation": "窗向東南 約122° · 大廈南面",
+              "viewNote": ""
+            }
+          }
+        }
+      ]
+    }
+  }
+}

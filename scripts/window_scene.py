@@ -6,11 +6,23 @@ from shapely.geometry import shape
 from pathlib import Path
 
 # https://www.landsd.gov.hk/landsd_psi_data/SMO/data/Whole_HK_DTM_5m.zip
-import sys, re
-cache=Path(sys.argv[1] if len(sys.argv)>1 else '.cache')
+import argparse, re
+parser=argparse.ArgumentParser()
+parser.add_argument('cache',nargs='?',default='.cache')
+parser.add_argument('--slugs',nargs='*')
+args=parser.parse_args()
+cache=Path(args.cache)
 centres=json.loads(Path('src/sceneCentres.json').read_text())
 root=Path('public/data/estates')
-estates=json.loads(Path('public/data/estates.json').read_text(encoding='utf8'))['estates']
+estates=[]
+for idx_file in ('estates.json','hkhs-estates.json'):
+    idx_path=Path('public/data')/idx_file
+    if idx_path.exists():
+        estates.extend(json.loads(idx_path.read_text(encoding='utf8'))['estates'])
+if args.slugs:
+    selected=set(args.slugs)
+    centres={k:v for k,v in centres.items() if k in selected}
+    estates=[e for e in estates if e['slug'] in selected]
 tr=Transformer.from_crs(4326,2326,always_xy=True)
 with zipfile.ZipFile(cache/'dtm.zip') as z, z.open('Whole_HK_DTM_5m.asc') as f:
     header={k.decode():float(v) for k,v in (next(f).split() for _ in range(6))}
@@ -20,6 +32,7 @@ with zipfile.ZipFile(cache/'dtm.zip') as z, z.open('Whole_HK_DTM_5m.asc') as f:
         grid[i]=np.fromstring(line,sep=' ',dtype=float).round().clip(0,3000)
 for slug,(lat,lng) in centres.items():
     out=root/slug
+    out.mkdir(parents=True,exist_ok=True)
     # Sample aligned east/north grids, near 5 m, far 25 m. 16-bit metres.
     for size,step in [(1000,5),(9000,25)]:
         axis=np.arange(-size,size+1,step)

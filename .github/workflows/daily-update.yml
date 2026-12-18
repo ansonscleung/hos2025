@@ -45,6 +45,7 @@ jobs:
         run: |
           pip install -r scripts/requirements.txt
           python scripts/fetch_daily_status.py
+          python scripts/fetch_hkhs_status.py
 
       - name: Commit data changes and decide whether to publish
         id: sync
@@ -55,9 +56,9 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore(data): sync HOS sales and transaction registers"
+            git commit -m "chore(data): sync HOS and HKHS sales registers"
             git push origin HEAD:main
-          elif [[ "$SKIP_UNCHANGED" == true ]] && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/estates.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/estates.json; then
+          elif [[ "$SKIP_UNCHANGED" == true ]] && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/estates.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/estates.json && curl -fsSL --max-time 20 "https://ansonscleung.github.io/hos2025/data/hkhs-estates.json?run=$GITHUB_RUN_ID" | cmp -s - public/data/hkhs-estates.json; then
             echo "No changes, Pages is current. Skipping deployment." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
