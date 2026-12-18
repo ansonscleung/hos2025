@@ -18,9 +18,9 @@
       "nameEn": "Hemma Sky",
       "district": "啟德",
       "address": "沐禮街3號",
-      "pageUrl": "https://hemmasky.hkhs.com/tc/",
+      "pageUrl": "https://hemmasky.hkhs.com/",
       "priceListUrl": "https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky_Price%20List%20No.1.pdf",
-      "salesBrochureUrl": "https://hemmasky.hkhs.com/tc/",
+      "salesBrochureUrl": "https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky%20Sales%20Brochure.pdf",
       "blocks": [
         "1A",
         "1B",

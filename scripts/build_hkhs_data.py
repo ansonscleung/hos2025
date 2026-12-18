@@ -460,9 +460,9 @@ def main() -> None:
         name_en="Hemma Sky",
         district="啟德",
         address="沐禮街3號",
-        page_url="https://hemmasky.hkhs.com/tc/",
+        page_url="https://hemmasky.hkhs.com/",
         price_list_url="https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky_Price%20List%20No.1.pdf",
-        sales_brochure_url="https://hemmasky.hkhs.com/tc/",
+        sales_brochure_url="https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky%20Sales%20Brochure.pdf",
         price_lists=[
             {
                 "no": 1,

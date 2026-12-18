@@ -44,6 +44,8 @@ export const maps = {
     '18.7% 18.5%,35.4% 15.5%,39% 20%,46% 22%,40% 29%,36% 44%,38% 56%,42% 51%,41% 39%,45% 29%,63% 22%,72% 24%,83% 35%,88% 39%,84% 51%,78% 57%,71% 57%,66% 67%,56% 59%,50% 61%,44% 79%,42% 85%,36% 83%,30% 75%,33% 58%,30% 43%'),
   'yu-fung': projection('yu-fung',centres['yu-fung'] as L.LatLngTuple,4.05,17,[22.298555,113.951733],742,
     '6% 23%,88% 22%,91% 29%,91% 64%,85% 64%,64% 56%,6% 56%'),
-  'hemma-sky': projection('hemma-sky',centres['hemma-sky'] as L.LatLngTuple,3.0,0,centres['hemma-sky'] as L.LatLngTuple,400,''),
-  'hemma-sapphire': projection('hemma-sapphire',centres['hemma-sapphire'] as L.LatLngTuple,3.0,0,centres['hemma-sapphire'] as L.LatLngTuple,450,''),
+  'hemma-sky': projection('hemma-sky',centres['hemma-sky'] as L.LatLngTuple,3.0,16,[22.327907,114.195366],685.0,
+    '43.5% 10.3%,81.3% 61.5%,63.2% 88.2%,25.4% 37.1%'),
+  'hemma-sapphire': projection('hemma-sapphire',centres['hemma-sapphire'] as L.LatLngTuple,3.0,20,[22.327394,114.232699],626.1,
+    '27.9% 100.0%,25.1% 4.8%,64.3% 2.5%,67.1% 100.0%'),
 };

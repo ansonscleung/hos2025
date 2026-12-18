@@ -411,8 +411,8 @@ export function InteractiveFloorplan({
             {/* Exclude coloured brochure headers and footers exposed by rotation. */}
             {overview && (
               <clipPath id={`layout-crop-${estateSlug}`}>
-                <rect x={0} y={estateSlug === 'wui-hei' || estateSlug === 'ying-fai' ? 0 : 468}
-                  width={activeWidth} height={estateSlug === 'wui-hei' || estateSlug === 'ying-fai' ? 3120 : 2652} />
+                <rect x={0} y={estateSlug === 'wui-hei' || estateSlug === 'ying-fai' || estateSlug.startsWith('hemma-') ? 0 : 468}
+                  width={activeWidth} height={estateSlug === 'wui-hei' || estateSlug === 'ying-fai' ? 3120 : estateSlug.startsWith('hemma-') ? activeHeight : 2652} />
               </clipPath>
             )}
             <pattern

@@ -11,6 +11,8 @@ const pages: Partial<Record<EstateIndexEntry['slug'], number>> = {
   'ying-fai': 23,
   'long-fung': 20,
   'yu-fung': 26,
+  'hemma-sky': 25,
+  'hemma-sapphire': 28,
 };
 
 export interface EstateProps {
