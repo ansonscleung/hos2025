@@ -2,32 +2,32 @@
   "slug": "ying-fai",
   "estate": "影輝苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月18日 14:54",
-  "lastUpdatedIso": "2026-12-18T14:54:00+08:00",
-  "fetchedAtIso": "2026-12-18T15:16:22+08:00",
+  "lastUpdatedText": "2026年12月18日 15:37",
+  "lastUpdatedIso": "2026-12-18T15:37:00+08:00",
+  "fetchedAtIso": "2026-12-18T16:16:28+08:00",
   "totalUnits": 1408,
-  "totalSelected": 12,
-  "totalAvailable": 0,
-  "totalSold": 1396,
+  "totalSelected": 1,
+  "totalAvailable": 1,
+  "totalSold": 1406,
   "quotas": {
-    "一人申請者": 2
+    "一人申請者": 0
   },
   "blocks": {
     "A": {
-      "selected": 5,
+      "selected": 0,
       "available": 0,
-      "sold": 716,
+      "sold": 721,
       "total": 721,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-a-text.pdf",
-      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
+      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
     },
     "B": {
-      "selected": 7,
-      "available": 0,
-      "sold": 680,
+      "selected": 1,
+      "available": 1,
+      "sold": 685,
       "total": 687,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-b-text.pdf",
-      "lastUpdatedIso": "2026-12-18T14:54:00+08:00"
+      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
     }
   },
   "units": {
@@ -344,7 +344,7 @@
     "A-25-14": "sold",
     "A-25-16": "sold",
     "A-25-17": "sold",
-    "A-25-18": "selected",
+    "A-25-18": "sold",
     "A-25-19": "sold",
     "A-25-2": "sold",
     "A-25-20": "sold",
@@ -440,7 +440,7 @@
     "A-3-15": "sold",
     "A-3-16": "sold",
     "A-3-17": "sold",
-    "A-3-18": "selected",
+    "A-3-18": "sold",
     "A-3-20": "sold",
     "A-3-21": "sold",
     "A-3-22": "sold",
@@ -641,7 +641,7 @@
     "A-4-12": "sold",
     "A-4-13": "sold",
     "A-4-14": "sold",
-    "A-4-15": "selected",
+    "A-4-15": "sold",
     "A-4-17": "sold",
     "A-4-19": "sold",
     "A-4-2": "sold",
@@ -658,7 +658,7 @@
     "A-5-11": "sold",
     "A-5-13": "sold",
     "A-5-16": "sold",
-    "A-5-17": "selected",
+    "A-5-17": "sold",
     "A-5-18": "sold",
     "A-5-19": "sold",
     "A-5-2": "sold",
@@ -739,7 +739,7 @@
     "A-9-15": "sold",
     "A-9-16": "sold",
     "A-9-17": "sold",
-    "A-9-18": "selected",
+    "A-9-18": "sold",
     "A-9-19": "sold",
     "A-9-2": "sold",
     "A-9-20": "sold",
@@ -780,7 +780,7 @@
     "B-11-14": "sold",
     "B-11-15": "sold",
     "B-11-16": "sold",
-    "B-11-17": "selected",
+    "B-11-17": "sold",
     "B-11-18": "sold",
     "B-11-19": "sold",
     "B-11-2": "sold",
@@ -1345,7 +1345,7 @@
     "B-4-4": "sold",
     "B-4-5": "sold",
     "B-4-6": "sold",
-    "B-4-8": "selected",
+    "B-4-8": "sold",
     "B-4-9": "sold",
     "B-5-1": "sold",
     "B-5-11": "sold",
@@ -1355,12 +1355,12 @@
     "B-5-15": "sold",
     "B-5-16": "sold",
     "B-5-18": "sold",
-    "B-5-19": "selected",
+    "B-5-19": "available",
     "B-5-2": "sold",
     "B-5-22": "sold",
     "B-5-3": "sold",
     "B-5-4": "sold",
-    "B-5-7": "selected",
+    "B-5-7": "sold",
     "B-5-8": "sold",
     "B-5-9": "sold",
     "B-6-1": "sold",
@@ -1388,7 +1388,7 @@
     "B-7-17": "sold",
     "B-7-18": "sold",
     "B-7-19": "sold",
-    "B-7-2": "selected",
+    "B-7-2": "sold",
     "B-7-20": "sold",
     "B-7-21": "sold",
     "B-7-22": "sold",
@@ -1428,7 +1428,7 @@
     "B-9-17": "sold",
     "B-9-18": "sold",
     "B-9-19": "sold",
-    "B-9-2": "selected",
+    "B-9-2": "sold",
     "B-9-20": "sold",
     "B-9-21": "sold",
     "B-9-22": "sold",
@@ -2539,6 +2539,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-18T14:54:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "A-26-18": [
@@ -2693,6 +2697,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-18T14:54:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "B-11-2": [
@@ -3007,6 +3015,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-18T14:54:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "B-6-19": [
@@ -3049,6 +3061,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-18T14:54:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "B-9-20": [
@@ -3111,6 +3127,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T10:29:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "A-4-15": [
@@ -3125,6 +3145,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-18T14:54:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "A-4-17": [
@@ -3141,6 +3165,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T10:29:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "A-5-18": [
@@ -3227,6 +3255,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T10:29:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "B-3-17": [
@@ -3309,12 +3341,20 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T10:29:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "B-5-19": [
       {
         "status": "selected",
         "asOf": "2026-12-17T10:29:00+08:00"
+      },
+      {
+        "status": "available",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "B-5-2": [
@@ -3339,6 +3379,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-18T14:54:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T15:37:00+08:00"
       }
     ],
     "B-9-17": [
