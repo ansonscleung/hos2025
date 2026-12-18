@@ -2,9 +2,9 @@
   "slug": "long-fung",
   "estate": "朗風苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月18日 15:37",
-  "lastUpdatedIso": "2026-12-18T15:37:00+08:00",
-  "fetchedAtIso": "2026-12-18T16:16:40+08:00",
+  "lastUpdatedText": "2026年12月18日 17:05",
+  "lastUpdatedIso": "2026-12-18T17:05:00+08:00",
+  "fetchedAtIso": "2026-12-18T18:31:37+08:00",
   "totalUnits": 1730,
   "totalSelected": 0,
   "totalAvailable": 0,
@@ -19,7 +19,7 @@
       "sold": 417,
       "total": 417,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-a-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     "B": {
       "selected": 0,
@@ -27,7 +27,7 @@
       "sold": 503,
       "total": 503,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-b-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     "C": {
       "selected": 0,
@@ -35,7 +35,7 @@
       "sold": 343,
       "total": 343,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-c-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     "D": {
       "selected": 0,
@@ -43,7 +43,7 @@
       "sold": 467,
       "total": 467,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-long-fung-d-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     }
   },
   "units": {

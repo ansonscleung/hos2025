@@ -1,14 +1,14 @@
 {
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月18日 15:37",
-  "lastUpdatedIso": "2026-12-18T15:37:00+08:00",
+  "lastUpdatedText": "2026年12月18日 17:05",
+  "lastUpdatedIso": "2026-12-18T17:05:00+08:00",
   "totalUnits": 6926,
-  "totalAvailable": 1,
-  "totalSold": 6921,
-  "totalSelected": 4,
+  "totalAvailable": 0,
+  "totalSold": 6926,
+  "totalSelected": 0,
   "estates": [
     {
-      "revision": "1f97f3885c88ef29ee4a",
+      "revision": "f81a6e4f07cedba482f4",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "kai-yeung",
@@ -27,11 +27,11 @@
       "totalAvailable": 0,
       "totalSold": 1090,
       "totalSelected": 0,
-      "lastUpdatedText": "2026年12月18日 15:37",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedText": "2026年12月18日 17:05",
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     {
-      "revision": "4675a46f7a14eb3dbd61",
+      "revision": "aa2876fdf704c7738fd4",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "wui-hei",
@@ -50,11 +50,11 @@
       "totalAvailable": 0,
       "totalSold": 820,
       "totalSelected": 0,
-      "lastUpdatedText": "2026年12月18日 15:37",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedText": "2026年12月18日 17:05",
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     {
-      "revision": "83cfbf9b18ba9b9448e9",
+      "revision": "4a7d92cb08ac8d1b14ca",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "ying-fai",
@@ -70,14 +70,14 @@
         "B"
       ],
       "totalUnits": 1408,
-      "totalAvailable": 1,
-      "totalSold": 1406,
-      "totalSelected": 1,
-      "lastUpdatedText": "2026年12月18日 15:37",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "totalAvailable": 0,
+      "totalSold": 1408,
+      "totalSelected": 0,
+      "lastUpdatedText": "2026年12月18日 17:05",
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     {
-      "revision": "cdbfa026719c692c27d1",
+      "revision": "2c8d442cb9a836ac1923",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "long-fung",
@@ -98,11 +98,11 @@
       "totalAvailable": 0,
       "totalSold": 1730,
       "totalSelected": 0,
-      "lastUpdatedText": "2026年12月18日 15:37",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedText": "2026年12月18日 17:05",
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     {
-      "revision": "9361e2f1b86bddcb0b53",
+      "revision": "41ccc170d8eba697b7f8",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "yu-fung",
@@ -121,10 +121,10 @@
       ],
       "totalUnits": 1878,
       "totalAvailable": 0,
-      "totalSold": 1875,
-      "totalSelected": 3,
-      "lastUpdatedText": "2026年12月18日 15:37",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "totalSold": 1878,
+      "totalSelected": 0,
+      "lastUpdatedText": "2026年12月18日 17:05",
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     }
   ]
 }
