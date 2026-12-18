@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { AreaCategory, EstateSlug, MergedUnit, StatusFilter } from './types';
 import { unitType } from './unitType';
 
-export type View = 'plan' | 'search' | 'saved';
+export type View = 'home' | 'plan' | 'search' | 'saved';
 export const keyOf = (u: MergedUnit) => u.slug + '/' + u.id;
 export const address = (u: MergedUnit) => formatAddress(u);
 export const defaults = {

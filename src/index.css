@@ -85,6 +85,16 @@
   accent-color: var(--accent);
 }
 
+/* Neutral directory/search theme when no estate is active */
+:root[data-estate="home"] {
+  --accent-light: #2563eb;
+  --accent-dark: #60a5fa;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #0b1c3c;
+  --accent-soft-light: rgba(37, 99, 235, 0.1);
+  --accent-soft-dark: rgba(96, 165, 250, 0.16);
+}
+
 /* Official HKHA HOS 2025 per-estate theme tokens */
 :root[data-estate="kai-yeung"] {
   --accent-light: #8f6b1e;

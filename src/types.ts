@@ -1,4 +1,5 @@
 export type BlockId = string;
+export type SchemeCategory = 'hos' | 'hkhs' | 'gsh' | 'private';
 export type SchemeId = 'hos2025' | 'hkhs2026';
 export type EstateSlug =
   | 'kai-yeung'
@@ -52,6 +53,7 @@ export interface EstatesIndexData {
   scheme: string;
   schemeEn?: string;
   schemeId?: SchemeId;
+  category?: SchemeCategory;
   lastUpdatedText: string;
   lastUpdatedIso: string;
   totalUnits: number;

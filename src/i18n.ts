@@ -15,10 +15,11 @@ function readLanguage() {
 export const language = readLanguage();
 export const english = language === 'en';
 document.documentElement.lang = language;
-if (english) document.title = 'HOS 2025 · HKHS 2026';
+if (english) document.title = 'HK New Homes · Interactive Floor Plans & Price Lists';
 
-export function switchLanguage() {
-  const next = english ? 'zh-HK' : 'en';
+export function switchLanguage(target?: 'zh-HK' | 'en') {
+  const next = target ?? (english ? 'zh-HK' : 'en');
+  if (target && target === language) return;
   const url = new URL(location.href);
   try {
     localStorage.setItem('hos-language', next);

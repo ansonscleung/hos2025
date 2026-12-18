@@ -1,4 +1,5 @@
 import { t, english } from '../i18n';
+import { SCHEMES } from '../schemes';
 import { applyWindowNormals } from '../windowNormals';
 import { useEffect, useMemo, useState } from 'react';
 import type {
@@ -8,6 +9,7 @@ import type {
   EstateSlug,
   FloorplanCoordsData,
   MergedUnit,
+  SchemeCategory,
   SchemeId,
   StatusData,
   Register,
@@ -57,8 +59,9 @@ const ENGLISH_LOCATIONS: Record<string, [string, string]> = {
   'hemma-sapphire': ['Anderson Road, Kwun Tong', '21 On Hei Street'],
 };
 
-function localizeIndex(json: EstatesIndexData, schemeId: SchemeId): EstatesIndexData {
+function localizeIndex(json: EstatesIndexData, schemeId: SchemeId, category: SchemeCategory): EstatesIndexData {
   json.schemeId = schemeId;
+  json.category = category;
   for (const court of json.estates) {
     court.schemeId = court.schemeId ?? schemeId;
     if (english) {
@@ -76,9 +79,9 @@ function localizeIndex(json: EstatesIndexData, schemeId: SchemeId): EstatesIndex
   return json;
 }
 
-export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
+export function useEstateData(activeSlug: EstateSlug | null): UseEstateDataResult {
   const [indexLoading, setIndexLoading] = useState(true);
-  const [estateLoading, setEstateLoading] = useState(true);
+  const [estateLoading, setEstateLoading] = useState(Boolean(activeSlug));
   const [error, setError] = useState<string | null>(null);
   const [schemes, setSchemes] = useState<Partial<Record<SchemeId, EstatesIndexData>>>({});
   const [bundle, setBundle] = useState<EstateBundle | null>(null);
@@ -92,23 +95,26 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     async function loadIndex() {
       try {
         const base = import.meta.env.BASE_URL;
-        const [hosRes, hkhsRes] = await Promise.all([
-          fetch(base + 'data/estates.json', { cache: 'no-store' }),
-          fetch(base + 'data/hkhs-estates.json', { cache: 'no-store' }).catch(() => null),
-        ]);
-        if (!hosRes.ok) throw new Error(t('overviewLoadFailed'));
-        const hosJson: EstatesIndexData = localizeIndex(await hosRes.json(), 'hos2025');
-        if (!hosJson.estates?.length) throw new Error(t('overviewIncomplete'));
-        let hkhsJson: EstatesIndexData | undefined;
-        if (hkhsRes?.ok) {
-          const parsed = (await hkhsRes.json().catch(() => null)) as EstatesIndexData | null;
-          if (parsed?.estates?.length) hkhsJson = localizeIndex(parsed, 'hkhs2026');
+        const responses = await Promise.all(
+          SCHEMES.map(async (cfg) => {
+            const res = await fetch(base + cfg.dataPath, { cache: 'no-store' }).catch(() => null);
+            return { cfg, res };
+          }),
+        );
+        const nextSchemes: Partial<Record<SchemeId, EstatesIndexData>> = {};
+        for (const { cfg, res } of responses) {
+          if (!res?.ok) {
+            if (cfg.required) throw new Error(t('overviewLoadFailed'));
+            continue;
+          }
+          const parsed = (await res.json().catch(() => null)) as EstatesIndexData | null;
+          if (!parsed?.estates?.length) {
+            if (cfg.required) throw new Error(t('overviewIncomplete'));
+            continue;
+          }
+          nextSchemes[cfg.id] = localizeIndex(parsed, cfg.id, cfg.category);
         }
         if (cancelled) return;
-        const nextSchemes: Partial<Record<SchemeId, EstatesIndexData>> = {
-          hos2025: hosJson,
-          ...(hkhsJson ? { hkhs2026: hkhsJson } : {}),
-        };
         setSchemes(old => (JSON.stringify(old) === JSON.stringify(nextSchemes) ? old : nextSchemes));
         setCheckedAt(new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Hong_Kong'}));
         setPoll(n => n+1);
@@ -129,7 +135,7 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
   }, []);
 
   const estatesIndex = useMemo<EstatesIndexData | null>(() => {
-    const list = [schemes.hos2025, schemes.hkhs2026].filter((s): s is EstatesIndexData => Boolean(s));
+    const list = SCHEMES.map((s) => schemes[s.id]).filter((s): s is EstatesIndexData => Boolean(s));
     if (!list.length) return null;
     const all = list.flatMap(s => s.estates);
     const latest = list.reduce((a, b) => (b.lastUpdatedIso > a.lastUpdatedIso ? b : a));
@@ -145,12 +151,15 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     };
   }, [schemes]);
 
-  const activeEstateMeta = estatesIndex?.estates.find(e => e.slug === activeSlug) ?? null;
-  const activeScheme: SchemeId = activeEstateMeta?.schemeId ?? (activeSlug.startsWith('hemma-') ? 'hkhs2026' : 'hos2025');
+  const activeEstateMeta = activeSlug ? estatesIndex?.estates.find(e => e.slug === activeSlug) ?? null : null;
+  const activeScheme: SchemeId = activeEstateMeta?.schemeId ?? (activeSlug?.startsWith('hemma-') ? 'hkhs2026' : 'hos2025');
   const activeSchemeIndex = schemes[activeScheme] ?? schemes.hos2025 ?? null;
-  const hasCurrent = bundle?.unitsData.slug === activeSlug;
+  const hasCurrent = Boolean(activeSlug && bundle?.unitsData.slug === activeSlug);
   useEffect(() => {
-    if (!activeEstateMeta) return;
+    if (!activeEstateMeta) {
+      setEstateLoading(false);
+      return;
+    }
     let cancelled = false;
     if (!hasCurrent) setEstateLoading(true);
     loadBundle(activeEstateMeta).then(loaded => {
@@ -166,7 +175,7 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     return () => { cancelled = true; };
   }, [activeEstateMeta, hasCurrent, poll]);
 
-  const current = bundle?.unitsData.slug === activeSlug ? bundle : null;
+  const current = activeSlug && bundle?.unitsData.slug === activeSlug ? bundle : null;
   const { mergedUnits, unitsByKey, stackSummaryByBlock } = useMemo(
     () => mergeBundle(current, activeEstateMeta),
     [current, activeEstateMeta],
