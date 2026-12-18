@@ -16,8 +16,8 @@ export const english = language === 'en';
 document.documentElement.lang = language;
 if (english) document.title = 'HOS 2025';
 
-export function switchLanguage() {
-  const next = english ? 'zh-HK' : 'en';
+export function switchLanguage(next: typeof language) {
+  if (next === language) return;
   const url = new URL(location.href);
   try {
     localStorage.setItem('hos-language', next);

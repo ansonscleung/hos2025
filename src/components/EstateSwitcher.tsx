@@ -1,5 +1,5 @@
 import { Availability } from './Availability';
-import { t, english, switchLanguage, statusCount } from '../i18n';
+import { t, english, language, switchLanguage, statusCount } from '../i18n';
 import { Building2 } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
 import { ESTATE_COLORS } from '../estateColors';
@@ -44,10 +44,16 @@ export function EstateSwitcher({
             {t('courtOverview')}
           </span>
         </div>
-        <button type="button" onClick={switchLanguage} lang={english ? 'zh-HK' : 'en'}
-          className="rounded-lg border border-[var(--border-subtle)] px-3 py-1 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)] focus-visible:ring-2">
-          {english ? '繁體中文' : 'English'}
-        </button>
+        <div role="group" aria-label={english ? 'Language' : '語言'}
+          className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5">
+          {(['zh-HK', 'en'] as const).map(locale => (
+            <button type="button" key={locale} lang={locale} aria-pressed={language === locale}
+              onClick={() => switchLanguage(locale)}
+              className="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold leading-4 hover:bg-[var(--accent-soft)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--accent-text)] focus-visible:ring-2">
+              {locale === 'en' ? 'English' : '繁體中文'}
+            </button>
+          ))}
+        </div>
         <span className="text-xs font-semibold">
           <Availability overall count={estatesIndex.totalAvailable} total={estatesIndex.totalUnits}/>
         </span>
