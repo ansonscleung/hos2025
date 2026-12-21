@@ -1,7 +1,7 @@
 import { t, english, formatAddress, flatCode, compactPrice, statusCount } from '../i18n';
 import { HeatLegend, heatStyle } from './HeatLegend';
 import { keyOf } from '../selection';
-import { Eye, EyeOff, ExternalLink, Compass, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
+import { Eye, EyeOff, ExternalLink, Compass, Maximize2, Minimize2, Ruler, ZoomIn, ZoomOut } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type {
@@ -49,6 +49,7 @@ type InteractiveFloorplanProps = ({
   selectedUnitStack: number | null;
 
   onToggleUnitStack: (unitNum: number) => void;
+  onOpenStudio?: () => void;
 }
 
 function centroid(points: [number, number][]): [number, number] {
@@ -78,6 +79,7 @@ export function InteractiveFloorplan({
   selectedUnitStack,
   onSelectUnit,
   onToggleUnitStack,
+  onOpenStudio,
 }: InteractiveFloorplanProps) {
   const [hoveredUnitNum, setHoveredUnitNum] = useState<number | null>(null);
   const [zoomIndex, setZoomIndex] = useState(0);
@@ -242,6 +244,16 @@ export function InteractiveFloorplan({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          {mode === 'floor' && onOpenStudio && (
+            <button
+              type="button"
+              onClick={onOpenStudio}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]"
+            >
+              <Ruler size={14} aria-hidden="true" />
+              <span>{t('openFurnitureStudio')}</span>
+            </button>
+          )}
           {mode !== 'floor' && activeImage && (
             <button type="button" aria-pressed={showHeat} onClick={() => setOverlay(v => !v)}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]">

@@ -124,6 +124,38 @@ for (const lang of ['zh-HK', 'en']) {
     const html = renderToStaticMarkup(createElement(Shortlist, {
       units: [unit], saved: [{ key: 'kai-yeung/A2506', category: '後備', note: '私人' }],
     }));
+
+    // West-sun filter & new Phase 1/2 components SSR smoke test
+    const sunNoneUnit = { ...unit, sunlight: { summerAm: 120, summerPm: 0, equinoxPm: 0, winterAm: 90, winterPm: 0, grade: 0 } };
+    const sunStrongUnit = { ...unit, sunlight: { summerAm: 0, summerPm: 240, equinoxPm: 180, winterAm: 0, winterPm: 150, grade: 3 } };
+    assert(makeFilter({ ...defaults, westSun: 'none' })(sunNoneUnit));
+    assert(!makeFilter({ ...defaults, westSun: 'none' })(sunStrongUnit));
+    assert(makeFilter({ ...defaults, westSun: 'mildOrLess' })(sunNoneUnit));
+    assert(!makeFilter({ ...defaults, westSun: 'mildOrLess' })(sunStrongUnit));
+
+    const { DEFAULT_BUDGET } = await server.ssrLoadModule('/src/finance.ts');
+    const { default: BudgetPlanner } = await server.ssrLoadModule('/src/components/BudgetPlanner.tsx');
+    const budgetText = renderText(BudgetPlanner, {
+      budget: DEFAULT_BUDGET,
+      onChangeBudget: () => {},
+      estatesIndex: { estates: [schemeMap.hos2025.estates[0], hkhsMeta] },
+      units: [sunNoneUnit],
+      loadingCatalogue: false,
+      onApplyToSearch: () => {},
+    });
+    assert(budgetText.includes(lang === 'en' ? 'Max affordable price' : '最高可負擔樓價'), budgetText);
+
+    const { NeighbourhoodPanel } = await server.ssrLoadModule('/src/components/NeighbourhoodPanel.tsx');
+    const nbrText = renderText(NeighbourhoodPanel, {
+      slug: 'kai-yeung',
+      pois: {
+        slug: 'kai-yeung',
+        schoolNet: { primaryCode: '34', districtZh: '九龍城區', districtEn: 'Kowloon City' },
+        nearestNoiseRoute: { name: '太子道東', distanceM: 271 },
+        items: [{ id: 't0', name: '港鐵宋皇臺站', category: 'transit', lat: 22.3256, lng: 114.1906, distanceM: 310, walkMin: 5 }],
+      },
+    });
+    assert(nbrText.includes(lang === 'en' ? 'Net 34' : '34校網'), nbrText);
     assert.equal(document.documentElement.lang, lang);
     assert(html.includes(lang === 'en' ? 'Backup' : '後備'));
     assert(html.includes('value="後備" selected'));

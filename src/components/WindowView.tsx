@@ -2,8 +2,12 @@ import { t, english, formatAddress, flatName } from '../i18n';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {maps} from '../mapProjection';
 import {useEstatePlan,type EstateProps} from './EstatePlan';
-import type {UnitPriceRecord} from '../types';
+import type {MergedUnit,UnitPriceRecord,WestSunGrade} from '../types';
 import {clock,court,daylight,exposure,level,loadWorld,sun,xy,sections,type World} from '../windowScene';
+
+const WEST_SUN_KEYS:Record<WestSunGrade,'westSunGrade0'|'westSunGrade1'|'westSunGrade2'|'westSunGrade3'>={
+  0:'westSunGrade0',1:'westSunGrade1',2:'westSunGrade2',3:'westSunGrade3',
+};
 import {getLandmarks,groups,type Landmark} from '../windowLandmarks';
 import {createScene,projectLandmark} from '../windowRenderer';
 
@@ -53,6 +57,8 @@ export default function WindowView(props:Props){
   const flats=plan.targets.filter(t=>t.block===block && floor>=section.first && floor<=lastFloor(t.unit));
   const listed=new Set(units.filter(u=>u.block===block&&u.floor===floor).map(u=>u.unit));
   const unit=props.selected??flats.find(t=>listed.has(t.unit))?.unit??flats[0]?.unit;
+  const activeUnitRecord=units.find(u=>u.block===block&&u.floor===floor&&u.unit===unit) as MergedUnit|undefined;
+  const unitSunlight=activeUnitRecord?.sunlight;
   const index=plan.targets.findIndex(t=>t.block===block&&t.unit===unit);
   const coord=plan.config.units[index];
   const valid=flats.some(t=>t.unit===unit)&&!!coord?.windowPoint&&coord.windowBearing!==undefined;
@@ -199,6 +205,7 @@ export default function WindowView(props:Props){
         </label>
         <p>{t('solarAzimuth')} {solar.az.toFixed(1)}{t('solarElevation')} {solar.alt.toFixed(1)}° · <strong>{check?.(solar)}</strong></p>
         <p>{t('afternoonSunlight')}　{!check?t('calculating'):spans.map(([a,b])=>clock(a)+'–'+clock(b)).join(english ? ', ' : '、')||t('noDirectSunlight')}</p>
+        {unitSunlight&&<p className="text-xs">{t('seasonalSunlightTitle')}: <strong>{t(WEST_SUN_KEYS[unitSunlight.grade])}</strong> · {t('summerSolsticeLabel')} {t('afternoonWestSunLabel')} {(unitSunlight.summerPm/60).toFixed(1)}{t('hoursUnit')} · {t('equinoxLabel')} {(unitSunlight.equinoxPm/60).toFixed(1)}{t('hoursUnit')} · {t('winterSolsticeLabel')} {(unitSunlight.winterPm/60).toFixed(1)}{t('hoursUnit')}</p>}
         <p className="text-xs">{t('sunlightDisclaimer')}</p>
       </div>
       <p>{t('floorLevel')} {level(section,floor).toFixed(3)} {t('eyeLevel')} {eye.toFixed(3)} mPD</p>

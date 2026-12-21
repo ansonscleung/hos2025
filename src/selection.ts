@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { AreaCategory, EstateSlug, MergedUnit, StatusFilter } from './types';
 import { unitType } from './unitType';
 
-export type View = 'home' | 'plan' | 'search' | 'saved';
+export type View = 'home' | 'plan' | 'search' | 'budget' | 'saved';
 export const keyOf = (u: MergedUnit) => u.slug + '/' + u.id;
 export const address = (u: MergedUnit) => formatAddress(u);
 export const defaults = {
@@ -11,6 +11,7 @@ export const defaults = {
   minPrice: '', maxPrice: '', minArea: '', maxArea: '', minFloor: '', maxFloor: '',
   salePeriod: '' as '' | 'today' | 'week' | 'custom', saleFrom: '', saleTo: '',
   maxPsf: '', exclude: '', query: '', estates: [] as EstateSlug[], priceList: '',
+  westSun: '' as '' | 'none' | 'mildOrLess',
 };
 export type Filters = typeof defaults;
 export type Saved = { key: string; note: string; category: '首選' | '後備' | '排除' };
@@ -81,6 +82,8 @@ export function makeFilter(f: Filters, today = hkDate()) {
     (!f.maxPrice || u.price <= Math.round(+f.maxPrice * 10000)) &&
     (!f.minArea || u.areaSqft >= +f.minArea) && (!f.maxArea || u.areaSqft <= +f.maxArea) &&
     (!f.minFloor || u.floor >= +f.minFloor) && (!f.maxFloor || u.floor <= +f.maxFloor) &&
-    (!f.maxPsf || u.pricePerSqft <= +f.maxPsf) && matches(u, q) &&
+    (!f.maxPsf || u.pricePerSqft <= +f.maxPsf) &&
+    (!f.westSun || (f.westSun === 'none' ? u.sunlight?.grade === 0 : (u.sunlight !== undefined && u.sunlight.grade <= 1))) &&
+    matches(u, q) &&
     !excluded.some(x => matches(u, /^([1-5]?[A-D]座?)?\d{1,2}$/.test(x) ? x + '室' : x));
 }

@@ -1,6 +1,7 @@
-import { t, heatMapLabel, statusCount, blockName, formatAddress } from '../i18n';
+import { t, heatMapLabel, statusCount, blockName, formatAddress, compactPrice } from '../i18n';
+import type { BudgetSettings } from '../finance';
 import type { Filters } from '../selection';
-import { ChevronLeft, ChevronRight, ChevronDown, SlidersHorizontal, FileImage, Layers, Map, Search, X } from 'lucide-react';
+import { Calculator, ChevronLeft, ChevronRight, ChevronDown, SlidersHorizontal, FileImage, Layers, Map, Search, X } from 'lucide-react';
 import { useState, type KeyboardEvent } from 'react';
 import type {
   AreaCategory,
@@ -40,6 +41,10 @@ interface FilterBarProps {
   onClearUnitStack: () => void;
 
   onChangeSearchQuery: (val: string) => void;
+  budget?: BudgetSettings;
+  maxAffordablePrice?: number;
+  onApplyBudgetCap?: () => void;
+  onOpenBudget?: () => void;
 }
 
 export function FilterBar({
@@ -58,16 +63,24 @@ export function FilterBar({
   onClearUnitStack,
 
   onChangeSearchQuery,
+  budget,
+  maxAffordablePrice,
+  onApplyBudgetCap,
+  onOpenBudget,
 }: FilterBarProps) {
   const { status: statusFilter, category: areaCategory, query: searchQuery, maxPrice: maxPriceWan } = filters;
   const blocks = ['estate', ...estateBlocks];
   const [expanded, setExpanded] = useState(false);
   const extraCount = [filters.minPrice, filters.minArea, filters.maxArea, filters.minFloor,
-    filters.maxFloor, filters.maxPsf, filters.exclude, filters.priceList].filter(Boolean).length;
+    filters.maxFloor, filters.maxPsf, filters.exclude, filters.priceList, filters.westSun].filter(Boolean).length;
+  const maxWanCap = maxAffordablePrice ? Math.floor(maxAffordablePrice / 10000) : 0;
+  const budgetCapApplied = Boolean(maxWanCap > 0 && maxPriceWan === String(maxWanCap));
   const summary = [
     statusFilter === 'available' ? t('availableOnly') : statusFilter === 'selected' ? t('selectedOnly') : statusFilter === 'sold' ? t('soldOnly') : t('allFlats'),
     {all:'', studio:t('studio'), oneBed:t('oneBedroom'), twoBed:t('twoBedrooms'), threeBed:t('threeBedrooms')}[areaCategory],
     maxPriceWan && '≤ ' + maxPriceWan + t('tenThousandDollars'), searchQuery, floorOnly && t('thisFloor'),
+    filters.westSun === 'none' && t('westSunNoneOnly'),
+    filters.westSun === 'mildOrLess' && t('westSunMildOrLess'),
     filters.salePeriod && {today:t('soldToday'), week:t('soldLastWeek'), custom:t('customTransactionDates')}[filters.salePeriod],
     extraCount > 0 && t('extraCountPrefix') + extraCount + t('extraCountSuffix'),
   ].filter(Boolean).join(' · ');
@@ -270,6 +283,31 @@ export function FilterBar({
           <span className="text-xs text-[var(--text-muted)]">{t('tenThousandDollars')}</span>
         </div>
 
+        {maxWanCap > 0 && onApplyBudgetCap && (
+          <div className="inline-flex items-center gap-1">
+            <button
+              type="button"
+              aria-pressed={budgetCapApplied}
+              onClick={onApplyBudgetCap}
+              className="pick-btn text-xs"
+            >
+              <Calculator size={13} aria-hidden="true" />
+              <span>
+                {budgetCapApplied ? t('budgetCapActive') : t('applyBudgetCapShort')} (≤{compactPrice(maxAffordablePrice!)})
+              </span>
+            </button>
+            {onOpenBudget && budget?.enabled !== undefined && (
+              <button
+                type="button"
+                onClick={onOpenBudget}
+                className="cursor-pointer px-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+              >
+                {t('editBudget')}
+              </button>
+            )}
+          </div>
+        )}
+
         <div className="relative min-w-[160px] flex-1 sm:max-w-xs">
           <Search
             className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-[var(--text-muted)]"
@@ -336,6 +374,17 @@ export function FilterBar({
             </select>
           </label>
         )}
+        <label className="flex items-center gap-1">{t('westSunFilterLabel')}
+          <select
+            className="pick-input"
+            value={filters.westSun ?? ''}
+            onChange={(e) => patch({ westSun: e.target.value as Filters['westSun'] })}
+          >
+            <option value="">{t('westSunAll')}</option>
+            <option value="none">{t('westSunNoneOnly')}</option>
+            <option value="mildOrLess">{t('westSunMildOrLess')}</option>
+          </select>
+        </label>
         <label className="flex items-center gap-1">{t('exclude')}
           <input className="pick-input w-40" placeholder={flatStyle === 'letter' ? t('hkhsExclusionExample') : t('exclusionExample')} value={filters.exclude}
             onChange={e=>patch({exclude:e.target.value})}/>

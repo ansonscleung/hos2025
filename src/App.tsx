@@ -82,7 +82,7 @@ function getInitialUrlParams(): {
   let estate: EstateSlug | null = null;
   let searchScheme: SchemeId | 'all' = 'all';
 
-  if (viewRaw === 'search' || viewRaw === 'saved') {
+  if (viewRaw === 'search' || viewRaw === 'saved' || viewRaw === 'budget') {
     view = viewRaw;
     if (viewRaw === 'search' && hasScheme && schemeRaw) searchScheme = schemeRaw;
   } else if (hasEstate || hasScheme || hasWindow) {
@@ -113,12 +113,15 @@ function getInitialUrlParams(): {
 
 const zhCollator = new Intl.Collator('zh-HK', { numeric: true, sensitivity: 'base' });
 
+import { DEFAULT_BUDGET, solveMaxAffordablePrice, type BudgetSettings } from './finance';
 import { defaults, hkDate, keyOf, makeFilter, queryBlock, useLocal, type Filters, type Saved, type View } from './selection';
 import { Shortlist } from './components/Shortlist';
 import { EstatePlan } from './components/EstatePlan';
 
 const LocationMap = lazy(() => import('./components/LocationMap'));
 const WindowView = lazy(() => import('./components/WindowView'));
+const BudgetPlanner = lazy(() => import('./components/BudgetPlanner'));
+const FloorplanStudio = lazy(() => import('./components/FloorplanStudio'));
 
 export function App() {
   const initialParams = useMemo(() => getInitialUrlParams(), []);
@@ -154,8 +157,10 @@ export function App() {
     initialParams.deepLink,
   );
 
-  const catalogue = useCatalogue(estatesIndex, view === 'search' || view === 'saved', checkedAt);
+  const catalogue = useCatalogue(estatesIndex, view === 'search' || view === 'saved' || view === 'budget', checkedAt);
   const [filters, setFilters, filtersFailed] = useLocal('hos2025.filters.v1', defaults);
+  const [budget, setBudget] = useLocal<BudgetSettings>('hos2025.budget.v1', DEFAULT_BUDGET);
+  const affordability = useMemo(() => solveMaxAffordablePrice(budget), [budget]);
   const [saved, setSaved, savedFailed] = useLocal<Saved[]>('hos2025.saved.v1', []);
   const [removed, setRemoved] = useState<{ item: Saved; index: number } | null>(null);
   const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
@@ -167,6 +172,7 @@ export function App() {
   const [focusMap, setFocusMap] = useState(false);
   const [windowView, setWindowView] = useState(initialWindow !== null);
   const [floorOnly, setFloorOnly] = useState(false);
+  const [studioTarget, setStudioTarget] = useState<{ block: BlockId; floor: number; unit: number | null } | null>(null);
   const patch = (change: Partial<Filters>) => setFilters(prev => ({ ...prev, ...change }));
   function toggleSaved(u: MergedUnit) {
     const key = keyOf(u);
@@ -361,7 +367,7 @@ export function App() {
   }, [heatFiltered, stackSummaryByBlock, mergedUnits, planMatches, heatStatus]);
 
   const filteredAndSortedUnits = useMemo(() => {
-    if (view === 'saved' || view === 'home') return [];
+    if (view === 'saved' || view === 'home' || view === 'budget') return [];
     const filtered = source.filter(u => view === 'plan'
       ? (overview || u.block === safeActiveBlock) && planMatches.has(u.id) &&
         (selectedUnitStack === null || (u.block === safeActiveBlock && selectedUnitStack === u.unit))
@@ -375,6 +381,10 @@ export function App() {
         const left = a.transaction?.date, right = b.transaction?.date;
         if (!left || !right) return Number(Boolean(right)) - Number(Boolean(left));
         cmp = left.localeCompare(right);
+      } else if (sortColumn === 'westSun') {
+        const left = a.sunlight?.summerPm, right = b.sunlight?.summerPm;
+        if (left === undefined || right === undefined) return Number(right === undefined) - Number(left === undefined);
+        cmp = left - right;
       } else if (sortColumn === 'status') {
         cmp = zhCollator.compare(a.status, b.status);
       } else {
@@ -417,7 +427,7 @@ export function App() {
         ? sortDirection === 'ascending'
           ? 'descending'
           : 'ascending'
-        : col === 'price' || col === 'pricePerSqft' || col === 'unit'
+        : col === 'price' || col === 'pricePerSqft' || col === 'unit' || col === 'westSun'
           ? 'ascending'
           : 'descending';
 
@@ -426,6 +436,7 @@ export function App() {
     const sortLabel = {
       floor: t('floor'), unit: t('flat'), areaSqft: t('saleableArea'),
       price: t('price'), pricePerSqft: t('pricePerSqFt'), status: t('status'), saleDate: t('transactionDate'),
+      westSun: t('westSunSortLabel'),
     }[col];
     setSortAnnouncement(
       english ? `Sorted by ${sortLabel}, ${nextDir}. ${flatCount(filteredAndSortedUnits.length)}` : `已按 ${sortLabel} ${nextDir === 'ascending' ? t('ascending') : t('descending')}排序，共 ${filteredAndSortedUnits.length} 個單位`,
@@ -484,6 +495,27 @@ export function App() {
           onSelectEstate={handleSelectEstate}
           onSearchScheme={(schemeId) => changeView('search', schemeId)}
         />
+      ) : view === 'budget' ? (
+        <Suspense fallback={<p role="status">{t('budgetLoadingCatalogue')}</p>}>
+          <BudgetPlanner
+            budget={budget}
+            onChangeBudget={setBudget}
+            estatesIndex={estatesIndex}
+            units={catalogue.units}
+            loadingCatalogue={!catalogue.units && !catalogue.error}
+            onApplyToSearch={(maxPriceWan, estateSlug) => {
+              setBudget((prev) => ({ ...prev, enabled: true }));
+              patch({
+                status: 'available',
+                maxPrice: String(maxPriceWan),
+                estates: estateSlug ? [estateSlug] : [],
+              });
+              setSearchScheme('all');
+              setView('search');
+              syncUrl('search', activeEstateSlug, null, 'all');
+            }}
+          />
+        </Suspense>
       ) : view === 'plan' && (estateLoading || !activeEstateMeta || !unitsData || !statusData || !floorplanCoords || !activeEstateSlug) ? (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-16 text-center text-sm text-[var(--text-muted)]">
           {english ? (error ? `Loading failed: ${error}` : `Loading ${activeEstateMeta?.name ?? activeEstateSlug}…`) : error ? `載入失敗：${error}` : `正在載入 ${activeEstateMeta?.name ?? activeEstateSlug} 資料...`}
@@ -579,6 +611,20 @@ export function App() {
               const id = queryBlock(query);
               if (view === 'plan' && id && estateBlocks.includes(id)) setActiveBlock(id);
             }}
+            budget={budget}
+            maxAffordablePrice={affordability.maxPrice}
+            onApplyBudgetCap={() => {
+              const capWan = String(Math.floor(affordability.maxPrice / 10000));
+              const isAlreadyApplied = filters.maxPrice === capWan;
+              if (isAlreadyApplied) {
+                patch({ maxPrice: '' });
+                setBudget((prev) => ({ ...prev, enabled: false }));
+              } else {
+                patch({ maxPrice: capWan });
+                setBudget((prev) => ({ ...prev, enabled: true }));
+              }
+            }}
+            onOpenBudget={() => changeView('budget')}
           />
 
           <main className="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -630,6 +676,7 @@ export function App() {
                   selectedUnitStack={selectedUnitStack}
                   onSelectUnit={handleOpenUnit}
                   onToggleUnitStack={handleToggleUnitStack}
+                  onOpenStudio={() => setStudioTarget({ block: safeActiveBlock, floor: selectedFloor, unit: selectedUnitStack })}
                 />
               )}
             </div>}
@@ -644,6 +691,7 @@ export function App() {
                 onSort={handleSort}
                 onSelectUnit={handleOpenUnit}
                 announcement={sortAnnouncement}
+                budget={budget}
               />}
             </div>
           </main>
@@ -681,7 +729,50 @@ export function App() {
             sameStackUnits={sameStackUnits}
             onClose={handleCloseUnit}
             onSelectUnit={handleOpenUnit}
+            budget={budget}
+            onOpenBudget={() => {
+              setActiveDialogUnit(null);
+              changeView('budget');
+            }}
+            onOpenWindowView={u => {
+              setActiveDialogUnit(null);
+              setView('plan');
+              setActiveEstateSlug(u.slug);
+              setActiveBlock(u.block);
+              setSelectedFloorState(u.floor);
+              setSelectedUnitStack(u.unit);
+              setWindowView(true);
+              syncUrl('plan', u.slug, null);
+            }}
+            onOpenStudio={u => {
+              setActiveDialogUnit(null);
+              setView('plan');
+              setActiveEstateSlug(u.slug);
+              setActiveBlock(u.block);
+              setSelectedFloorState(u.floor);
+              setFloorplanMode('floor');
+              setSelectedUnitStack(u.unit);
+              setStudioTarget({ block: u.block, floor: u.floor, unit: u.unit });
+              syncUrl('plan', u.slug, null);
+            }}
           />
+
+          {studioTarget && activeEstateSlug && activeEstateMeta && unitsData && floorplanCoords?.blocks[studioTarget.block] && (
+            <Suspense fallback={null}>
+              <FloorplanStudio
+                estateSlug={activeEstateSlug}
+                estateName={unitsData.estate}
+                block={studioTarget.block}
+                blockStyle={activeEstateMeta.blockStyle}
+                flatStyle={activeEstateMeta.flatStyle}
+                floor={studioTarget.floor}
+                unitNumber={studioTarget.unit}
+                config={floorplanCoords.blocks[studioTarget.block]}
+                blockUnits={mergedUnits.filter((u) => u.block === studioTarget.block)}
+                onClose={() => setStudioTarget(null)}
+              />
+            </Suspense>
+          )}
         </>
       )}
 

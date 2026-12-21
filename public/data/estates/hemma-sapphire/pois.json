@@ -1,0 +1,329 @@
+{
+  "slug": "hemma-sapphire",
+  "schoolNet": {
+    "primaryCode": "46",
+    "districtZh": "觀塘區",
+    "districtEn": "Kwun Tong"
+  },
+  "nearestNoiseRoute": {
+    "name": "安禧街",
+    "distanceM": 23
+  },
+  "items": [
+    {
+      "id": "transit-0",
+      "name": "安泰邨巴士總站",
+      "category": "transit",
+      "lat": 22.328208,
+      "lng": 114.231438,
+      "distanceM": 170,
+      "walkMin": 3
+    },
+    {
+      "id": "transit-1",
+      "name": "安達邨巴士總站",
+      "category": "transit",
+      "lat": 22.321944,
+      "lng": 114.233961,
+      "distanceM": 604,
+      "walkMin": 10
+    },
+    {
+      "id": "transit-2",
+      "name": "港鐵觀塘站",
+      "category": "transit",
+      "lat": 22.312233,
+      "lng": 114.226383,
+      "distanceM": 1790,
+      "walkMin": 30
+    },
+    {
+      "id": "transit-3",
+      "name": "港鐵牛頭角站",
+      "category": "transit",
+      "lat": 22.315156,
+      "lng": 114.219825,
+      "distanceM": 1890,
+      "walkMin": 32
+    },
+    {
+      "id": "transit-4",
+      "name": "港鐵九龍灣站",
+      "category": "transit",
+      "lat": 22.324396,
+      "lng": 114.21398,
+      "distanceM": 1958,
+      "walkMin": 33
+    },
+    {
+      "id": "transit-5",
+      "name": "港鐵彩虹站",
+      "category": "transit",
+      "lat": 22.33489,
+      "lng": 114.20885,
+      "distanceM": 2600,
+      "walkMin": 43
+    },
+    {
+      "id": "daily-6",
+      "name": "安楹商場",
+      "category": "daily",
+      "lat": 22.325245,
+      "lng": 114.233291,
+      "distanceM": 232,
+      "walkMin": 4
+    },
+    {
+      "id": "daily-7",
+      "name": "安達商場",
+      "category": "daily",
+      "lat": 22.321529,
+      "lng": 114.233761,
+      "distanceM": 645,
+      "walkMin": 11
+    },
+    {
+      "id": "daily-8",
+      "name": "順安商場",
+      "category": "daily",
+      "lat": 22.328461,
+      "lng": 114.226476,
+      "distanceM": 659,
+      "walkMin": 11
+    },
+    {
+      "id": "daily-9",
+      "name": "順利商場",
+      "category": "daily",
+      "lat": 22.330031,
+      "lng": 114.226559,
+      "distanceM": 706,
+      "walkMin": 12
+    },
+    {
+      "id": "daily-10",
+      "name": "安秀商場",
+      "category": "daily",
+      "lat": 22.322364,
+      "lng": 114.237701,
+      "distanceM": 746,
+      "walkMin": 12
+    },
+    {
+      "id": "daily-11",
+      "name": "順天商場",
+      "category": "daily",
+      "lat": 22.326059,
+      "lng": 114.225445,
+      "distanceM": 764,
+      "walkMin": 13
+    },
+    {
+      "id": "daily-12",
+      "name": "曉麗商場",
+      "category": "daily",
+      "lat": 22.320789,
+      "lng": 114.229333,
+      "distanceM": 800,
+      "walkMin": 13
+    },
+    {
+      "id": "daily-13",
+      "name": "秀茂坪商場",
+      "category": "daily",
+      "lat": 22.319523,
+      "lng": 114.232093,
+      "distanceM": 861,
+      "walkMin": 14
+    },
+    {
+      "id": "daily-14",
+      "name": "購物中心",
+      "category": "daily",
+      "lat": 22.3191,
+      "lng": 114.227114,
+      "distanceM": 1075,
+      "walkMin": 18
+    },
+    {
+      "id": "daily-15",
+      "name": "寶達商場",
+      "category": "daily",
+      "lat": 22.31756,
+      "lng": 114.236258,
+      "distanceM": 1135,
+      "walkMin": 19
+    },
+    {
+      "id": "school-16",
+      "name": "寧波第二中學",
+      "category": "school",
+      "lat": 22.324681,
+      "lng": 114.228315,
+      "distanceM": 539,
+      "walkMin": 9
+    },
+    {
+      "id": "school-17",
+      "name": "善一堂安逸幼稚園",
+      "category": "school",
+      "lat": 22.32726,
+      "lng": 114.226221,
+      "distanceM": 672,
+      "walkMin": 11
+    },
+    {
+      "id": "school-18",
+      "name": "堅樂小學變電站",
+      "category": "school",
+      "lat": 22.320958,
+      "lng": 114.2315,
+      "distanceM": 711,
+      "walkMin": 12
+    },
+    {
+      "id": "school-19",
+      "name": "順安幼稚園",
+      "category": "school",
+      "lat": 22.329196,
+      "lng": 114.22606,
+      "distanceM": 720,
+      "walkMin": 12
+    },
+    {
+      "id": "school-20",
+      "name": "基督教聖約教會堅樂小學",
+      "category": "school",
+      "lat": 22.320704,
+      "lng": 114.231808,
+      "distanceM": 734,
+      "walkMin": 12
+    },
+    {
+      "id": "school-21",
+      "name": "迦密梁省德學校",
+      "category": "school",
+      "lat": 22.328146,
+      "lng": 114.225508,
+      "distanceM": 751,
+      "walkMin": 13
+    },
+    {
+      "id": "school-22",
+      "name": "秀明小學",
+      "category": "school",
+      "lat": 22.31953,
+      "lng": 114.233012,
+      "distanceM": 858,
+      "walkMin": 14
+    },
+    {
+      "id": "school-23",
+      "name": "基督教家庭服務中心楊蔡慧嫻紀念幼稚園",
+      "category": "school",
+      "lat": 22.320299,
+      "lng": 114.23656,
+      "distanceM": 867,
+      "walkMin": 14
+    },
+    {
+      "id": "school-24",
+      "name": "順利天主教中學",
+      "category": "school",
+      "lat": 22.332882,
+      "lng": 114.226779,
+      "distanceM": 873,
+      "walkMin": 15
+    },
+    {
+      "id": "school-25",
+      "name": "觀塘官立中學",
+      "category": "school",
+      "lat": 22.333192,
+      "lng": 114.227011,
+      "distanceM": 882,
+      "walkMin": 15
+    },
+    {
+      "id": "leisure-26",
+      "name": "聯合醫院附加大樓變電站",
+      "category": "leisure",
+      "lat": 22.322914,
+      "lng": 114.22814,
+      "distanceM": 677,
+      "walkMin": 11
+    },
+    {
+      "id": "leisure-27",
+      "name": "順利邨體育館",
+      "category": "leisure",
+      "lat": 22.329707,
+      "lng": 114.225485,
+      "distanceM": 795,
+      "walkMin": 13
+    },
+    {
+      "id": "leisure-28",
+      "name": "順利邨公園",
+      "category": "leisure",
+      "lat": 22.329104,
+      "lng": 114.225027,
+      "distanceM": 820,
+      "walkMin": 14
+    },
+    {
+      "id": "leisure-29",
+      "name": "曉光街體育館",
+      "category": "leisure",
+      "lat": 22.319768,
+      "lng": 114.228069,
+      "distanceM": 961,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-30",
+      "name": "曉光街室內運動場變電站",
+      "category": "leisure",
+      "lat": 22.319634,
+      "lng": 114.228156,
+      "distanceM": 969,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-31",
+      "name": "佐敦谷公園",
+      "category": "leisure",
+      "lat": 22.329467,
+      "lng": 114.222531,
+      "distanceM": 1079,
+      "walkMin": 18
+    },
+    {
+      "id": "leisure-32",
+      "name": "康寧道公園服務",
+      "category": "leisure",
+      "lat": 22.320556,
+      "lng": 114.224367,
+      "distanceM": 1139,
+      "walkMin": 19
+    },
+    {
+      "id": "leisure-33",
+      "name": "振華道體育館",
+      "category": "leisure",
+      "lat": 22.322533,
+      "lng": 114.220519,
+      "distanceM": 1364,
+      "walkMin": 23
+    },
+    {
+      "id": "nuisance-34",
+      "name": "安愉道垃圾收集站",
+      "category": "nuisance",
+      "lat": 22.321336,
+      "lng": 114.237639,
+      "distanceM": 828,
+      "walkMin": 14
+    }
+  ]
+}

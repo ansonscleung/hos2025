@@ -1,0 +1,410 @@
+{
+  "slug": "hemma-sky",
+  "schoolNet": {
+    "primaryCode": "34",
+    "districtZh": "九龍城區",
+    "districtEn": "Kowloon City"
+  },
+  "nearestNoiseRoute": {
+    "name": "太子道東",
+    "distanceM": 268
+  },
+  "items": [
+    {
+      "id": "transit-0",
+      "name": "啟德巴士總站",
+      "category": "transit",
+      "lat": 22.330851,
+      "lng": 114.197597,
+      "distanceM": 416,
+      "walkMin": 7
+    },
+    {
+      "id": "transit-1",
+      "name": "港鐵啟德站",
+      "category": "transit",
+      "lat": 22.330416,
+      "lng": 114.199345,
+      "distanceM": 511,
+      "walkMin": 9
+    },
+    {
+      "id": "transit-2",
+      "name": "港鐵宋皇臺站",
+      "category": "transit",
+      "lat": 22.325622,
+      "lng": 114.190609,
+      "distanceM": 536,
+      "walkMin": 9
+    },
+    {
+      "id": "transit-3",
+      "name": "九龍城渡輪碼頭",
+      "category": "transit",
+      "lat": 22.317798,
+      "lng": 114.19441,
+      "distanceM": 1109,
+      "walkMin": 18
+    },
+    {
+      "id": "transit-4",
+      "name": "港鐵樂富站",
+      "category": "transit",
+      "lat": 22.337809,
+      "lng": 114.187749,
+      "distanceM": 1354,
+      "walkMin": 23
+    },
+    {
+      "id": "transit-5",
+      "name": "港鐵鑽石山站",
+      "category": "transit",
+      "lat": 22.339379,
+      "lng": 114.202011,
+      "distanceM": 1461,
+      "walkMin": 24
+    },
+    {
+      "id": "transit-6",
+      "name": "港鐵黃大仙站",
+      "category": "transit",
+      "lat": 22.341576,
+      "lng": 114.19521,
+      "distanceM": 1528,
+      "walkMin": 25
+    },
+    {
+      "id": "transit-7",
+      "name": "港鐵彩虹站",
+      "category": "transit",
+      "lat": 22.334018,
+      "lng": 114.209389,
+      "distanceM": 1609,
+      "walkMin": 27
+    },
+    {
+      "id": "transit-8",
+      "name": "港鐵九龍灣站",
+      "category": "transit",
+      "lat": 22.324396,
+      "lng": 114.21398,
+      "distanceM": 1962,
+      "walkMin": 33
+    },
+    {
+      "id": "transit-9",
+      "name": "港鐵九龍塘站",
+      "category": "transit",
+      "lat": 22.336738,
+      "lng": 114.178248,
+      "distanceM": 2014,
+      "walkMin": 34
+    },
+    {
+      "id": "daily-10",
+      "name": "啟德零售館１",
+      "category": "daily",
+      "lat": 22.326841,
+      "lng": 114.196455,
+      "distanceM": 160,
+      "walkMin": 3
+    },
+    {
+      "id": "daily-11",
+      "name": "啟德零售館２",
+      "category": "daily",
+      "lat": 22.325739,
+      "lng": 114.195841,
+      "distanceM": 233,
+      "walkMin": 4
+    },
+    {
+      "id": "daily-12",
+      "name": "啟德零售館３",
+      "category": "daily",
+      "lat": 22.325298,
+      "lng": 114.194838,
+      "distanceM": 278,
+      "walkMin": 5
+    },
+    {
+      "id": "daily-13",
+      "name": "九龍城市政大廈",
+      "category": "daily",
+      "lat": 22.3297,
+      "lng": 114.189043,
+      "distanceM": 675,
+      "walkMin": 11
+    },
+    {
+      "id": "daily-14",
+      "name": "東頭邨街市及熟食檔",
+      "category": "daily",
+      "lat": 22.333444,
+      "lng": 114.192447,
+      "distanceM": 692,
+      "walkMin": 12
+    },
+    {
+      "id": "daily-15",
+      "name": "東頭街市及熟食檔",
+      "category": "daily",
+      "lat": 22.333451,
+      "lng": 114.192412,
+      "distanceM": 694,
+      "walkMin": 12
+    },
+    {
+      "id": "daily-16",
+      "name": "新蒲崗廣場",
+      "category": "daily",
+      "lat": 22.334933,
+      "lng": 114.195792,
+      "distanceM": 795,
+      "walkMin": 13
+    },
+    {
+      "id": "daily-17",
+      "name": "九龍城廣場",
+      "category": "daily",
+      "lat": 22.3309,
+      "lng": 114.18819,
+      "distanceM": 807,
+      "walkMin": 13
+    },
+    {
+      "id": "daily-18",
+      "name": "康景商場",
+      "category": "daily",
+      "lat": 22.334972,
+      "lng": 114.197193,
+      "distanceM": 821,
+      "walkMin": 14
+    },
+    {
+      "id": "daily-19",
+      "name": "欣榮商場",
+      "category": "daily",
+      "lat": 22.321921,
+      "lng": 114.189396,
+      "distanceM": 887,
+      "walkMin": 15
+    },
+    {
+      "id": "school-20",
+      "name": "李求恩紀念中學",
+      "category": "school",
+      "lat": 22.331766,
+      "lng": 114.194819,
+      "distanceM": 444,
+      "walkMin": 7
+    },
+    {
+      "id": "school-21",
+      "name": "天主教伍華中學",
+      "category": "school",
+      "lat": 22.332328,
+      "lng": 114.195343,
+      "distanceM": 504,
+      "walkMin": 8
+    },
+    {
+      "id": "school-22",
+      "name": "獻主會溥仁小學",
+      "category": "school",
+      "lat": 22.331761,
+      "lng": 114.192528,
+      "distanceM": 524,
+      "walkMin": 9
+    },
+    {
+      "id": "school-23",
+      "name": "溥仁小學變電站",
+      "category": "school",
+      "lat": 22.331888,
+      "lng": 114.192359,
+      "distanceM": 545,
+      "walkMin": 9
+    },
+    {
+      "id": "school-24",
+      "name": "樂善堂小學校",
+      "category": "school",
+      "lat": 22.33016,
+      "lng": 114.19019,
+      "distanceM": 586,
+      "walkMin": 10
+    },
+    {
+      "id": "school-25",
+      "name": "天主教伍華小學",
+      "category": "school",
+      "lat": 22.333073,
+      "lng": 114.194919,
+      "distanceM": 588,
+      "walkMin": 10
+    },
+    {
+      "id": "school-26",
+      "name": "樂善堂王仲銘中學",
+      "category": "school",
+      "lat": 22.333838,
+      "lng": 114.194424,
+      "distanceM": 677,
+      "walkMin": 11
+    },
+    {
+      "id": "school-27",
+      "name": "聖公會聖三一堂小學",
+      "category": "school",
+      "lat": 22.325138,
+      "lng": 114.188516,
+      "distanceM": 754,
+      "walkMin": 13
+    },
+    {
+      "id": "school-28",
+      "name": "香港道教聯合會圓玄幼稚園",
+      "category": "school",
+      "lat": 22.333845,
+      "lng": 114.19191,
+      "distanceM": 756,
+      "walkMin": 13
+    },
+    {
+      "id": "school-29",
+      "name": "九龍婦女福利會幼稚園幼兒園",
+      "category": "school",
+      "lat": 22.324478,
+      "lng": 114.188185,
+      "distanceM": 816,
+      "walkMin": 14
+    },
+    {
+      "id": "leisure-30",
+      "name": "柏立基健康院",
+      "category": "leisure",
+      "lat": 22.332489,
+      "lng": 114.195619,
+      "distanceM": 523,
+      "walkMin": 9
+    },
+    {
+      "id": "leisure-31",
+      "name": "賈炳達道公園",
+      "category": "leisure",
+      "lat": 22.331485,
+      "lng": 114.192084,
+      "distanceM": 526,
+      "walkMin": 9
+    },
+    {
+      "id": "leisure-32",
+      "name": "九龍寨城公園",
+      "category": "leisure",
+      "lat": 22.331401,
+      "lng": 114.189863,
+      "distanceM": 686,
+      "walkMin": 11
+    },
+    {
+      "id": "leisure-33",
+      "name": "九龍城李基紀念家庭醫學診所",
+      "category": "leisure",
+      "lat": 22.330397,
+      "lng": 114.18905,
+      "distanceM": 703,
+      "walkMin": 12
+    },
+    {
+      "id": "leisure-34",
+      "name": "新蒲崗公共圖書館",
+      "category": "leisure",
+      "lat": 22.335104,
+      "lng": 114.195831,
+      "distanceM": 814,
+      "walkMin": 14
+    },
+    {
+      "id": "leisure-35",
+      "name": "播道醫院",
+      "category": "leisure",
+      "lat": 22.325195,
+      "lng": 114.186802,
+      "distanceM": 917,
+      "walkMin": 15
+    },
+    {
+      "id": "leisure-36",
+      "name": "胡李名靜體育館",
+      "category": "leisure",
+      "lat": 22.33555,
+      "lng": 114.198977,
+      "distanceM": 942,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-37",
+      "name": "摩士公園四號公園訂場處",
+      "category": "leisure",
+      "lat": 22.33538,
+      "lng": 114.190873,
+      "distanceM": 956,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-38",
+      "name": "彩虹道室內運動場變電站",
+      "category": "leisure",
+      "lat": 22.336566,
+      "lng": 114.196438,
+      "distanceM": 981,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-39",
+      "name": "香港佛教醫院",
+      "category": "leisure",
+      "lat": 22.335119,
+      "lng": 114.18907,
+      "distanceM": 1034,
+      "walkMin": 17
+    },
+    {
+      "id": "nuisance-40",
+      "name": "石鼓壟道垃圾收集站",
+      "category": "nuisance",
+      "lat": 22.33047,
+      "lng": 114.193497,
+      "distanceM": 350,
+      "walkMin": 6
+    },
+    {
+      "id": "nuisance-41",
+      "name": "啟德主場館",
+      "category": "nuisance",
+      "lat": 22.322262,
+      "lng": 114.197316,
+      "distanceM": 646,
+      "walkMin": 11
+    },
+    {
+      "id": "nuisance-42",
+      "name": "承啟道垃圾收集站",
+      "category": "nuisance",
+      "lat": 22.327082,
+      "lng": 114.202889,
+      "distanceM": 788,
+      "walkMin": 13
+    },
+    {
+      "id": "nuisance-43",
+      "name": "長寧街垃圾收集站",
+      "category": "nuisance",
+      "lat": 22.318478,
+      "lng": 114.189951,
+      "distanceM": 1166,
+      "walkMin": 19
+    }
+  ]
+}

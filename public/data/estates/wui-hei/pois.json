@@ -1,0 +1,131 @@
+{
+  "slug": "wui-hei",
+  "schoolNet": {
+    "primaryCode": "74",
+    "districtZh": "元朗東",
+    "districtEn": "Yuen Long East"
+  },
+  "nearestNoiseRoute": {
+    "name": "屯馬綫路軌",
+    "distanceM": 167
+  },
+  "items": [
+    {
+      "id": "transit-0",
+      "name": "錦上路站巴士總站",
+      "category": "transit",
+      "lat": 22.433865,
+      "lng": 114.06377,
+      "distanceM": 275,
+      "walkMin": 5
+    },
+    {
+      "id": "transit-1",
+      "name": "港鐵錦上路站",
+      "category": "transit",
+      "lat": 22.43469,
+      "lng": 114.06338,
+      "distanceM": 340,
+      "walkMin": 6
+    },
+    {
+      "id": "daily-2",
+      "name": "錦田街市及熟食檔",
+      "category": "daily",
+      "lat": 22.440216,
+      "lng": 114.06536,
+      "distanceM": 754,
+      "walkMin": 13
+    },
+    {
+      "id": "school-3",
+      "name": "聖公會聖約瑟堂幼稚園",
+      "category": "school",
+      "lat": 22.433821,
+      "lng": 114.068845,
+      "distanceM": 253,
+      "walkMin": 4
+    },
+    {
+      "id": "school-4",
+      "name": "聖公會聖約瑟小學",
+      "category": "school",
+      "lat": 22.438857,
+      "lng": 114.067284,
+      "distanceM": 603,
+      "walkMin": 10
+    },
+    {
+      "id": "school-5",
+      "name": "伯裘英文書院",
+      "category": "school",
+      "lat": 22.439628,
+      "lng": 114.064967,
+      "distanceM": 697,
+      "walkMin": 12
+    },
+    {
+      "id": "school-6",
+      "name": "錦光幼稚園",
+      "category": "school",
+      "lat": 22.439508,
+      "lng": 114.069248,
+      "distanceM": 729,
+      "walkMin": 12
+    },
+    {
+      "id": "school-7",
+      "name": "通德學校",
+      "category": "school",
+      "lat": 22.441155,
+      "lng": 114.066031,
+      "distanceM": 851,
+      "walkMin": 14
+    },
+    {
+      "id": "school-8",
+      "name": "錦田龍圖幼稚園",
+      "category": "school",
+      "lat": 22.439769,
+      "lng": 114.061029,
+      "distanceM": 890,
+      "walkMin": 15
+    },
+    {
+      "id": "school-9",
+      "name": "錦田公立蒙養學校",
+      "category": "school",
+      "lat": 22.440346,
+      "lng": 114.061021,
+      "distanceM": 942,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-10",
+      "name": "錦田家庭醫學診所",
+      "category": "leisure",
+      "lat": 22.44006,
+      "lng": 114.074719,
+      "distanceM": 1124,
+      "walkMin": 19
+    },
+    {
+      "id": "leisure-11",
+      "name": "石崗軍營體育館",
+      "category": "leisure",
+      "lat": 22.439352,
+      "lng": 114.079543,
+      "distanceM": 1500,
+      "walkMin": 25
+    },
+    {
+      "id": "nuisance-12",
+      "name": "污水處理中心",
+      "category": "nuisance",
+      "lat": 22.43546,
+      "lng": 114.065421,
+      "distanceM": 242,
+      "walkMin": 4
+    }
+  ]
+}

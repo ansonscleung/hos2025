@@ -1,0 +1,122 @@
+{
+  "slug": "yu-fung",
+  "schoolNet": {
+    "primaryCode": "98",
+    "districtZh": "離島區（東涌）",
+    "districtEn": "Islands (Tung Chung)"
+  },
+  "nearestNoiseRoute": {
+    "name": "迎禧路",
+    "distanceM": 373
+  },
+  "items": [
+    {
+      "id": "transit-0",
+      "name": "迎東邨巴士總站",
+      "category": "transit",
+      "lat": 22.297116,
+      "lng": 113.953214,
+      "distanceM": 205,
+      "walkMin": 3
+    },
+    {
+      "id": "transit-1",
+      "name": "港鐵東涌站",
+      "category": "transit",
+      "lat": 22.289754,
+      "lng": 113.942049,
+      "distanceM": 1395,
+      "walkMin": 23
+    },
+    {
+      "id": "daily-2",
+      "name": "迎東商場",
+      "category": "daily",
+      "lat": 22.296551,
+      "lng": 113.953181,
+      "distanceM": 253,
+      "walkMin": 4
+    },
+    {
+      "id": "daily-3",
+      "name": "裕雅商場",
+      "category": "daily",
+      "lat": 22.295468,
+      "lng": 113.947125,
+      "distanceM": 588,
+      "walkMin": 10
+    },
+    {
+      "id": "daily-4",
+      "name": "富東廣場",
+      "category": "daily",
+      "lat": 22.289322,
+      "lng": 113.942221,
+      "distanceM": 1416,
+      "walkMin": 24
+    },
+    {
+      "id": "school-5",
+      "name": "嗇色園主辦可譽小學",
+      "category": "school",
+      "lat": 22.293542,
+      "lng": 113.950272,
+      "distanceM": 569,
+      "walkMin": 9
+    },
+    {
+      "id": "school-6",
+      "name": "嗇色園主辦可譽中學",
+      "category": "school",
+      "lat": 22.293787,
+      "lng": 113.94928,
+      "distanceM": 581,
+      "walkMin": 10
+    },
+    {
+      "id": "school-7",
+      "name": "靈糧堂怡文中學",
+      "category": "school",
+      "lat": 22.29062,
+      "lng": 113.945248,
+      "distanceM": 1103,
+      "walkMin": 18
+    },
+    {
+      "id": "school-8",
+      "name": "靈糧堂秀德小學",
+      "category": "school",
+      "lat": 22.290235,
+      "lng": 113.945457,
+      "distanceM": 1124,
+      "walkMin": 19
+    },
+    {
+      "id": "leisure-9",
+      "name": "東涌北公園",
+      "category": "leisure",
+      "lat": 22.292005,
+      "lng": 113.951043,
+      "distanceM": 720,
+      "walkMin": 12
+    },
+    {
+      "id": "leisure-10",
+      "name": "東涌北公園Ａ變電站",
+      "category": "leisure",
+      "lat": 22.290726,
+      "lng": 113.947891,
+      "distanceM": 949,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-11",
+      "name": "東涌公共圖書館",
+      "category": "leisure",
+      "lat": 22.290542,
+      "lng": 113.944285,
+      "distanceM": 1173,
+      "walkMin": 20
+    }
+  ]
+}
