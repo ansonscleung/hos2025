@@ -79,7 +79,7 @@
     {
       "revision": "2c8d442cb9a836ac1923",
       "registerFailed": false,
-      "statusFailed": false,
+      "statusFailed": true,
       "slug": "long-fung",
       "name": "朗風苑",
       "nameEn": "Long Fung Court",
@@ -104,7 +104,7 @@
     {
       "revision": "41ccc170d8eba697b7f8",
       "registerFailed": false,
-      "statusFailed": false,
+      "statusFailed": true,
       "slug": "yu-fung",
       "name": "裕豐苑",
       "nameEn": "Yu Fung Court",
