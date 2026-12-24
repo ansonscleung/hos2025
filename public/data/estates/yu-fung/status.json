@@ -2,13 +2,13 @@
   "slug": "yu-fung",
   "estate": "裕豐苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月18日 15:37",
-  "lastUpdatedIso": "2026-12-18T15:37:00+08:00",
-  "fetchedAtIso": "2026-12-18T16:16:53+08:00",
+  "lastUpdatedText": "2026年12月18日 17:05",
+  "lastUpdatedIso": "2026-12-18T17:05:00+08:00",
+  "fetchedAtIso": "2026-12-18T18:31:50+08:00",
   "totalUnits": 1878,
-  "totalSelected": 3,
+  "totalSelected": 0,
   "totalAvailable": 0,
-  "totalSold": 1875,
+  "totalSold": 1878,
   "quotas": {
     "一人申請者": 0
   },
@@ -19,7 +19,7 @@
       "sold": 155,
       "total": 155,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-a-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     "B": {
       "selected": 0,
@@ -27,23 +27,23 @@
       "sold": 584,
       "total": 584,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-b-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     "C": {
-      "selected": 2,
+      "selected": 0,
       "available": 0,
-      "sold": 638,
+      "sold": 640,
       "total": 640,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-c-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     "D": {
-      "selected": 1,
+      "selected": 0,
       "available": 0,
-      "sold": 498,
+      "sold": 499,
       "total": 499,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-yu-fung-d-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     }
   },
   "units": {
@@ -850,7 +850,7 @@
     "C-13-17": "sold",
     "C-13-18": "sold",
     "C-13-19": "sold",
-    "C-13-2": "selected",
+    "C-13-2": "sold",
     "C-13-3": "sold",
     "C-13-4": "sold",
     "C-13-5": "sold",
@@ -1169,7 +1169,7 @@
     "C-3-3": "sold",
     "C-3-4": "sold",
     "C-3-5": "sold",
-    "C-3-6": "selected",
+    "C-3-6": "sold",
     "C-3-7": "sold",
     "C-3-8": "sold",
     "C-3-9": "sold",
@@ -1616,7 +1616,7 @@
     "D-2-17": "sold",
     "D-2-18": "sold",
     "D-2-19": "sold",
-    "D-2-2": "selected",
+    "D-2-2": "sold",
     "D-2-3": "sold",
     "D-2-4": "sold",
     "D-2-5": "sold",
@@ -3907,6 +3907,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T10:29:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T17:05:00+08:00"
       }
     ],
     "C-16-11": [
@@ -4373,6 +4377,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T12:10:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T17:05:00+08:00"
       }
     ],
     "C-5-11": [
@@ -4945,6 +4953,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T19:59:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T17:05:00+08:00"
       }
     ],
     "D-3-1": [

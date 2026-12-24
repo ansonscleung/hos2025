@@ -44,6 +44,7 @@ export default function WindowView(props:Props){
   const [pan,setPan]=useState(0),[pitch,setPitch]=useState(3);
   const [day,setDay]=useState(()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10));
   const [minute,setMinute]=useState(960);
+  const [coloured,setColoured]=useState(true);
   const [aerial,setAerial]=useState(true);
   const [photo,setPhoto]=useState('');
   const [picked,setPicked]=useState('');
@@ -106,6 +107,9 @@ export default function WindowView(props:Props){
     return ()=>{scene.current?.dispose();scene.current=null};
   },[world,blocks,valid]);
   useEffect(()=>{
+    scene.current?.colourBuildings(coloured);
+  },[world,blocks,valid,coloured]);
+  useEffect(()=>{
     setPicked('');
     scene.current?.update(v,angle,pitch,sun(slug,day,minute));
   },[world,blocks,v,angle,pitch,day,minute,valid]);
@@ -132,7 +136,8 @@ export default function WindowView(props:Props){
       </select>
       {valid&&<strong>{coord.windowDir}</strong>}
       {valid&&<a className="underline text-xs" href={`?estate=${slug}&block=${block}&floor=${floor}&window=${unit}${target?'&landmark='+encodeURIComponent(target.name):''}`}>{t('windowLink')}</a>}
-      <label className="ml-auto"><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> {t('aerialImagery')}</label>
+      <label className="ml-auto"><input type="checkbox" checked={coloured} onChange={e=>setColoured(e.target.checked)}/> {t('buildingColours')}</label>
+      <label><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> {t('aerialImagery')}</label>
     </div>
     {slug==='yu-fung'&&<p className="text-xs leading-5">{t('yuFungTerrainNote')}</p>}
     {valid&&!listed.has(unit)&&<p role="status" className="text-xs leading-5">{t('unlistedFlatPrefix')} {formatAddress({ block, floor, unit, blockStyle, flatStyle })}{t('unlistedFlatNote')}</p>}

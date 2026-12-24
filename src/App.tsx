@@ -481,6 +481,7 @@ export function App() {
       {(savedFailed || filtersFailed) && <p role="alert">{t('saveFailed')}</p>}
       {removed && <div role="status" className="text-sm">{t('removedFromShortlist')}
         <button className="pick-btn ml-2" onClick={()=>{
+          if (savedKeys.has(removed.item.key)) { setRemoved(null); return; }
           const next = saved.slice();
           next.splice(removed.index,0,removed.item);
           setSaved(next);

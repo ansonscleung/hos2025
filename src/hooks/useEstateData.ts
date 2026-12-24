@@ -18,6 +18,7 @@ import type {
 } from '../types';
 
 interface EstateBundle {
+  estateNames: MergedUnit['estateNames'];
   register: Register | null;
   sunlight: SunlightData | null;
   unitsData: UnitsData;
@@ -234,6 +235,8 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
     fRes.json(),
   ])) as [UnitsData, StatusData, FloorplanCoordsData];
 
+
+  const estateNames = { 'zh-HK': unitsData.estate, en: unitsData.estateEn };
   if (english) unitsData.estate = unitsData.estateEn;
   applyWindowNormals(activeSlug, floorplanCoords);
   if (statusData.slug !== activeSlug || unitsData.units.some(u => !statusData.units[u.id])) {
@@ -242,7 +245,7 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
   const register: Register | null = registerRes?.ok ? await registerRes.json().catch(() => null) : null;
   const sunlight: SunlightData | null = sunRes?.ok ? await sunRes.json().catch(() => null) : null;
   if (!register) bundles.delete(activeSlug);
-  const loaded: EstateBundle = { unitsData, statusData, floorplanCoords, register, sunlight };
+  const loaded: EstateBundle = { estateNames, unitsData, statusData, floorplanCoords, register, sunlight };
   return loaded;
 }
 
@@ -290,6 +293,7 @@ function mergeBundle(bundle: EstateBundle | null, meta?: EstateIndexEntry | null
         blockStyle: meta?.blockStyle ?? (unitsData.slug.startsWith('hemma-') ? 'tower' : 'block'),
         flatStyle: meta?.flatStyle ?? (u.unitLabel ? 'letter' : 'number'),
         estate: unitsData.estate,
+        estateNames: bundle.estateNames,
         status,
         positionDir: coord?.positionDir || '',
         windowDir: coord?.windowDir || '',

@@ -62,9 +62,22 @@ function imagery(world:World){
   return photo;
 }
 
+// Stable colours across camera changes and languages. Separate wings of the
+// same court block share a key. Unnamed structures use their footprint.
+const palette = ['#de9369','#70bdb3','#a594d4','#d5b55a','#7eacdb','#cd819a',
+  '#9bbd73','#cb997e','#71bdcf','#c690ce','#98a4db','#82b693'];
+function buildingColour(b:Building){
+  const key=b.colourKey || b.name || b.points[0].join(',');
+  let hash=0;
+  for(const ch of key)hash=(Math.imul(hash,31)+ch.charCodeAt(0))>>>0;
+  // Keep consecutive block letters apart in the palette.
+  return new T.Color(palette[hash%palette.length]);
+}
+
 function towers(blocks:Building[],world:World){
   const tile=tileOrigin(world);
   const roofs:number[]=[],other:number[]=[],roofOwners:Building[]=[];
+  const ranges:{start:number;end:number;building:Building}[]=[];
   const samples:{start:number;end:number;u:number;v:number}[]=[];
   const uv:number[]=[],vertices:number[]=[],colors:number[]=[],owners:Building[]=[];
   for(const b of blocks){
@@ -107,6 +120,7 @@ function towers(blocks:Building[],world:World){
       const a=point(i,b.base),q=point(j,b.base),r=point(j,b.top),s=point(i,b.top);
       triangle(a,q,r);triangle(a,r,s);
     }
+    ranges.push({start,end:vertices.length/3,building:b});
     if(largest)samples.push({start,end:vertices.length/3,u:sampleU,v:sampleV});
   }
   const g=new T.BufferGeometry();
@@ -128,7 +142,25 @@ function towers(blocks:Building[],world:World){
   const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map});
   const roof=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   const colorAttribute=g.attributes.color;
-  let original:Float32Array|undefined,tinted:Float32Array|undefined;
+  const original=new Float32Array(colorAttribute.array);
+  let tinted:Float32Array|undefined;
+  let coloured=false;
+  function refreshColours(){
+    const data=colorAttribute.array;
+    if(coloured){
+      for(const {start,end,building} of ranges){
+        const tint=buildingColour(building);
+        for(let i=start;i<end;i++)tint.toArray(data,i*3);
+      }
+    }else{
+      data.set(roof.map&&tinted?tinted:original);
+    }
+    colorAttribute.needsUpdate=true;
+  }
+  function colourBuildings(enabled:boolean){
+    coloured=enabled;
+    refreshColours();
+  }
   function applyPhoto(texture?:T.CanvasTexture){
     if(texture&&!tinted){
       // A small, filtered copy gives each facade a subtle colour cue without
@@ -138,7 +170,6 @@ function towers(blocks:Building[],world:World){
       const context=swatch.getContext('2d')!;
       context.drawImage(texture.image,0,0,size,size);
       const pixels=context.getImageData(0,0,size,size).data;
-      original=new Float32Array(colorAttribute.array);
       const data=original.slice();
       const color=new T.Color();
       for(const {start,end,u,v} of samples){
@@ -152,16 +183,13 @@ function towers(blocks:Building[],world:World){
       }
       tinted=data;
     }
-    if(original&&tinted){
-      colorAttribute.array.set(texture?tinted:original);
-      colorAttribute.needsUpdate=true;
-    }
     roof.map=texture??null;
+    refreshColours();
     roof.vertexColors=!texture;
     roof.needsUpdate=true;
   }
   // Raycaster face indices follow the two material groups in index order.
-  return {mesh:new T.Mesh(g,[material,roof]),owners:owners.concat(roofOwners),applyPhoto};
+  return {mesh:new T.Mesh(g,[material,roof]),owners:owners.concat(roofOwners),applyPhoto,colourBuildings};
 }
 
 // Aim inside the largest roof triangle, even on concave terminal footprints.
@@ -209,7 +237,7 @@ export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setSize(1080,580,false);
   const camera=windowCamera();
-  const scene=new T.Scene(),terrain=mountains(world),{mesh,owners,applyPhoto}=towers(blocks,world);
+  const scene=new T.Scene(),terrain=mountains(world),{mesh,owners,applyPhoto,colourBuildings}=towers(blocks,world);
   const light=new T.DirectionalLight(),ambient=new T.HemisphereLight(0xffffff,0x99959a);
   const disc=new T.Mesh(new T.SphereGeometry(65,24,16),new T.MeshBasicMaterial({color:0xffefab,fog:false}));
   scene.add(terrain,mesh,ambient,light,disc);
@@ -229,6 +257,10 @@ export function createScene(canvas:HTMLCanvasElement,world:World,blocks:Building
       ambient.intensity=.38+day*1.6;
       light.intensity=solar.alt>0?2.1:0;
       light.color.set(solar.alt<12?'#ffbc78':'#fff4df');
+      draw();
+    },
+    colourBuildings(enabled:boolean){
+      colourBuildings(enabled);
       draw();
     },
     async aerial(show:boolean){
