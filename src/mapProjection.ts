@@ -20,7 +20,17 @@ function projection(slug: EstateSlug, centre: L.LatLngTuple, scale: number,
   const buildings = (block?: string) => L.latLngBounds(Object.entries(transforms[slug].blocks)
     .filter(([id])=>!block || id===block)
     .flatMap(([,b])=>b.labels.map(([x,y])=>position(4*x,4*y)))).pad(.12);
-  return {position, rotation, buildings, page, site, clip, bounds:square(site,width), layout:square(centre,1460/scale)};
+  return {
+    position,
+    rotation,
+    buildings,
+    page,
+    site,
+    clip,
+    hasBrochurePlates: page > 0,
+    bounds: square(site, width),
+    layout: square(centre, 1460 / scale),
+  };
 }
 
 export const maps = {
@@ -34,4 +44,8 @@ export const maps = {
     '18.7% 18.5%,35.4% 15.5%,39% 20%,46% 22%,40% 29%,36% 44%,38% 56%,42% 51%,41% 39%,45% 29%,63% 22%,72% 24%,83% 35%,88% 39%,84% 51%,78% 57%,71% 57%,66% 67%,56% 59%,50% 61%,44% 79%,42% 85%,36% 83%,30% 75%,33% 58%,30% 43%'),
   'yu-fung': projection('yu-fung',centres['yu-fung'] as L.LatLngTuple,4.05,17,[22.298555,113.951733],742,
     '6% 23%,88% 22%,91% 29%,91% 64%,85% 64%,64% 56%,6% 56%'),
+  'hemma-sky': projection('hemma-sky',[22.327863,114.19536],5.049,16,[22.327855,114.19543],684.5,
+    '8% 18%,92% 18%,92% 76%,8% 76%'),
+  'hemma-sapphire': projection('hemma-sapphire',[22.327291,114.232656],4.012,20,[22.327385,114.232672],628.8,
+    '5% 16%,94% 16%,94% 85%,5% 85%'),
 };

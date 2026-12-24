@@ -1,0 +1,97 @@
+{
+  "scheme": "房協資助出售房屋 2026",
+  "schemeEn": "HKHS 2026",
+  "lastUpdatedText": "2026年12月17日 17:00",
+  "lastUpdatedIso": "2026-12-17T17:00:00+08:00",
+  "totalUnits": 3202,
+  "totalAvailable": 3124,
+  "totalSold": 77,
+  "totalSelected": 1,
+  "estates": [
+    {
+      "revision": "257f10f38a31f0994fa0",
+      "registerFailed": false,
+      "statusFailed": false,
+      "slug": "hemma-sky",
+      "schemeId": "hkhs2026",
+      "name": "翱然",
+      "nameEn": "Hemma Sky",
+      "district": "啟德",
+      "address": "沐禮街3號",
+      "pageUrl": "https://hemmasky.hkhs.com/",
+      "priceListUrl": "https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky_Price%20List%20No.1.pdf",
+      "salesBrochureUrl": "https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky%20Sales%20Brochure.pdf",
+      "blocks": [
+        "1A",
+        "1B",
+        "2A",
+        "2B"
+      ],
+      "blockStyle": "tower",
+      "flatStyle": "letter",
+      "salesMode": "register",
+      "salesStarted": false,
+      "priceLists": [
+        {
+          "no": 1,
+          "date": "2026-12-17",
+          "url": "https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky_Price%20List%20No.1.pdf"
+        }
+      ],
+      "totalUnits": 1800,
+      "totalAvailable": 1800,
+      "totalSold": 0,
+      "totalSelected": 0,
+      "lastUpdatedText": "2026年12月17日 價單",
+      "lastUpdatedIso": "2026-12-17T14:00:00+08:00"
+    },
+    {
+      "revision": "5a521ea1ae414c50aff2",
+      "registerFailed": false,
+      "statusFailed": false,
+      "slug": "hemma-sapphire",
+      "schemeId": "hkhs2026",
+      "name": "灝然",
+      "nameEn": "Hemma Sapphire",
+      "district": "觀塘（北部）",
+      "address": "安禧街21號",
+      "pageUrl": "https://hemmasapphire.hkhs.com/tc/",
+      "priceListUrl": "https://hemmasapphire.hkhs.com/download/pricelist/Hemma%20Sapphire_PL2.pdf",
+      "salesBrochureUrl": "https://hemmasapphire.hkhs.com/download/brochure/Hemma%20Sapphire_SB_20261211.pdf",
+      "blocks": [
+        "1A",
+        "1B",
+        "2A",
+        "2B",
+        "3A",
+        "3B",
+        "4A",
+        "4B",
+        "5A",
+        "5B"
+      ],
+      "blockStyle": "tower",
+      "flatStyle": "letter",
+      "salesMode": "register",
+      "salesStarted": true,
+      "priceLists": [
+        {
+          "no": 2,
+          "date": "2026-12-17",
+          "url": "https://hemmasapphire.hkhs.com/download/pricelist/Hemma%20Sapphire_PL2.pdf"
+        },
+        {
+          "no": 1,
+          "date": "2026-08-20",
+          "url": "https://hemmasapphire.hkhs.com/download/pricelist/Hemma%20Sapphire_PL1.pdf"
+        }
+      ],
+      "totalUnits": 1402,
+      "totalAvailable": 1324,
+      "totalSold": 77,
+      "totalSelected": 1,
+      "lastUpdatedText": "2026年12月17日 17:00",
+      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { flatCode } from './i18n';
 import { messages } from './messages';
 import { keyOf, type Saved } from './selection';
 import type { MergedUnit } from './types';
@@ -18,9 +19,11 @@ export async function readShortlist(file: File, units: MergedUnit[]) {
     const estate = u.estateNames[locale];
     const key = keyOf(u);
     addresses.set(key,key);
+    const flat = flatCode(u.unit, u.flatStyle);
+    const blockWord = u.blockStyle === 'tower' ? 'Tower' : 'Block';
     addresses.set(locale === 'en'
-      ? `Flat ${u.unit}, ${u.floor}/F, Block ${u.block}, ${estate}`
-      : `${estate} ${u.block}座 ${u.floor}樓 ${u.unit}室`, key);
+      ? `Flat ${flat}, ${u.floor}/F, ${blockWord} ${u.block}, ${estate}`
+      : `${estate} ${u.block}座 ${u.floor}樓 ${flat}室`, key);
   }
   const categories = Object.keys(categoryKeys) as Saved['category'][];
   const items: Saved[] = [];

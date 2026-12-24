@@ -46,7 +46,9 @@ export default function WindowView(props:Props){
   const [picked,setPicked]=useState('');
   const canvas=useRef<HTMLCanvasElement>(null);
   const scene=useRef<ReturnType<typeof createScene>|null>(null);
-  const {block,floor,units}=props;
+  const {block,floor,units,estate}=props;
+  const blockStyle = estate.blockStyle;
+  const flatStyle = estate.flatStyle;
   // The price list omits some flats on otherwise standard residential floors.
   const lastFloor=(n:number)=>section.short?.[n]??section.last;
   const flats=plan.targets.filter(t=>t.block===block && floor>=section.first && floor<=lastFloor(t.unit));
@@ -118,13 +120,13 @@ export default function WindowView(props:Props){
   };
   return <section className="pick-panel space-y-3 text-sm">
     <div className="flex items-center gap-3 flex-wrap">
-      <strong>{formatAddress({ estate: props.estate.name, block })}</strong>
+      <strong>{formatAddress({ estate: props.estate.name, block, blockStyle })}</strong>
       <select className="pick-btn" aria-label={t('windowFloor')} value={floor} onChange={e=>changeFloor(+e.target.value)}>
         {floors.map(n=><option key={n} value={n}>{n}{t('floorSuffix')}{valid&&n>lastFloor(unit)?t('changeFlat'):''}</option>)}
       </select>
       <select className="pick-btn" aria-label={t('windowFlat')} value={valid?unit:''} onChange={e=>props.select(block,+e.target.value)}>
         {!valid&&<option disabled value="">{t('chooseFlat')}</option>}
-        {flats.map(u=><option key={u.unit} value={u.unit}>{flatName(u.unit)}{listed.has(u.unit)?'':t('simulatedPlan')}</option>)}
+        {flats.map(u=><option key={u.unit} value={u.unit}>{flatName(u.unit, flatStyle)}{listed.has(u.unit)?'':t('simulatedPlan')}</option>)}
       </select>
       {valid&&<strong>{coord.windowDir}</strong>}
       {valid&&<a className="underline text-xs" href={`?estate=${slug}&block=${block}&floor=${floor}&window=${unit}${target?'&landmark='+encodeURIComponent(target.name):''}`}>{t('windowLink')}</a>}
@@ -132,7 +134,7 @@ export default function WindowView(props:Props){
       <label><input type="checkbox" checked={aerial} onChange={e=>setAerial(e.target.checked)}/> {t('aerialImagery')}</label>
     </div>
     {slug==='yu-fung'&&<p className="text-xs leading-5">{t('yuFungTerrainNote')}</p>}
-    {valid&&!listed.has(unit)&&<p role="status" className="text-xs leading-5">{t('unlistedFlatPrefix')} {formatAddress({ block, floor, unit })}{t('unlistedFlatNote')}</p>}
+    {valid&&!listed.has(unit)&&<p role="status" className="text-xs leading-5">{t('unlistedFlatPrefix')} {formatAddress({ block, floor, unit, blockStyle, flatStyle })}{t('unlistedFlatNote')}</p>}
     {error&&<p role="alert">{error}</p>}
     {!valid?<p>{t('chooseFlatWithWindow')}</p>:<>
       {landmarks.length>0&&<div className="flex flex-wrap items-center gap-2 text-xs">
@@ -207,7 +209,11 @@ export default function WindowView(props:Props){
       <p>{t('floorLevel')} {level(section,floor).toFixed(3)} {t('eyeLevel')} {eye.toFixed(3)} mPD</p>
     </>}
     <details className="text-xs leading-5"><summary className="cursor-pointer">{t('modelLimitations')}</summary>
-      <p><a className="underline" href={props.estate.salesBrochureUrl+'#page='+section.page} target="_blank" rel="noreferrer">{t('crossSectionPage')} {section.page}{t('pageSuffix')}</a> {formatAddress({ block, floor: section.first })} +{section.base.toFixed(3)} {t('floorHeightNote')} {section.roof.toFixed(2)} {t('roofHeightSuffix')}{slug==='wui-hei'&&t('wuiHeiHeightNote')}{t('eyeHeightNote')}</p>
+      {section.page > 0 ? (
+        <p><a className="underline" href={props.estate.salesBrochureUrl+'#page='+section.page} target="_blank" rel="noreferrer">{t('crossSectionPage')} {section.page}{t('pageSuffix')}</a> {formatAddress({ block, floor: section.first, blockStyle })} +{section.base.toFixed(3)} {t('floorHeightNote')} {section.roof.toFixed(2)} {t('roofHeightSuffix')}{slug==='wui-hei'&&t('wuiHeiHeightNote')}{t('eyeHeightNote')}</p>
+      ) : (
+        <p>{formatAddress({ block, floor: section.first, blockStyle })} +{section.base.toFixed(1)} mPD · {t('hkhsWindowHeightNote')}</p>
+      )}
       <p>{t('terrainCoverage')}{slug==='yu-fung'&&t('airportCoverage')}{t('imageryCoverage')}</p>
       <p>{t('noiseSourcesNote')}</p>
       <p>Map and Aerial Photograph from Lands Department · Image ©2002, 2016, 2024 NASA/USGS · SunCalc</p>

@@ -1,4 +1,5 @@
 import { t, english } from '../i18n';
+import { SCHEMES } from '../schemes';
 import { applyWindowNormals } from '../windowNormals';
 import { useEffect, useMemo, useState } from 'react';
 import type {
@@ -8,6 +9,8 @@ import type {
   EstateSlug,
   FloorplanCoordsData,
   MergedUnit,
+  SchemeCategory,
+  SchemeId,
   StatusData,
   Register,
   UnitsData,
@@ -35,6 +38,9 @@ interface UseEstateDataResult {
   estateLoading: boolean;
   error: string | null;
   estatesIndex: EstatesIndexData | null;
+  schemes: Partial<Record<SchemeId, EstatesIndexData>>;
+  activeScheme: SchemeId;
+  activeSchemeIndex: EstatesIndexData | null;
   activeEstateMeta: EstateIndexEntry | null;
   unitsData: UnitsData | null;
   statusData: StatusData | null;
@@ -44,11 +50,41 @@ interface UseEstateDataResult {
   stackSummaryByBlock: Record<BlockId, Map<number, StackSummary>>;
 }
 
-export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
+const ENGLISH_LOCATIONS: Record<string, [string, string]> = {
+  'kai-yeung': ['Kai Tak', '8 Muk Wo Street'],
+  'wui-hei': ['Kam Tin South', '1 Kam Yee Road'],
+  'ying-fai': ['Tseung Kwan O', '16 Ying Yip Road'],
+  'long-fung': ['Ping Shan', '18 Long Fung Street'],
+  'yu-fung': ['Tung Chung Extension', '12 Wui Tung Street'],
+  'hemma-sky': ['Kai Tak', '3 Muk Lai Street'],
+  'hemma-sapphire': ['Anderson Road, Kwun Tong', '21 On Hei Street'],
+};
+
+function localizeIndex(json: EstatesIndexData, schemeId: SchemeId, category: SchemeCategory): EstatesIndexData {
+  json.schemeId = schemeId;
+  json.category = category;
+  for (const court of json.estates) {
+    court.schemeId = court.schemeId ?? schemeId;
+    if (english) {
+      court.name = court.nameEn;
+      [court.district, court.address] = ENGLISH_LOCATIONS[court.slug] ?? [court.district, court.address];
+      court.pageUrl = court.pageUrl.replace('/tc/', '/en/');
+      if (court.salesBrochureUrl.includes('/tc/')) {
+        court.salesBrochureUrl = court.salesBrochureUrl.replace('/tc/', '/en/');
+      }
+      if (court.lastUpdatedText.includes('價單')) {
+        court.lastUpdatedText = court.lastUpdatedText.replace('價單', 'Price List');
+      }
+    }
+  }
+  return json;
+}
+
+export function useEstateData(activeSlug: EstateSlug | null): UseEstateDataResult {
   const [indexLoading, setIndexLoading] = useState(true);
-  const [estateLoading, setEstateLoading] = useState(true);
+  const [estateLoading, setEstateLoading] = useState(Boolean(activeSlug));
   const [error, setError] = useState<string | null>(null);
-  const [estatesIndex, setEstatesIndex] = useState<EstatesIndexData | null>(null);
+  const [schemes, setSchemes] = useState<Partial<Record<SchemeId, EstatesIndexData>>>({});
   const [bundle, setBundle] = useState<EstateBundle | null>(null);
   const [checkedAt, setCheckedAt] = useState('');
   const [refreshFailed, setRefreshFailed] = useState(false);
@@ -59,26 +95,28 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     let timer: number;
     async function loadIndex() {
       try {
-        const res = await fetch(import.meta.env.BASE_URL + 'data/estates.json', {cache:'no-store'});
-        if (!res.ok) throw new Error(t('overviewLoadFailed'));
-        const json: EstatesIndexData = await res.json();
-        if (!json.estates?.length) throw new Error(t('overviewIncomplete'));
-        if (cancelled) return;
-        if (english) {
-          const locations: Record<string, [string, string]> = {
-            'kai-yeung': ['Kai Tak', '8 Muk Wo Street'],
-            'wui-hei': ['Kam Tin South', '1 Kam Yee Road'],
-            'ying-fai': ['Tseung Kwan O', '16 Ying Yip Road'],
-            'long-fung': ['Ping Shan', '18 Long Fung Street'],
-            'yu-fung': ['Tung Chung Extension', '12 Wui Tung Street'],
-          };
-          for (const court of json.estates) {
-            court.name = court.nameEn;
-            [court.district, court.address] = locations[court.slug] ?? [court.district, court.address];
-            court.pageUrl = court.pageUrl.replace('/tc/', '/en/');
+        const base = import.meta.env.BASE_URL;
+        const responses = await Promise.all(
+          SCHEMES.map(async (cfg) => {
+            const res = await fetch(base + cfg.dataPath, { cache: 'no-store' }).catch(() => null);
+            return { cfg, res };
+          }),
+        );
+        const nextSchemes: Partial<Record<SchemeId, EstatesIndexData>> = {};
+        for (const { cfg, res } of responses) {
+          if (!res?.ok) {
+            if (cfg.required) throw new Error(t('overviewLoadFailed'));
+            continue;
           }
+          const parsed = (await res.json().catch(() => null)) as EstatesIndexData | null;
+          if (!parsed?.estates?.length) {
+            if (cfg.required) throw new Error(t('overviewIncomplete'));
+            continue;
+          }
+          nextSchemes[cfg.id] = localizeIndex(parsed, cfg.id, cfg.category);
         }
-        setEstatesIndex(old => JSON.stringify(old) === JSON.stringify(json) ? old : json);
+        if (cancelled) return;
+        setSchemes(old => (JSON.stringify(old) === JSON.stringify(nextSchemes) ? old : nextSchemes));
         setCheckedAt(new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Hong_Kong'}));
         setPoll(n => n+1);
       } catch {
@@ -97,10 +135,32 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     return () => { cancelled = true; window.clearTimeout(timer); };
   }, []);
 
-  const activeEstateMeta = estatesIndex?.estates.find(e => e.slug === activeSlug) ?? null;
-  const hasCurrent = bundle?.unitsData.slug === activeSlug;
+  const estatesIndex = useMemo<EstatesIndexData | null>(() => {
+    const list = SCHEMES.map((s) => schemes[s.id]).filter((s): s is EstatesIndexData => Boolean(s));
+    if (!list.length) return null;
+    const all = list.flatMap(s => s.estates);
+    const latest = list.reduce((a, b) => (b.lastUpdatedIso > a.lastUpdatedIso ? b : a));
+    return {
+      scheme: list[0].scheme,
+      lastUpdatedText: latest.lastUpdatedText,
+      lastUpdatedIso: latest.lastUpdatedIso,
+      totalUnits: all.reduce((n, e) => n + e.totalUnits, 0),
+      totalAvailable: all.reduce((n, e) => n + e.totalAvailable, 0),
+      totalSold: all.reduce((n, e) => n + e.totalSold, 0),
+      totalSelected: all.reduce((n, e) => n + (e.totalSelected ?? 0), 0),
+      estates: all,
+    };
+  }, [schemes]);
+
+  const activeEstateMeta = activeSlug ? estatesIndex?.estates.find(e => e.slug === activeSlug) ?? null : null;
+  const activeScheme: SchemeId = activeEstateMeta?.schemeId ?? (activeSlug?.startsWith('hemma-') ? 'hkhs2026' : 'hos2025');
+  const activeSchemeIndex = schemes[activeScheme] ?? schemes.hos2025 ?? null;
+  const hasCurrent = Boolean(activeSlug && bundle?.unitsData.slug === activeSlug);
   useEffect(() => {
-    if (!activeEstateMeta) return;
+    if (!activeEstateMeta) {
+      setEstateLoading(false);
+      return;
+    }
     let cancelled = false;
     if (!hasCurrent) setEstateLoading(true);
     loadBundle(activeEstateMeta).then(loaded => {
@@ -116,14 +176,20 @@ export function useEstateData(activeSlug: EstateSlug): UseEstateDataResult {
     return () => { cancelled = true; };
   }, [activeEstateMeta, hasCurrent, poll]);
 
-  const current = bundle?.unitsData.slug === activeSlug ? bundle : null;
-  const { mergedUnits, unitsByKey, stackSummaryByBlock } = useMemo(() => mergeBundle(current), [current]);
+  const current = activeSlug && bundle?.unitsData.slug === activeSlug ? bundle : null;
+  const { mergedUnits, unitsByKey, stackSummaryByBlock } = useMemo(
+    () => mergeBundle(current, activeEstateMeta),
+    [current, activeEstateMeta],
+  );
 
   return {
     checkedAt, refreshFailed, indexLoading,
     estateLoading,
     error,
     estatesIndex,
+    schemes,
+    activeScheme,
+    activeSchemeIndex,
     activeEstateMeta,
     unitsData: current?.unitsData ?? null,
     statusData: current?.statusData ?? null,
@@ -179,7 +245,7 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
   return loaded;
 }
 
-function mergeBundle(bundle: EstateBundle | null) {
+function mergeBundle(bundle: EstateBundle | null, meta?: EstateIndexEntry | null) {
     const map = new Map<string, MergedUnit>();
     const stacks: Record<BlockId, Map<number, StackSummary>> = {};
 
@@ -203,11 +269,14 @@ function mergeBundle(bundle: EstateBundle | null) {
         (!reopened || row.date >= reopened.asOf.slice(0,10)));
       const item: MergedUnit = {
         transactions,
-        transaction: status === 'sold' && active?.length === 1 ? active[0] : undefined,
-        registerUrl: bundle.register?.sourceUrl,
+        transaction: (status === 'sold' || status === 'selected') && active?.length === 1 ? active[0] : undefined,
+        registerUrl: bundle.register?.sourceUrl || undefined,
         history,
         ...u,
         slug: unitsData.slug as EstateSlug,
+        schemeId: meta?.schemeId ?? (unitsData.slug.startsWith('hemma-') ? 'hkhs2026' : 'hos2025'),
+        blockStyle: meta?.blockStyle ?? (unitsData.slug.startsWith('hemma-') ? 'tower' : 'block'),
+        flatStyle: meta?.flatStyle ?? (u.unitLabel ? 'letter' : 'number'),
         estate: unitsData.estate,
         estateNames: bundle.estateNames,
         status,
@@ -248,7 +317,7 @@ export function useCatalogue(index: EstatesIndexData | null, enabled: boolean, c
     if (!enabled || !index) return;
     let cancelled = false;
     setError(false);
-    Promise.all(index.estates.map(async estate => mergeBundle(await loadBundle(estate)).mergedUnits))
+    Promise.all(index.estates.map(async estate => mergeBundle(await loadBundle(estate), estate).mergedUnits))
       .then(groups => { if (!cancelled) setUnits(groups.flat()); })
       .catch(() => { if (!cancelled) setError(true); });
     return () => { cancelled = true; };

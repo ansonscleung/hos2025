@@ -3,14 +3,14 @@ import { useEffect, useState } from 'react';
 import type { AreaCategory, EstateSlug, MergedUnit, StatusFilter } from './types';
 import { unitType } from './unitType';
 
-export type View = 'plan' | 'search' | 'saved';
+export type View = 'home' | 'plan' | 'search' | 'saved';
 export const keyOf = (u: MergedUnit) => u.slug + '/' + u.id;
 export const address = (u: MergedUnit) => formatAddress(u);
 export const defaults = {
   status: 'available' as StatusFilter, category: 'all' as AreaCategory,
   minPrice: '', maxPrice: '', minArea: '', maxArea: '', minFloor: '', maxFloor: '',
   salePeriod: '' as '' | 'today' | 'week' | 'custom', saleFrom: '', saleTo: '',
-  maxPsf: '', exclude: '', query: '', estates: [] as EstateSlug[],
+  maxPsf: '', exclude: '', query: '', estates: [] as EstateSlug[], priceList: '',
 };
 export type Filters = typeof defaults;
 export type Saved = { key: string; note: string; category: '首選' | '後備' | '排除' };
@@ -32,15 +32,29 @@ export function useLocal<T>(key: string, fallback: T) {
 
 const normalize = (q: string) => q.normalize('NFKC').trim().toUpperCase()
   // Accept a copied English address as well as the original block-first syntax.
-  .replace(/^FLAT\s*(\d+),?\s*(?:(\d+)\/F,?\s*)?(?:BLOCK\s*([A-D]),?\s*)?(.*)$/,
+  .replace(/^FLAT\s*(\d+|[A-Z]),?\s*(?:(\d+)\/F,?\s*)?(?:(?:BLOCK|TOWER)\s*([1-5]?[A-D]),?\s*)?(.*)$/,
     (_, flat, floor, block, estate) => estate + (block || '') + (floor ? floor + '樓' : '') + flat + '室')
-  .replace(/BLOCK\s*/g, '').replace(/FLAT\s*(\d+)/g, '$1室').replace(/\s+/g, '');
-export const queryBlock = (q: string) => normalize(q).match(/(?:^|COURT|苑)([A-D])/)?.[1];
+  .replace(/(?:BLOCK|TOWER)\s*/g, '').replace(/FLAT\s*(\d+|[A-Z])/g, '$1室').replace(/\s+/g, '');
+export const queryBlock = (q: string) => normalize(q).match(/(?:^|COURT|SKY|SAPPHIRE|苑|然)([1-5]?[A-D])/)?.[1];
 
 function matches(u: MergedUnit, raw: string) {
-  let q = raw.replace(normalize(u.estate), '').replace(/^([A-D])座?/, (_, b) => b === u.block ? '' : '!');
+  const isLetter = u.flatStyle === 'letter';
+  let q = raw.replace(normalize(u.estate), '');
+  if (isLetter) {
+    q = q.replace(/^([1-5][AB])座?[-/]?/, (_, b) => b === u.block ? '' : '!');
+  } else {
+    q = q.replace(/^([A-D])座?[-/]?/, (_, b) => b === u.block ? '' : '!');
+  }
   if (!q) return true;
   q = q.replace(/\/F|F|層/g, '樓');
+  if (isLetter) {
+    const label = u.unitLabel ?? String.fromCharCode(64 + u.unit);
+    const pair = q.match(/^(\d{1,2})(?:樓|[-/])([A-Z])室?$/) ?? q.match(/^(\d{1,2})([A-Z])室?$/);
+    if (pair) return +pair[1] === u.floor && pair[2] === label;
+    if (/^\d+樓$/.test(q)) return parseInt(q) === u.floor;
+    if (/^[A-Z]室?$/.test(q)) return q[0] === label;
+    return /^\d+$/.test(q) && +q === u.floor;
+  }
   const pair = q.match(/^(\d{1,2})(?:樓|[-/])(\d{1,2})室?$/) ?? q.match(/^(\d{1,2})(\d{2})室?$/);
   if (pair) return +pair[1] === u.floor && +pair[2] === u.unit;
   if (/^\d+樓$/.test(q)) return parseInt(q) === u.floor;
@@ -59,6 +73,7 @@ export function makeFilter(f: Filters, today = hkDate()) {
   const q = normalize(f.query);
   const excluded = f.exclude.split(/[,，、\s]+/).filter(Boolean).map(normalize);
   return (u: MergedUnit) =>
+    (!f.priceList || String(u.priceListNo ?? '') === f.priceList) &&
     (!f.salePeriod || Boolean(u.transaction && (!start || u.transaction.date >= start)
       && (!end || u.transaction.date <= end))) &&
     (f.category === 'all' || unitType(u.areaSqft).category === f.category) &&
@@ -67,5 +82,5 @@ export function makeFilter(f: Filters, today = hkDate()) {
     (!f.minArea || u.areaSqft >= +f.minArea) && (!f.maxArea || u.areaSqft <= +f.maxArea) &&
     (!f.minFloor || u.floor >= +f.minFloor) && (!f.maxFloor || u.floor <= +f.maxFloor) &&
     (!f.maxPsf || u.pricePerSqft <= +f.maxPsf) && matches(u, q) &&
-    !excluded.some(x => matches(u, /^([A-D]座?)?\d{1,2}$/.test(x) ? x + '室' : x));
+    !excluded.some(x => matches(u, /^([1-5]?[A-D]座?)?\d{1,2}$/.test(x) ? x + '室' : x));
 }

@@ -85,6 +85,16 @@
   accent-color: var(--accent);
 }
 
+/* Neutral directory/search theme when no estate is active */
+:root[data-estate="home"] {
+  --accent-light: #2563eb;
+  --accent-dark: #60a5fa;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #0b1c3c;
+  --accent-soft-light: rgba(37, 99, 235, 0.1);
+  --accent-soft-dark: rgba(96, 165, 250, 0.16);
+}
+
 /* Official HKHA HOS 2025 per-estate theme tokens */
 :root[data-estate="kai-yeung"] {
   --accent-light: #8f6b1e;
@@ -129,6 +139,24 @@
   --accent-text-dark: #240617;
   --accent-soft-light: rgba(197, 48, 130, 0.1);
   --accent-soft-dark: rgba(240, 123, 185, 0.16);
+}
+
+:root[data-estate="hemma-sky"] {
+  --accent-light: #0d7a6f;
+  --accent-dark: #2dd4bf;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #042f2e;
+  --accent-soft-light: rgba(13, 122, 111, 0.1);
+  --accent-soft-dark: rgba(45, 212, 191, 0.16);
+}
+
+:root[data-estate="hemma-sapphire"] {
+  --accent-light: #1d4ed8;
+  --accent-dark: #60a5fa;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #0b1c3c;
+  --accent-soft-light: rgba(29, 78, 216, 0.1);
+  --accent-soft-dark: rgba(96, 165, 250, 0.16);
 }
 
 @media (forced-colors: active) {

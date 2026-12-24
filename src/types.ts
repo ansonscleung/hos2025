@@ -1,9 +1,26 @@
 export type BlockId = string;
-export type EstateSlug = 'kai-yeung' | 'wui-hei' | 'ying-fai' | 'long-fung' | 'yu-fung';
+export type SchemeCategory = 'hos' | 'hkhs' | 'gsh' | 'private';
+export type SchemeId = 'hos2025' | 'hkhs2026';
+export type EstateSlug =
+  | 'kai-yeung'
+  | 'wui-hei'
+  | 'ying-fai'
+  | 'long-fung'
+  | 'yu-fung'
+  | 'hemma-sky'
+  | 'hemma-sapphire';
 export type UnitStatus = 'available' | 'sold' | 'selected';
 export type FloorplanMode = 'floor' | 'heatmap' | 'estate';
 export type StatusFilter = 'all' | UnitStatus;
-export type AreaCategory = 'all' | 'studio' | 'oneBed' | 'twoBed';
+export type AreaCategory = 'all' | 'studio' | 'oneBed' | 'twoBed' | 'threeBed';
+export type BlockStyle = 'block' | 'tower';
+export type FlatStyle = 'number' | 'letter';
+
+export interface PriceListRef {
+  no: number;
+  date: string;
+  url: string;
+}
 
 export interface EstateIndexEntry {
   statusFailed?: boolean;
@@ -11,6 +28,7 @@ export interface EstateIndexEntry {
   revision?: string;
   totalSelected?: number;
   slug: EstateSlug;
+  schemeId?: SchemeId;
   name: string;
   nameEn: string;
   district: string;
@@ -19,6 +37,11 @@ export interface EstateIndexEntry {
   priceListUrl: string;
   salesBrochureUrl: string;
   blocks: BlockId[];
+  blockStyle?: BlockStyle;
+  flatStyle?: FlatStyle;
+  salesMode?: 'dailyText' | 'register';
+  salesStarted?: boolean;
+  priceLists?: PriceListRef[];
   totalUnits: number;
   totalAvailable: number;
   totalSold: number;
@@ -28,11 +51,15 @@ export interface EstateIndexEntry {
 
 export interface EstatesIndexData {
   scheme: string;
+  schemeEn?: string;
+  schemeId?: SchemeId;
+  category?: SchemeCategory;
   lastUpdatedText: string;
   lastUpdatedIso: string;
   totalUnits: number;
   totalAvailable: number;
   totalSold: number;
+  totalSelected?: number;
   estates: EstateIndexEntry[];
 }
 
@@ -41,11 +68,14 @@ export interface UnitPriceRecord {
   block: BlockId;
   floor: number;
   unit: number;
+  unitLabel?: string;
   areaSqm: number;
   areaSqft: number;
   price: number;
   pricePerSqm: number;
   pricePerSqft: number;
+  priceListNo?: number;
+  priceListPage?: number;
 }
 
 export interface BlockMeta {
@@ -152,7 +182,10 @@ export interface MergedUnit extends UnitPriceRecord {
   history?: {status: UnitStatus; asOf: string}[];
   transactions?: Transaction[];
   slug: EstateSlug;
+  schemeId?: SchemeId;
   estate: string;
+  blockStyle?: BlockStyle;
+  flatStyle?: FlatStyle;
   estateNames: { "zh-HK": string; en: string };
   status: UnitStatus;
   positionDir: string;

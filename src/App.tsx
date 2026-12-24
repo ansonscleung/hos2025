@@ -1,11 +1,12 @@
-import { t, english, flatCount, updateTime } from './i18n';
+import { t, english, flatCode, flatCount, updateTime } from './i18n';
+import { SCHEMES } from './schemes';
 import { lazy, Suspense } from 'react';
-import { Map as MapIcon, Search, Star } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { EstateSwitcher } from './components/EstateSwitcher';
 import { FilterBar } from './components/FilterBar';
 import { HeaderStats } from './components/HeaderStats';
 import { InteractiveFloorplan } from './components/InteractiveFloorplan';
+import { ProjectDirectory } from './components/ProjectDirectory';
+import { TopBar } from './components/TopBar';
 import { UnitDetailDialog } from './components/UnitDetailDialog';
 import { UnitTable } from './components/UnitTable';
 import { useCatalogue, useEstateData } from './hooks/useEstateData';
@@ -14,8 +15,10 @@ import type {
   EstateSlug,
   FloorplanMode,
   MergedUnit,
+  SchemeId,
   SortColumn,
   SortDirection,
+  StatusData,
 } from './types';
 
 const VALID_SLUGS = new Set<EstateSlug>([
@@ -24,7 +27,25 @@ const VALID_SLUGS = new Set<EstateSlug>([
   'ying-fai',
   'long-fung',
   'yu-fung',
+  'hemma-sky',
+  'hemma-sapphire',
 ]);
+const VALID_SCHEMES = new Set<SchemeId>(SCHEMES.map((s) => s.id));
+
+const EMPTY_STATUS: StatusData = {
+  slug: '',
+  estate: '',
+  scheme: '',
+  lastUpdatedText: '',
+  lastUpdatedIso: '',
+  fetchedAtIso: '',
+  totalUnits: 0,
+  totalAvailable: 0,
+  totalSold: 0,
+  quotas: {},
+  blocks: {},
+  units: {},
+};
 
 interface DeepLinkTarget {
   estate: EstateSlug;
@@ -33,32 +54,61 @@ interface DeepLinkTarget {
   unit: number;
 }
 
+function parseUnitParam(raw: string | null): number | null {
+  if (!raw) return null;
+  const trimmed = raw.trim().toUpperCase();
+  if (/^[A-Z]$/.test(trimmed)) return trimmed.charCodeAt(0) - 64;
+  const num = Number(trimmed);
+  return Number.isInteger(num) && num > 0 ? num : null;
+}
+
 function getInitialUrlParams(): {
-  estate: EstateSlug;
+  view: View;
+  estate: EstateSlug | null;
+  searchScheme: SchemeId | 'all';
   block: string;
   floor: number;
   deepLink: DeepLinkTarget | null;
 } {
   const sp = new URLSearchParams(window.location.search);
   const estateRaw = sp.get('estate') as EstateSlug | null;
-  const estate: EstateSlug = estateRaw && VALID_SLUGS.has(estateRaw) ? estateRaw : 'ying-fai';
+  const schemeRaw = sp.get('scheme') as SchemeId | null;
+  const viewRaw = sp.get('view');
+  const hasEstate = Boolean(estateRaw && VALID_SLUGS.has(estateRaw));
+  const hasScheme = Boolean(schemeRaw && VALID_SCHEMES.has(schemeRaw));
+  const hasWindow = sp.has('window');
+
+  let view: View = 'home';
+  let estate: EstateSlug | null = null;
+  let searchScheme: SchemeId | 'all' = 'all';
+
+  if (viewRaw === 'search' || viewRaw === 'saved') {
+    view = viewRaw;
+    if (viewRaw === 'search' && hasScheme && schemeRaw) searchScheme = schemeRaw;
+  } else if (hasEstate || hasScheme || hasWindow) {
+    view = 'plan';
+    estate = hasEstate
+      ? estateRaw!
+      : schemeRaw === 'hkhs2026'
+        ? 'hemma-sky'
+        : 'ying-fai';
+  }
 
   const blockRaw = (sp.get('block') || '').trim().toUpperCase();
-  const block = /^[A-D]$/.test(blockRaw) ? blockRaw : 'A';
+  const isValidBlock = /^(?:[A-D]|[1-5][AB])$/.test(blockRaw);
+  const block = isValidBlock ? blockRaw : estate?.startsWith('hemma-') ? '1A' : 'A';
 
   const floorNum = Number(sp.get('floor'));
   const hasValidFloor = Number.isInteger(floorNum) && floorNum > 0;
   const floor = hasValidFloor ? floorNum : 20;
 
-  const unitNum = Number(sp.get('unit'));
-  const hasValidUnit = Number.isInteger(unitNum) && unitNum > 0;
-
+  const unitNum = parseUnitParam(sp.get('unit'));
   const deepLink: DeepLinkTarget | null =
-    /^[A-D]$/.test(blockRaw) && hasValidFloor && hasValidUnit
+    estate && isValidBlock && hasValidFloor && unitNum !== null
       ? { estate, block: blockRaw, floor: floorNum, unit: unitNum }
       : null;
 
-  return { estate, block, floor, deepLink };
+  return { view, estate, searchScheme, block, floor, deepLink };
 }
 
 const zhCollator = new Intl.Collator('zh-HK', { numeric: true, sensitivity: 'base' });
@@ -70,21 +120,19 @@ import { EstatePlan } from './components/EstatePlan';
 const LocationMap = lazy(() => import('./components/LocationMap'));
 const WindowView = lazy(() => import('./components/WindowView'));
 
-const views = [
-  ['plan', t('floorPlans'), MapIcon],
-  ['search', t('searchAllCourts'), Search],
-  ['saved', t('shortlist'), Star],
-] as const;
-
 export function App() {
   const initialParams = useMemo(() => getInitialUrlParams(), []);
-  const [activeEstateSlug, setActiveEstateSlug] = useState<EstateSlug>(initialParams.estate);
+  const [activeEstateSlug, setActiveEstateSlug] = useState<EstateSlug | null>(initialParams.estate);
+  const [view, setView] = useState<View>(initialParams.view);
+  const [searchScheme, setSearchScheme] = useState<SchemeId | 'all'>(initialParams.searchScheme);
 
   const {
     checkedAt, refreshFailed, indexLoading,
     estateLoading,
     error,
     estatesIndex,
+    schemes,
+    activeScheme,
     activeEstateMeta,
     unitsData,
     statusData,
@@ -105,16 +153,15 @@ export function App() {
   const [pendingDeepLink, setPendingDeepLink] = useState<DeepLinkTarget | null>(
     initialParams.deepLink,
   );
-  const [view, setView] = useState<View>('plan');
 
-  const catalogue = useCatalogue(estatesIndex, view !== 'plan', checkedAt);
+  const catalogue = useCatalogue(estatesIndex, view === 'search' || view === 'saved', checkedAt);
   const [filters, setFilters, filtersFailed] = useLocal('hos2025.filters.v1', defaults);
   const [saved, setSaved, savedFailed] = useLocal<Saved[]>('hos2025.saved.v1', []);
   const [removed, setRemoved] = useState<{ item: Saved; index: number } | null>(null);
   const savedKeys = useMemo(() => new Set(saved.map(s => s.key)), [saved]);
   const initialWindow = useMemo(() => {
-    const n = Number(new URLSearchParams(window.location.search).get('window'));
-    return !initialParams.deepLink && Number.isInteger(n) && n > 0 ? n : null;
+    const n = parseUnitParam(new URLSearchParams(window.location.search).get('window'));
+    return !initialParams.deepLink && n !== null ? n : null;
   }, [initialParams]);
   const [selectedUnitStack, setSelectedUnitStack] = useState<number | null>(initialWindow);
   const [focusMap, setFocusMap] = useState(false);
@@ -132,12 +179,61 @@ export function App() {
       setSaved(saved.filter(s => s.key !== key));
     }
   }
-  function changeView(next: View) {
+  function syncUrl(
+    nextView: View,
+    slug: EstateSlug | null,
+    unit: MergedUnit | null,
+    nextSearchScheme: SchemeId | 'all' = searchScheme,
+  ) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('window');
+    url.searchParams.delete('landmark');
+    url.searchParams.delete('block');
+    url.searchParams.delete('floor');
+    url.searchParams.delete('unit');
+    if (nextView === 'home') {
+      url.searchParams.delete('view');
+      url.searchParams.delete('estate');
+      url.searchParams.delete('scheme');
+    } else if (nextView === 'plan' && slug) {
+      url.searchParams.delete('view');
+      url.searchParams.delete('scheme');
+      url.searchParams.set('estate', slug);
+      if (unit) {
+        url.searchParams.set('block', unit.block);
+        url.searchParams.set('floor', String(unit.floor));
+        url.searchParams.set('unit', unit.unitLabel ?? String(unit.unit));
+      }
+    } else {
+      url.searchParams.delete('estate');
+      url.searchParams.set('view', nextView);
+      if (nextView === 'search' && nextSearchScheme !== 'all') {
+        url.searchParams.set('scheme', nextSearchScheme);
+      } else {
+        url.searchParams.delete('scheme');
+      }
+    }
+    window.history.replaceState({}, '', url);
+  }
+
+  function changeView(next: View, explicitScheme?: SchemeId | 'all') {
     setView(next);
     const requestedBlock = queryBlock(filters.query);
     if (next === 'plan' && requestedBlock) setActiveBlock(requestedBlock);
     setSelectedUnitStack(null);
     setFloorOnly(false);
+    if (next === 'search') {
+      const targetScheme = explicitScheme ?? (view === 'plan' && activeEstateSlug ? activeScheme : 'all');
+      setSearchScheme(targetScheme);
+      patch({ estates: [] });
+      syncUrl('search', activeEstateSlug, null, targetScheme);
+    } else if (next === 'home') {
+      syncUrl('home', null, null);
+    } else if (next === 'plan') {
+      syncUrl('plan', activeEstateSlug, null);
+    } else {
+      syncUrl('saved', activeEstateSlug, null);
+    }
   }
   const [sortColumn, setSortColumn] = useState<SortColumn>('floor');
   const [sortDirection, setSortDirection] = useState<SortDirection>('descending');
@@ -162,28 +258,24 @@ export function App() {
   }, [selectedFloorState, availableFloors]);
 
   useEffect(() => {
-    document.documentElement.dataset.estate = activeEstateSlug;
-    if (activeEstateMeta) {
-      document.title = english ? `HOS 2025 · ${activeEstateMeta.name} | Available flats and floor plans` : `居屋2025 ${activeEstateMeta.name}｜每日剩餘單位與互動平面圖`;
-    }
-  }, [activeEstateSlug, activeEstateMeta]);
-
-  function syncUrl(slug: EstateSlug, unit: MergedUnit | null) {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('window');
-    url.searchParams.delete('landmark');
-    url.searchParams.set('estate', slug);
-    if (unit) {
-      url.searchParams.set('block', unit.block);
-      url.searchParams.set('floor', String(unit.floor));
-      url.searchParams.set('unit', String(unit.unit));
+    if (view === 'plan' && activeEstateSlug && activeEstateMeta) {
+      document.documentElement.dataset.estate = activeEstateSlug;
+      if (activeEstateMeta.schemeId === 'hkhs2026') {
+        document.title = english
+          ? `HKHS 2026 · ${activeEstateMeta.name} | Price lists and floor plans`
+          : `房協2026 ${activeEstateMeta.name}｜價單與互動平面圖`;
+      } else {
+        document.title = english
+          ? `HOS 2025 · ${activeEstateMeta.name} | Available flats and floor plans`
+          : `居屋2025 ${activeEstateMeta.name}｜每日剩餘單位與互動平面圖`;
+      }
     } else {
-      url.searchParams.delete('block');
-      url.searchParams.delete('floor');
-      url.searchParams.delete('unit');
+      document.documentElement.dataset.estate = 'home';
+      document.title = english
+        ? 'HK New Homes · Interactive Floor Plans & Price Lists'
+        : '香港新盤平面圖｜互動圖則、價單與 3D 模擬窗景';
     }
-    window.history.replaceState({}, '', url);
-  }
+  }, [view, activeEstateSlug, activeEstateMeta]);
 
   useEffect(() => {
     if (
@@ -194,8 +286,9 @@ export function App() {
     ) {
       return;
     }
+    const unitKey = flatCode(pendingDeepLink.unit, activeEstateMeta?.flatStyle);
     const found = unitsByKey.get(
-      `${pendingDeepLink.block}-${pendingDeepLink.floor}-${pendingDeepLink.unit}`,
+      `${pendingDeepLink.block}-${pendingDeepLink.floor}-${unitKey}`,
     );
     if (found) {
       setActiveBlock(found.block);
@@ -204,35 +297,40 @@ export function App() {
       setActiveDialogUnit(found);
     }
     setPendingDeepLink(null);
-  }, [pendingDeepLink, estateLoading, activeEstateSlug, unitsByKey]);
+  }, [pendingDeepLink, estateLoading, activeEstateSlug, activeEstateMeta, unitsByKey]);
 
   function handleOpenUnit(u: MergedUnit) {
     if (view === 'plan') {
       setActiveBlock(u.block);
       if (windowView) setSelectedUnitStack(u.unit);
       setSelectedFloorState(u.floor);
+      syncUrl('plan', u.slug, u);
     }
     setActiveDialogUnit(u);
-    syncUrl(u.slug, u);
   }
 
   function handleCloseUnit() {
     setActiveDialogUnit(null);
-    syncUrl(activeEstateSlug, null);
+    syncUrl(view, activeEstateSlug, null);
   }
 
   function handleSelectEstate(slug: EstateSlug) {
     setPendingDeepLink(null);
-    changeView('plan');
+    setView('plan');
     setActiveEstateSlug(slug);
     setFloorplanMode('estate');
     setOriginalPlan(false);
-    setActiveBlock(queryBlock(filters.query) ?? 'A');
     const meta = estatesIndex?.estates.find(e => e.slug === slug);
-    if (meta?.totalAvailable === 0 && filters.status === 'available') patch({status: 'all'});
+    const requestedBlock = queryBlock(filters.query);
+    setActiveBlock(requestedBlock && meta?.blocks.includes(requestedBlock) ? requestedBlock : (meta?.blocks[0] ?? 'A'));
+    patch({
+      priceList: '',
+      ...(meta?.totalAvailable === 0 && filters.status === 'available' ? { status: 'all' as const } : {}),
+    });
     setSelectedUnitStack(null);
     setActiveDialogUnit(null);
-    syncUrl(slug, null);
+    setFloorOnly(false);
+    syncUrl('plan', slug, null);
   }
 
   const source = view === 'plan' ? mergedUnits : catalogue.units ?? [];
@@ -263,11 +361,12 @@ export function App() {
   }, [heatFiltered, stackSummaryByBlock, mergedUnits, planMatches, heatStatus]);
 
   const filteredAndSortedUnits = useMemo(() => {
-    if (view === 'saved') return [];
+    if (view === 'saved' || view === 'home') return [];
     const filtered = source.filter(u => view === 'plan'
       ? (overview || u.block === safeActiveBlock) && planMatches.has(u.id) &&
         (selectedUnitStack === null || (u.block === safeActiveBlock && selectedUnitStack === u.unit))
-      : (!filters.estates.length || filters.estates.includes(u.slug)) && matches(u) &&
+      : (searchScheme === 'all' || u.schemeId === searchScheme) &&
+        (!filters.estates.length || filters.estates.includes(u.slug)) && matches(u) &&
         (filters.status === 'all' || u.status === filters.status));
     const factor = sortDirection === 'ascending' ? 1 : -1;
     return [...filtered].sort((a, b) => {
@@ -284,7 +383,7 @@ export function App() {
       if (cmp !== 0) return cmp * factor;
       return b.floor - a.floor || a.unit - b.unit;
     });
-  }, [source, view, filters, matches, overview, safeActiveBlock, selectedUnitStack, planMatches, sortColumn, sortDirection]);
+  }, [source, view, searchScheme, filters, matches, overview, safeActiveBlock, selectedUnitStack, planMatches, sortColumn, sortDirection]);
 
   const sameStackUnits = useMemo(() => {
     if (!activeDialogUnit) return [];
@@ -355,54 +454,44 @@ export function App() {
   }
 
   return (
-    <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5 sm:pt-2">
-      <div className="space-y-1">
-        {estatesIndex && (
-          <EstateSwitcher
-            estatesIndex={estatesIndex}
-            activeSlug={activeEstateSlug}
-            onSelectEstate={handleSelectEstate}
-          />
-        )}
-        <div role="tablist" aria-label={t('view')} className="flex border-b border-[var(--border-subtle)]">
-          {views.map(([id, label, Icon], index) => (
-            <button key={id} type="button" role="tab" id={'view-' + id} aria-controls="view-panel"
-              aria-selected={view === id} tabIndex={view === id ? 0 : -1}
-              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 whitespace-nowrap px-1 py-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] sm:flex-none sm:gap-2 sm:px-5 sm:text-sm"
-              onClick={() => { if (view !== id) changeView(id); }}
-              onKeyDown={event => {
-                const next = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: views.length - 1};
-                if (!Object.hasOwn(next, event.key)) return;
-                event.preventDefault();
-                const [target] = views[(next[event.key as keyof typeof next] + views.length) % views.length];
-                if (view !== target) changeView(target);
-                document.getElementById('view-' + target)?.focus();
-              }}>
-              <Icon size={15} aria-hidden="true"/>{label}
-              {id === 'saved' && <span className="rounded-full bg-[var(--surface-muted)] px-1.5 text-xs">{saved.length}</span>}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="min-h-screen">
+      <TopBar
+        view={view}
+        onChangeView={(next) => changeView(next)}
+        activeSlug={activeEstateSlug}
+        schemes={schemes}
+        onSelectEstate={handleSelectEstate}
+        savedCount={saved.length}
+      />
+
+      <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-3 sm:px-5">
       <div id="view-panel" role="tabpanel" aria-labelledby={'view-' + view} className="space-y-3">
-      {estateLoading || !activeEstateMeta || !unitsData || !statusData || !floorplanCoords ? (
+      {refreshFailed && <p role="status" className="text-sm text-amber-600">{t('syncFailed')}</p>}
+      {(savedFailed || filtersFailed) && <p role="alert">{t('saveFailed')}</p>}
+      {removed && <div role="status" className="text-sm">{t('removedFromShortlist')}
+        <button className="pick-btn ml-2" onClick={()=>{
+          if (savedKeys.has(removed.item.key)) { setRemoved(null); return; }
+          const next = saved.slice();
+          next.splice(removed.index,0,removed.item);
+          setSaved(next);
+          setRemoved(null);
+        }}>{t('undo')}</button>
+      </div>}
+
+      {view === 'home' ? (
+        <ProjectDirectory
+          schemes={schemes}
+          estatesIndex={estatesIndex}
+          onSelectEstate={handleSelectEstate}
+          onSearchScheme={(schemeId) => changeView('search', schemeId)}
+        />
+      ) : view === 'plan' && (estateLoading || !activeEstateMeta || !unitsData || !statusData || !floorplanCoords || !activeEstateSlug) ? (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-16 text-center text-sm text-[var(--text-muted)]">
           {english ? (error ? `Loading failed: ${error}` : `Loading ${activeEstateMeta?.name ?? activeEstateSlug}…`) : error ? `載入失敗：${error}` : `正在載入 ${activeEstateMeta?.name ?? activeEstateSlug} 資料...`}
         </div>
       ) : (
         <>
-          {refreshFailed && <p role="status" className="text-sm text-amber-600">{t('syncFailed')}</p>}
-          {(savedFailed || filtersFailed) && <p role="alert">{t('saveFailed')}</p>}
-          {removed && <div role="status" className="text-sm">{t('removedFromShortlist')}
-            <button className="pick-btn ml-2" onClick={()=>{
-              if (savedKeys.has(removed.item.key)) { setRemoved(null); return; }
-              const next = saved.slice();
-              next.splice(removed.index,0,removed.item);
-              setSaved(next);
-              setRemoved(null);
-            }}>{t('undo')}</button>
-          </div>}
-          {view === 'plan' && <HeaderStats
+          {view === 'plan' && activeEstateMeta && unitsData && statusData && floorplanCoords && <HeaderStats
             checkedAt={checkedAt} estateMeta={activeEstateMeta}
             unitsData={unitsData}
             statusData={statusData}
@@ -415,16 +504,53 @@ export function App() {
             : <p role="status">{t('loadingAllCourts')}</p>)}
           {view === 'saved' && catalogue.units && <Shortlist units={catalogue.units} saved={saved} update={setSaved} open={handleOpenUnit} toggle={toggleSaved}/>}
           {view !== 'saved' && <>
-          {view === 'search' && <section className="pick-panel flex flex-wrap items-center gap-2">
-            <strong className="mr-2 text-sm">{t('chooseMultipleCourts')}</strong>
-            <button className="pick-btn" aria-pressed={!filters.estates.length} onClick={()=>patch({estates:[]})}>{t('allCourts')}</button>
-            {estatesIndex?.estates.map(e => {
-              const checked = filters.estates.includes(e.slug);
-              return <button className="pick-btn" key={e.slug} aria-pressed={checked}
-                onClick={()=>patch({estates:checked ? filters.estates.filter(id=>id!==e.slug) : [...filters.estates,e.slug]})}>
-                {e.name}</button>;
-            })}
-            <span className="text-xs text-[var(--text-muted)]">{t('updatedAt')} {updateTime(estatesIndex?.lastUpdatedText ?? '')}</span>
+          {view === 'search' && <section className="pick-panel space-y-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <strong className="mr-1 text-xs uppercase tracking-wide text-[var(--text-muted)]">{t('searchScope')}</strong>
+              <button
+                type="button"
+                className="pick-btn"
+                aria-pressed={searchScheme === 'all'}
+                onClick={() => { setSearchScheme('all'); patch({ estates: [] }); syncUrl('search', activeEstateSlug, null, 'all'); }}
+              >
+                {t('allSchemes')}
+              </button>
+              {SCHEMES.map((cfg) => schemes[cfg.id] && (
+                <button
+                  key={cfg.id}
+                  type="button"
+                  className="pick-btn"
+                  aria-pressed={searchScheme === cfg.id}
+                  onClick={() => { setSearchScheme(cfg.id); patch({ estates: [] }); syncUrl('search', activeEstateSlug, null, cfg.id); }}
+                >
+                  {t(cfg.labelKey)}
+                </button>
+              ))}
+              <span className="ml-auto text-xs text-[var(--text-muted)]">{t('updatedAt')} {updateTime(estatesIndex?.lastUpdatedText ?? '')}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-2">
+              <strong className="mr-1 text-xs text-[var(--text-muted)]">{t('chooseMultipleCourts')}</strong>
+              <button className="pick-btn" aria-pressed={!filters.estates.length} onClick={()=>patch({estates:[]})}>{t('allCourts')}</button>
+              {SCHEMES.filter(cfg => searchScheme === 'all' || cfg.id === searchScheme).map(cfg => {
+                const group = schemes[cfg.id];
+                if (!group?.estates.length) return null;
+                return (
+                  <span key={cfg.id} className="inline-flex flex-wrap items-center gap-1.5 border-l border-[var(--border-subtle)] pl-2">
+                    {searchScheme === 'all' && (
+                      <span className="text-xs font-semibold text-[var(--text-muted)]">
+                        {t(cfg.labelKey)}
+                      </span>
+                    )}
+                    {group.estates.map(e => {
+                      const checked = filters.estates.includes(e.slug);
+                      return <button className="pick-btn" key={e.slug} aria-pressed={checked}
+                        onClick={()=>patch({estates:checked ? filters.estates.filter(id=>id!==e.slug) : [...filters.estates,e.slug]})}>
+                        {e.name}</button>;
+                    })}
+                  </span>
+                );
+              })}
+            </div>
           </section>}
 
           <FilterBar
@@ -434,14 +560,17 @@ export function App() {
             floorOnly={restrictFloor} setFloorOnly={setFloorOnly}
             reset={()=>{setFilters(defaults);setSelectedUnitStack(null);setFloorOnly(false);}}
             blocks={estateBlocks}
+            blockStyle={activeEstateMeta?.blockStyle}
+            flatStyle={activeEstateMeta?.flatStyle}
+            priceLists={activeEstateMeta?.priceLists}
             activeBlock={safeActiveBlock}
             onSelectBlock={handleSelectBlock}
-            statusData={statusData}
+            statusData={statusData ?? EMPTY_STATUS}
             floorplanMode={floorplanMode}
             onChangeFloorplanMode={mode=>{setWindowView(false);setFloorplanMode(mode)}}
             selectedFloor={selectedFloor}
             availableFloors={availableFloors}
-            floorVariants={floorplanCoords.blocks[safeActiveBlock]?.floorVariants}
+            floorVariants={floorplanCoords?.blocks[safeActiveBlock]?.floorVariants}
             onChangeFloor={setSelectedFloorState}
             selectedUnitStack={selectedUnitStack}
             onClearUnitStack={() => setSelectedUnitStack(null)}
@@ -454,7 +583,7 @@ export function App() {
           />
 
           <main className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            {view === 'plan' && <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
+            {view === 'plan' && activeEstateSlug && activeEstateMeta && unitsData && statusData && floorplanCoords && <div className={floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-7 xl:col-span-8'}>
               <div className="flex gap-2 mb-3">
                 <button className="pick-btn" aria-pressed={!windowView} onClick={()=>setWindowView(false)}>{t('plansAndMap')}</button>
                 <button className="pick-btn" aria-pressed={windowView} onClick={()=>setWindowView(true)}>{t('windowViewBeta')}</button>
@@ -487,6 +616,8 @@ export function App() {
                   estateSlug={activeEstateSlug}
                   estateName={unitsData.estate}
                   block={safeActiveBlock}
+                  blockStyle={activeEstateMeta.blockStyle}
+                  flatStyle={activeEstateMeta.flatStyle}
                   config={floorplanCoords.blocks[safeActiveBlock]}
                   mode={floorplanMode}
                   northUp={northUp}
@@ -504,10 +635,10 @@ export function App() {
               )}
             </div>}
 
-            <div id="matching-units" className={view === 'search' || floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-5 xl:col-span-4'}>
+            <div id="matching-units" className={`scroll-mt-16 ${view === 'search' || floorplanExpanded ? 'lg:col-span-12' : 'lg:col-span-5 xl:col-span-4'}`}>
               {(view === 'plan' || catalogue.units) && <UnitTable
                 cross={view === 'search'} allBlocks={overview} saved={savedKeys} toggle={toggleSaved}
-                estateName={unitsData.estate}
+                estateName={unitsData?.estate ?? ''}
                 units={filteredAndSortedUnits}
                 sortColumn={sortColumn}
                 sortDirection={sortDirection}
@@ -533,19 +664,20 @@ export function App() {
             }}
             showPlan={view === 'plan' ? undefined : u => {
               setActiveDialogUnit(null);
-              changeView('plan');
+              setView('plan');
               setActiveEstateSlug(u.slug);
               setActiveBlock(u.block);
               setSelectedFloorState(u.floor);
               setFloorplanMode('floor');
               setSelectedUnitStack(u.unit);
               setFloorOnly(true);
-              patch({status:u.status, query:'', salePeriod:'', saleFrom:'', saleTo:''});
-              syncUrl(u.slug, null);
+              patch({status:u.status, query:'', salePeriod:'', saleFrom:'', saleTo:'', priceList:''});
+              syncUrl('plan', u.slug, null);
             }}
             toggle={toggleSaved} saved={savedKeys}
-            estateSlug={activeDialogUnit?.slug ?? activeEstateSlug}
-            estateName={activeDialogUnit?.estate ?? unitsData.estate}
+            estateSlug={activeDialogUnit?.slug ?? activeEstateSlug ?? 'ying-fai'}
+            estateMeta={estatesIndex?.estates.find(e => e.slug === (activeDialogUnit?.slug ?? activeEstateSlug)) ?? activeEstateMeta}
+            estateName={activeDialogUnit?.estate ?? unitsData?.estate ?? ''}
             unit={activeDialogUnit && (source.find(u => keyOf(u) === keyOf(activeDialogUnit)) ?? activeDialogUnit)}
             sameStackUnits={sameStackUnits}
             onClose={handleCloseUnit}
@@ -560,6 +692,7 @@ export function App() {
           {t('siteDisclaimer')}
         </p>
       </footer>
+      </div>
     </div>
   );
 }
