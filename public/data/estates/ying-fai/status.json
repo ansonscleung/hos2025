@@ -2,13 +2,13 @@
   "slug": "ying-fai",
   "estate": "影輝苑",
   "scheme": "出售居者有其屋計劃單位 2025",
-  "lastUpdatedText": "2026年12月18日 15:37",
-  "lastUpdatedIso": "2026-12-18T15:37:00+08:00",
-  "fetchedAtIso": "2026-12-18T16:16:28+08:00",
+  "lastUpdatedText": "2026年12月18日 17:05",
+  "lastUpdatedIso": "2026-12-18T17:05:00+08:00",
+  "fetchedAtIso": "2026-12-18T18:31:26+08:00",
   "totalUnits": 1408,
-  "totalSelected": 1,
-  "totalAvailable": 1,
-  "totalSold": 1406,
+  "totalSelected": 0,
+  "totalAvailable": 0,
+  "totalSold": 1408,
   "quotas": {
     "一人申請者": 0
   },
@@ -19,15 +19,15 @@
       "sold": 721,
       "total": 721,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-a-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     },
     "B": {
-      "selected": 1,
-      "available": 1,
-      "sold": 685,
+      "selected": 0,
+      "available": 0,
+      "sold": 687,
       "total": 687,
       "sourceUrl": "https://www.housingauthority.gov.hk/mini-site/hos2025/common/pdf/status/status-ying-fai-b-text.pdf",
-      "lastUpdatedIso": "2026-12-18T15:37:00+08:00"
+      "lastUpdatedIso": "2026-12-18T17:05:00+08:00"
     }
   },
   "units": {
@@ -1152,7 +1152,7 @@
     "B-3-4": "sold",
     "B-3-5": "sold",
     "B-3-6": "sold",
-    "B-3-7": "selected",
+    "B-3-7": "sold",
     "B-3-8": "sold",
     "B-3-9": "sold",
     "B-30-1": "sold",
@@ -1355,7 +1355,7 @@
     "B-5-15": "sold",
     "B-5-16": "sold",
     "B-5-18": "sold",
-    "B-5-19": "available",
+    "B-5-19": "sold",
     "B-5-2": "sold",
     "B-5-22": "sold",
     "B-5-3": "sold",
@@ -3295,6 +3295,10 @@
       {
         "status": "selected",
         "asOf": "2026-12-17T10:29:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T17:05:00+08:00"
       }
     ],
     "B-3-8": [
@@ -3355,6 +3359,10 @@
       {
         "status": "available",
         "asOf": "2026-12-18T15:37:00+08:00"
+      },
+      {
+        "status": "sold",
+        "asOf": "2026-12-18T17:05:00+08:00"
       }
     ],
     "B-5-2": [
