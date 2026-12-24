@@ -2,94 +2,94 @@
   "slug": "hemma-sapphire",
   "estate": "灝然",
   "scheme": "房協資助出售房屋 2026",
-  "lastUpdatedText": "2026年12月17日 17:00",
-  "lastUpdatedIso": "2026-12-17T17:00:00+08:00",
-  "fetchedAtIso": "2026-12-18T18:29:02+08:00",
+  "lastUpdatedText": "2026年12月24日 16:30",
+  "lastUpdatedIso": "2026-12-24T16:30:00+08:00",
+  "fetchedAtIso": "2026-12-24T18:08:47+08:00",
   "totalUnits": 1402,
-  "totalSelected": 1,
+  "totalSelected": 0,
   "totalAvailable": 1324,
-  "totalSold": 77,
+  "totalSold": 78,
   "quotas": {},
   "blocks": {
     "1A": {
-      "selected": 1,
+      "selected": 0,
       "available": 186,
-      "sold": 20,
+      "sold": 21,
       "total": 207,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "1B": {
       "selected": 0,
       "available": 183,
       "sold": 1,
       "total": 184,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "2A": {
       "selected": 0,
       "available": 87,
       "sold": 3,
       "total": 90,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "2B": {
       "selected": 0,
       "available": 114,
       "sold": 5,
       "total": 119,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "3A": {
       "selected": 0,
       "available": 87,
       "sold": 18,
       "total": 105,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "3B": {
       "selected": 0,
       "available": 108,
       "sold": 10,
       "total": 118,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "4A": {
       "selected": 0,
       "available": 118,
       "sold": 1,
       "total": 119,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "4B": {
       "selected": 0,
       "available": 138,
       "sold": 8,
       "total": 146,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "5A": {
       "selected": 0,
       "available": 160,
       "sold": 7,
       "total": 167,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     },
     "5B": {
       "selected": 0,
       "available": 143,
       "sold": 4,
       "total": 147,
-      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261217.pdf",
-      "lastUpdatedIso": "2026-12-17T17:00:00+08:00"
+      "sourceUrl": "https://hemmasapphire.hkhs.com/download/register/Hemma%20Sapphire_ROT_20261224.pdf",
+      "lastUpdatedIso": "2026-12-24T16:30:00+08:00"
     }
   },
   "units": {
@@ -240,7 +240,7 @@
     "1A-7-E": "sold",
     "1A-7-F": "sold",
     "1A-7-G": "available",
-    "1A-7-H": "selected",
+    "1A-7-H": "sold",
     "1A-7-J": "available",
     "1A-7-K": "available",
     "1A-6-A": "available",
