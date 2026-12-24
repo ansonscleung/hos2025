@@ -4,10 +4,13 @@ import { Crosshair, ExternalLink, Layers, Maximize2, Minimize2 } from 'lucide-re
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { UnitLayers, type MapProps } from './UnitLayers';
+import { NeighbourhoodPanel, POI_CATEGORY_META } from './NeighbourhoodPanel';
+import type { EstatePoisData, PoiCategory, PoiItem } from '../types';
 
 import { maps } from '../mapProjection';
 const modes = ["streetMap", "locationPlan", "mapOverlay"] as const;
 type Mode = typeof modes[number];
+const POI_CATS: PoiCategory[] = ['transit', 'daily', 'school', 'leisure', 'nuisance'];
 export default function LocationMap(props: MapProps) {
   const {estate} = props;
   const {bounds,site,page,buildings,hasBrochurePlates} = maps[estate.slug];
@@ -24,6 +27,62 @@ export default function LocationMap(props: MapProps) {
   const [imageError, setImageError] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [outside, setOutside] = useState(false);
+  const [pois, setPois] = useState<EstatePoisData | null>(null);
+  const [poiCats, setPoiCats] = useState<Record<PoiCategory, boolean>>({
+    transit: true,
+    daily: false,
+    school: false,
+    leisure: false,
+    nuisance: false,
+  });
+  const poiMarkersRef = useRef<Map<string, L.CircleMarker>>(new Map());
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}data/estates/${estate.slug}/pois.json`, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => setPois(data))
+      .catch(() => {});
+    return () => controller.abort();
+  }, [estate.slug]);
+
+  useEffect(() => {
+    if (!ready || !pois) return;
+    const group = L.layerGroup().addTo(ready);
+    const markerMap = new Map<string, L.CircleMarker>();
+    for (const item of pois.items) {
+      if (!poiCats[item.category]) continue;
+      const color = POI_CATEGORY_META[item.category].color;
+      const marker = L.circleMarker([item.lat, item.lng], {
+        radius: 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 0.92,
+      }).addTo(group);
+      marker.bindTooltip(
+        `${item.name} · ${item.distanceM}m (${item.walkMin}${t('walkMinutesSuffix')})`,
+        { direction: 'top' },
+      );
+      markerMap.set(item.id, marker);
+    }
+    poiMarkersRef.current = markerMap;
+    return () => {
+      group.remove();
+      poiMarkersRef.current.clear();
+    };
+  }, [ready, pois, poiCats]);
+
+  function handleFocusPoi(item: PoiItem) {
+    setPoiCats((prev) => (prev[item.category] ? prev : { ...prev, [item.category]: true }));
+    if (ready) {
+      ready.setView([item.lat, item.lng], Math.max(ready.getZoom(), 16.5), { animate: true });
+      window.setTimeout(() => {
+        poiMarkersRef.current.get(item.id)?.openTooltip();
+      }, 180);
+    }
+    container.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 
   useEffect(() => {
     const el = container.current!;
@@ -118,12 +177,34 @@ export default function LocationMap(props: MapProps) {
       {offline && hasBrochurePlates && <p role="status">{t('streetMapUnavailable')}</p>}
       {imageError && <p role="alert">{t('locationPlanUnavailable')}</p>}
       {outside && mode !== "streetMap" && hasBrochurePlates && <button className="pick-btn" onClick={reset}>{t('outsidePlan')}</button>}
+      {pois && (
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('poiLayersTitle')}>
+          <span className="text-[11px] font-semibold text-[var(--text-muted)]">{t('poiLayersTitle')}:</span>
+          {POI_CATS.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={poiCats[cat]}
+              onClick={() => setPoiCats((prev) => ({ ...prev, [cat]: !prev[cat] }))}
+              className="pick-btn inline-flex items-center gap-1 text-[11px]"
+            >
+              <span
+                className="inline-block h-2 w-2 rounded-full"
+                style={{ backgroundColor: POI_CATEGORY_META[cat].color }}
+                aria-hidden="true"
+              />
+              <span>{t(POI_CATEGORY_META[cat].labelKey)}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div ref={container} className="relative isolate z-0 h-[clamp(420px,72vh,740px)] rounded-lg border border-[var(--border-subtle)] bg-slate-100 text-slate-900 fullscreen:h-full"
         style={fullscreen ? { height: 'calc(100dvh - 12rem)' } : undefined} aria-label={estate.name+t('nearbyStreets')}/>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span>{t('mapDisclaimer')}</span>
         <a className="inline-flex items-center gap-1 text-[var(--accent)]" href={"https://www.google.com/maps/search/?api=1&query="+site.join(",")} target="_blank" rel="noreferrer">Google Maps <ExternalLink size={13}/></a>
       </div>
+      <NeighbourhoodPanel slug={estate.slug} pois={pois} onFocusPoi={handleFocusPoi} />
       {hasBrochurePlates && <details>
         <summary className="cursor-pointer font-semibold">{t('mapSources')}</summary>
         <img loading="lazy" className="my-2 w-full max-w-2xl rounded-md" src={base+'legend.png'} alt={estate.name+t('locationLegend')}/>

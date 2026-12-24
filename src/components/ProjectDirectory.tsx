@@ -1,5 +1,6 @@
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight, Clock, GraduationCap, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { ESTATE_COMMUTE, WORK_HUBS, type WorkHubId } from '../data/commute';
 import { ESTATE_COLORS } from '../estateColors';
 import { english, statusCount, t, updateTime } from '../i18n';
 import { SCHEME_CATEGORIES, SCHEMES } from '../schemes';
@@ -21,6 +22,8 @@ export function ProjectDirectory({
 }: ProjectDirectoryProps) {
   const [category, setCategory] = useState<'all' | SchemeCategory>('all');
   const [query, setQuery] = useState('');
+  const [workHub, setWorkHub] = useState<'' | WorkHubId>('');
+  const [sortCommute, setSortCommute] = useState(false);
 
   const availableCategories = useMemo(() => {
     const present = new Set<SchemeCategory>(
@@ -45,9 +48,17 @@ export function ProjectDirectory({
               .includes(normalizedQuery),
           );
       if (!filteredEstates.length) return null;
-      return { cfg, group, estates: filteredEstates };
+      const ordered =
+        workHub && sortCommute
+          ? [...filteredEstates].sort(
+              (a, b) =>
+                (ESTATE_COMMUTE[a.slug]?.hubs[workHub].minutes ?? 999) -
+                (ESTATE_COMMUTE[b.slug]?.hubs[workHub].minutes ?? 999),
+            )
+          : filteredEstates;
+      return { cfg, group, estates: ordered };
     }).filter((s): s is NonNullable<typeof s> => Boolean(s));
-  }, [schemes, category, normalizedQuery]);
+  }, [schemes, category, normalizedQuery, workHub, sortCommute]);
 
   const totalProjects = estatesIndex?.estates.length ?? 0;
 
@@ -84,6 +95,39 @@ export function ProjectDirectory({
                 {t(cat.labelKey)}
               </button>
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 text-xs">
+              <span className="text-[var(--text-muted)]">{t('workHubLabel')}</span>
+              <select
+                aria-label={t('workHubLabel')}
+                value={workHub}
+                onChange={(e) => {
+                  const next = e.target.value as '' | WorkHubId;
+                  setWorkHub(next);
+                  if (!next) setSortCommute(false);
+                }}
+                className="pick-input"
+              >
+                <option value="">{t('workHubAny')}</option>
+                {WORK_HUBS.map((hub) => (
+                  <option key={hub.id} value={hub.id}>
+                    {english ? hub.nameEn : hub.nameZh}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {workHub && (
+              <button
+                type="button"
+                aria-pressed={sortCommute}
+                onClick={() => setSortCommute((v) => !v)}
+                className="pick-btn text-xs"
+              >
+                {t('sortByCommute')}
+              </button>
+            )}
           </div>
 
           <div className="relative flex-1 sm:max-w-xs">
@@ -196,6 +240,24 @@ export function ProjectDirectory({
                           {english && est.nameEn && est.nameEn !== est.name ? `${est.nameEn} · ` : ''}
                           {est.address}
                         </p>
+                        {ESTATE_COMMUTE[est.slug] && (
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 font-semibold text-violet-800 dark:bg-violet-950/70 dark:text-violet-200">
+                              <GraduationCap className="h-3 w-3" aria-hidden="true" />
+                              {english ? `Net ${ESTATE_COMMUTE[est.slug]!.schoolNet}` : `${ESTATE_COMMUTE[est.slug]!.schoolNet}${t('schoolNetSuffix')}`}
+                            </span>
+                            {workHub && (() => {
+                              const leg = ESTATE_COMMUTE[est.slug]!.hubs[workHub];
+                              const hub = WORK_HUBS.find((h) => h.id === workHub);
+                              return (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 font-semibold text-blue-800 dark:bg-blue-950/70 dark:text-blue-200">
+                                  <Clock className="h-3 w-3" aria-hidden="true" />
+                                  {t('commuteMinutesApprox', { min: leg.minutes })} → {english ? hub?.nameEn : hub?.nameZh}
+                                </span>
+                              );
+                            })()}
+                          </div>
+                        )}
                       </div>
 
                       <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3">

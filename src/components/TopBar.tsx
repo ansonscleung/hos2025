@@ -1,4 +1,4 @@
-import { Building2, Globe, LayoutGrid, Map as MapIcon, Search, Star } from 'lucide-react';
+import { Building2, Calculator, Globe, LayoutGrid, Map as MapIcon, Search, Star } from 'lucide-react';
 import { SCHEMES } from '../schemes';
 import { english, statusCount, switchLanguage, t } from '../i18n';
 import type { View } from '../selection';
@@ -25,6 +25,7 @@ export function TopBar({
     ['home', t('projectsDirectory'), LayoutGrid],
     ...(activeSlug ? ([['plan', t('floorPlans'), MapIcon] as const]) : []),
     ['search', t('searchAllCourts'), Search],
+    ['budget', t('budgetCalculator'), Calculator],
     ['saved', t('shortlist'), Star],
   ];
 

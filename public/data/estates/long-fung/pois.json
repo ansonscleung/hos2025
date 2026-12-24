@@ -1,0 +1,338 @@
+{
+  "slug": "long-fung",
+  "schoolNet": {
+    "primaryCode": "72",
+    "districtZh": "元朗西（天水圍／屏山）",
+    "districtEn": "Yuen Long West (Tin Shui Wai / Ping Shan)"
+  },
+  "nearestNoiseRoute": {
+    "name": "朗屏路",
+    "distanceM": 140
+  },
+  "items": [
+    {
+      "id": "transit-0",
+      "name": "朗屏邨巴士總站",
+      "category": "transit",
+      "lat": 22.450544,
+      "lng": 114.022894,
+      "distanceM": 432,
+      "walkMin": 7
+    },
+    {
+      "id": "transit-1",
+      "name": "港鐵朗屏站",
+      "category": "transit",
+      "lat": 22.44781,
+      "lng": 114.02521,
+      "distanceM": 710,
+      "walkMin": 12
+    },
+    {
+      "id": "transit-2",
+      "name": "朗屏站巴士總站",
+      "category": "transit",
+      "lat": 22.449321,
+      "lng": 114.027066,
+      "distanceM": 861,
+      "walkMin": 14
+    },
+    {
+      "id": "transit-3",
+      "name": "朗天路公共運輸交匯處",
+      "category": "transit",
+      "lat": 22.440569,
+      "lng": 114.015293,
+      "distanceM": 1104,
+      "walkMin": 18
+    },
+    {
+      "id": "transit-4",
+      "name": "港鐵天水圍站",
+      "category": "transit",
+      "lat": 22.447885,
+      "lng": 114.004474,
+      "distanceM": 1486,
+      "walkMin": 25
+    },
+    {
+      "id": "daily-5",
+      "name": "朗屏商場",
+      "category": "daily",
+      "lat": 22.450297,
+      "lng": 114.023132,
+      "distanceM": 454,
+      "walkMin": 8
+    },
+    {
+      "id": "daily-6",
+      "name": "富來商場",
+      "category": "daily",
+      "lat": 22.447355,
+      "lng": 114.023795,
+      "distanceM": 598,
+      "walkMin": 10
+    },
+    {
+      "id": "daily-7",
+      "name": "元朗廣場",
+      "category": "daily",
+      "lat": 22.445043,
+      "lng": 114.024139,
+      "distanceM": 782,
+      "walkMin": 13
+    },
+    {
+      "id": "daily-8",
+      "name": "喜利商場",
+      "category": "daily",
+      "lat": 22.444775,
+      "lng": 114.025372,
+      "distanceM": 896,
+      "walkMin": 15
+    },
+    {
+      "id": "daily-9",
+      "name": "朗天商場",
+      "category": "daily",
+      "lat": 22.44223,
+      "lng": 114.015514,
+      "distanceM": 923,
+      "walkMin": 15
+    },
+    {
+      "id": "daily-10",
+      "name": "駿佳廣場",
+      "category": "daily",
+      "lat": 22.448817,
+      "lng": 114.028154,
+      "distanceM": 978,
+      "walkMin": 16
+    },
+    {
+      "id": "daily-11",
+      "name": "大橋街市",
+      "category": "daily",
+      "lat": 22.445362,
+      "lng": 114.027234,
+      "distanceM": 1015,
+      "walkMin": 17
+    },
+    {
+      "id": "daily-12",
+      "name": "朗壹廣場",
+      "category": "daily",
+      "lat": 22.450723,
+      "lng": 114.02911,
+      "distanceM": 1071,
+      "walkMin": 18
+    },
+    {
+      "id": "daily-13",
+      "name": "御庭居商場",
+      "category": "daily",
+      "lat": 22.440674,
+      "lng": 114.021655,
+      "distanceM": 1076,
+      "walkMin": 18
+    },
+    {
+      "id": "daily-14",
+      "name": "興隆商場",
+      "category": "daily",
+      "lat": 22.444932,
+      "lng": 114.027651,
+      "distanceM": 1076,
+      "walkMin": 18
+    },
+    {
+      "id": "school-15",
+      "name": "穆民國際小學",
+      "category": "school",
+      "lat": 22.449776,
+      "lng": 114.018872,
+      "distanceM": 29,
+      "walkMin": 1
+    },
+    {
+      "id": "school-16",
+      "name": "博愛醫院鄧佩瓊紀念中學",
+      "category": "school",
+      "lat": 22.449145,
+      "lng": 114.021505,
+      "distanceM": 301,
+      "walkMin": 5
+    },
+    {
+      "id": "school-17",
+      "name": "東華三院盧幹庭紀念中學",
+      "category": "school",
+      "lat": 22.449452,
+      "lng": 114.021624,
+      "distanceM": 304,
+      "walkMin": 5
+    },
+    {
+      "id": "school-18",
+      "name": "聖公會靈愛小學",
+      "category": "school",
+      "lat": 22.445972,
+      "lng": 114.021408,
+      "distanceM": 525,
+      "walkMin": 9
+    },
+    {
+      "id": "school-19",
+      "name": "元朗朗屏邨東莞學校",
+      "category": "school",
+      "lat": 22.45157,
+      "lng": 114.023574,
+      "distanceM": 527,
+      "walkMin": 9
+    },
+    {
+      "id": "school-20",
+      "name": "元朗天主教中學",
+      "category": "school",
+      "lat": 22.445361,
+      "lng": 114.021027,
+      "distanceM": 566,
+      "walkMin": 9
+    },
+    {
+      "id": "school-21",
+      "name": "博愛醫院歷屆總理聯誼會梁省德學校",
+      "category": "school",
+      "lat": 22.449061,
+      "lng": 114.024412,
+      "distanceM": 594,
+      "walkMin": 10
+    },
+    {
+      "id": "school-22",
+      "name": "光明學校",
+      "category": "school",
+      "lat": 22.444799,
+      "lng": 114.020203,
+      "distanceM": 596,
+      "walkMin": 10
+    },
+    {
+      "id": "school-23",
+      "name": "香港聖公會聖馬提亞堂暨肖珍幼稚園",
+      "category": "school",
+      "lat": 22.445543,
+      "lng": 114.021966,
+      "distanceM": 596,
+      "walkMin": 10
+    },
+    {
+      "id": "school-24",
+      "name": "元朗朗屏邨惠州學校",
+      "category": "school",
+      "lat": 22.44983,
+      "lng": 114.024815,
+      "distanceM": 626,
+      "walkMin": 10
+    },
+    {
+      "id": "leisure-25",
+      "name": "元朗賽馬會健康院",
+      "category": "leisure",
+      "lat": 22.445608,
+      "lng": 114.022643,
+      "distanceM": 632,
+      "walkMin": 11
+    },
+    {
+      "id": "leisure-26",
+      "name": "元朗賽馬會家庭醫學診所",
+      "category": "leisure",
+      "lat": 22.445536,
+      "lng": 114.023101,
+      "distanceM": 669,
+      "walkMin": 11
+    },
+    {
+      "id": "leisure-27",
+      "name": "博愛醫院元朗商會極限運動場",
+      "category": "leisure",
+      "lat": 22.443556,
+      "lng": 114.018524,
+      "distanceM": 715,
+      "walkMin": 12
+    },
+    {
+      "id": "leisure-28",
+      "name": "元朗公園",
+      "category": "leisure",
+      "lat": 22.443309,
+      "lng": 114.018987,
+      "distanceM": 742,
+      "walkMin": 12
+    },
+    {
+      "id": "leisure-29",
+      "name": "元朗游泳池",
+      "category": "leisure",
+      "lat": 22.441625,
+      "lng": 114.021309,
+      "distanceM": 965,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-30",
+      "name": "東頭工業區遊樂場",
+      "category": "leisure",
+      "lat": 22.449451,
+      "lng": 114.030008,
+      "distanceM": 1162,
+      "walkMin": 19
+    },
+    {
+      "id": "leisure-31",
+      "name": "天水圍游泳池及體育館",
+      "category": "leisure",
+      "lat": 22.455547,
+      "lng": 114.007059,
+      "distanceM": 1349,
+      "walkMin": 22
+    },
+    {
+      "id": "leisure-32",
+      "name": "天水圍體育館",
+      "category": "leisure",
+      "lat": 22.45492,
+      "lng": 114.006632,
+      "distanceM": 1359,
+      "walkMin": 23
+    },
+    {
+      "id": "leisure-33",
+      "name": "仁濟醫院第廿四屆董事局社會服務中心",
+      "category": "leisure",
+      "lat": 22.450471,
+      "lng": 114.00081,
+      "distanceM": 1846,
+      "walkMin": 31
+    },
+    {
+      "id": "nuisance-34",
+      "name": "橋樂坊垃圾收集站",
+      "category": "nuisance",
+      "lat": 22.445778,
+      "lng": 114.026712,
+      "distanceM": 945,
+      "walkMin": 16
+    },
+    {
+      "id": "nuisance-35",
+      "name": "仁樂坊垃圾收集站",
+      "category": "nuisance",
+      "lat": 22.443536,
+      "lng": 114.02652,
+      "distanceM": 1075,
+      "walkMin": 18
+    }
+  ]
+}

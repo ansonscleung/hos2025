@@ -1,0 +1,311 @@
+{
+  "slug": "ying-fai",
+  "schoolNet": {
+    "primaryCode": "95",
+    "districtZh": "西貢區（將軍澳）",
+    "districtEn": "Sai Kung (Tseung Kwan O)"
+  },
+  "nearestNoiseRoute": {
+    "name": "影業路",
+    "distanceM": 61
+  },
+  "items": [
+    {
+      "id": "transit-0",
+      "name": "港鐵寶琳站",
+      "category": "transit",
+      "lat": 22.321684,
+      "lng": 114.258568,
+      "distanceM": 774,
+      "walkMin": 13
+    },
+    {
+      "id": "transit-1",
+      "name": "港鐵坑口站",
+      "category": "transit",
+      "lat": 22.316913,
+      "lng": 114.263499,
+      "distanceM": 838,
+      "walkMin": 14
+    },
+    {
+      "id": "transit-2",
+      "name": "坑口站巴士上落客區",
+      "category": "transit",
+      "lat": 22.315349,
+      "lng": 114.26481,
+      "distanceM": 987,
+      "walkMin": 16
+    },
+    {
+      "id": "transit-3",
+      "name": "港鐵將軍澳站",
+      "category": "transit",
+      "lat": 22.307791,
+      "lng": 114.261009,
+      "distanceM": 1880,
+      "walkMin": 31
+    },
+    {
+      "id": "daily-4",
+      "name": "銀線灣購物中心",
+      "category": "daily",
+      "lat": 22.324193,
+      "lng": 114.271068,
+      "distanceM": 566,
+      "walkMin": 9
+    },
+    {
+      "id": "daily-5",
+      "name": "景林商場",
+      "category": "daily",
+      "lat": 22.320698,
+      "lng": 114.261143,
+      "distanceM": 600,
+      "walkMin": 10
+    },
+    {
+      "id": "daily-6",
+      "name": "欣明苑商場",
+      "category": "daily",
+      "lat": 22.324457,
+      "lng": 114.258995,
+      "distanceM": 677,
+      "walkMin": 11
+    },
+    {
+      "id": "daily-7",
+      "name": "銀線灣廣場",
+      "category": "daily",
+      "lat": 22.320812,
+      "lng": 114.271785,
+      "distanceM": 744,
+      "walkMin": 12
+    },
+    {
+      "id": "daily-8",
+      "name": "明德商場",
+      "category": "daily",
+      "lat": 22.316142,
+      "lng": 114.268324,
+      "distanceM": 940,
+      "walkMin": 16
+    },
+    {
+      "id": "daily-9",
+      "name": "寶林商場",
+      "category": "daily",
+      "lat": 22.325151,
+      "lng": 114.256011,
+      "distanceM": 989,
+      "walkMin": 16
+    },
+    {
+      "id": "daily-10",
+      "name": "南豐廣場",
+      "category": "daily",
+      "lat": 22.314938,
+      "lng": 114.263975,
+      "distanceM": 1042,
+      "walkMin": 17
+    },
+    {
+      "id": "daily-11",
+      "name": "寶林街市",
+      "category": "daily",
+      "lat": 22.325349,
+      "lng": 114.255127,
+      "distanceM": 1081,
+      "walkMin": 18
+    },
+    {
+      "id": "daily-12",
+      "name": "慧安商場",
+      "category": "daily",
+      "lat": 22.323507,
+      "lng": 114.253821,
+      "distanceM": 1211,
+      "walkMin": 20
+    },
+    {
+      "id": "school-13",
+      "name": "保良局甲子年中學",
+      "category": "school",
+      "lat": 22.3198,
+      "lng": 114.266048,
+      "distanceM": 493,
+      "walkMin": 8
+    },
+    {
+      "id": "school-14",
+      "name": "比諾創意幼稚園",
+      "category": "school",
+      "lat": 22.320076,
+      "lng": 114.267606,
+      "distanceM": 506,
+      "walkMin": 8
+    },
+    {
+      "id": "school-15",
+      "name": "港澳信義會小學",
+      "category": "school",
+      "lat": 22.319788,
+      "lng": 114.267041,
+      "distanceM": 515,
+      "walkMin": 9
+    },
+    {
+      "id": "school-16",
+      "name": "聖雲仙小學",
+      "category": "school",
+      "lat": 22.319995,
+      "lng": 114.269052,
+      "distanceM": 591,
+      "walkMin": 10
+    },
+    {
+      "id": "school-17",
+      "name": "將軍澳官立中學",
+      "category": "school",
+      "lat": 22.325707,
+      "lng": 114.259853,
+      "distanceM": 610,
+      "walkMin": 10
+    },
+    {
+      "id": "school-18",
+      "name": "香海正覺蓮社佛教黃藻森學校",
+      "category": "school",
+      "lat": 22.320387,
+      "lng": 114.26073,
+      "distanceM": 655,
+      "walkMin": 11
+    },
+    {
+      "id": "school-19",
+      "name": "景林天主教小學",
+      "category": "school",
+      "lat": 22.320642,
+      "lng": 114.260199,
+      "distanceM": 681,
+      "walkMin": 11
+    },
+    {
+      "id": "school-20",
+      "name": "港澳信義會慕德中學",
+      "category": "school",
+      "lat": 22.317937,
+      "lng": 114.266957,
+      "distanceM": 712,
+      "walkMin": 12
+    },
+    {
+      "id": "school-21",
+      "name": "將軍澳官立小學",
+      "category": "school",
+      "lat": 22.318068,
+      "lng": 114.263495,
+      "distanceM": 715,
+      "walkMin": 12
+    },
+    {
+      "id": "school-22",
+      "name": "天主教鳴遠中學",
+      "category": "school",
+      "lat": 22.317868,
+      "lng": 114.264058,
+      "distanceM": 722,
+      "walkMin": 12
+    },
+    {
+      "id": "leisure-23",
+      "name": "將軍澳賽馬會診所",
+      "category": "leisure",
+      "lat": 22.32523,
+      "lng": 114.259525,
+      "distanceM": 631,
+      "walkMin": 11
+    },
+    {
+      "id": "leisure-24",
+      "name": "將軍澳醫院",
+      "category": "leisure",
+      "lat": 22.318703,
+      "lng": 114.269446,
+      "distanceM": 731,
+      "walkMin": 12
+    },
+    {
+      "id": "leisure-25",
+      "name": "坑口體育館",
+      "category": "leisure",
+      "lat": 22.317361,
+      "lng": 114.26829,
+      "distanceM": 811,
+      "walkMin": 14
+    },
+    {
+      "id": "leisure-26",
+      "name": "將軍澳游泳池",
+      "category": "leisure",
+      "lat": 22.318102,
+      "lng": 114.260852,
+      "distanceM": 835,
+      "walkMin": 14
+    },
+    {
+      "id": "leisure-27",
+      "name": "將軍澳公共圖書館",
+      "category": "leisure",
+      "lat": 22.318176,
+      "lng": 114.259414,
+      "distanceM": 922,
+      "walkMin": 15
+    },
+    {
+      "id": "leisure-28",
+      "name": "寶康公園",
+      "category": "leisure",
+      "lat": 22.31914,
+      "lng": 114.257905,
+      "distanceM": 969,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-29",
+      "name": "將軍澳體育館",
+      "category": "leisure",
+      "lat": 22.317403,
+      "lng": 114.259568,
+      "distanceM": 976,
+      "walkMin": 16
+    },
+    {
+      "id": "leisure-30",
+      "name": "寶林體育館",
+      "category": "leisure",
+      "lat": 22.32588,
+      "lng": 114.255129,
+      "distanceM": 1090,
+      "walkMin": 18
+    },
+    {
+      "id": "leisure-31",
+      "name": "寶翠公園",
+      "category": "leisure",
+      "lat": 22.324693,
+      "lng": 114.254322,
+      "distanceM": 1158,
+      "walkMin": 19
+    },
+    {
+      "id": "leisure-32",
+      "name": "坑口文曲里公園",
+      "category": "leisure",
+      "lat": 22.313605,
+      "lng": 114.265526,
+      "distanceM": 1177,
+      "walkMin": 20
+    }
+  ]
+}

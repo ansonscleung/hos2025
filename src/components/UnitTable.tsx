@@ -1,9 +1,10 @@
 import { t, formatAddress, flatCount } from '../i18n';
+import { calcPurchaseBreakdown, type BudgetSettings } from '../finance';
 import { StarButton } from './Shortlist';
 import { keyOf } from '../selection';
 import { useState } from 'react';
 import { unitType } from '../unitType';
-import type { MergedUnit, SortColumn, SortDirection } from '../types';
+import type { MergedUnit, SortColumn, SortDirection, WestSunGrade } from '../types';
 
 interface UnitTableProps {
   cross: boolean;
@@ -17,7 +18,15 @@ interface UnitTableProps {
   onSort: (col: SortColumn) => void;
   onSelectUnit: (unit: MergedUnit) => void;
   announcement: string;
+  budget?: BudgetSettings;
 }
+
+const WEST_SUN_BADGE: Record<WestSunGrade, { key: 'westSunGrade0' | 'westSunGrade1' | 'westSunGrade2' | 'westSunGrade3'; cls: string }> = {
+  0: { key: 'westSunGrade0', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200' },
+  1: { key: 'westSunGrade1', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-200' },
+  2: { key: 'westSunGrade2', cls: 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200' },
+  3: { key: 'westSunGrade3', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-200' },
+};
 
 const HEADERS: { key: SortColumn; label: string }[] = [
   { key: 'floor', label: t('flat') },
@@ -31,6 +40,7 @@ const QUICK_SORT_BUTTONS: { key: SortColumn; label: string }[] = [
   { key: 'price', label: t('price') },
   { key: 'pricePerSqft', label: t('pricePerSqFt') },
   { key: 'areaSqft', label: t('area') },
+  { key: 'westSun', label: t('westSunSortLabel') },
   { key: 'saleDate', label: t('transactionDate') },
 ];
 
@@ -48,8 +58,10 @@ export function UnitTable({
   onSort,
   onSelectUnit,
   announcement,
+  budget,
 }: UnitTableProps) {
   const [limit,setLimit] = useState(100);
+  const hasSunlight = units.some(u => u.sunlight !== undefined);
   return (
     <section aria-label={t('priceAndStatus')} className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -60,6 +72,7 @@ export function UnitTable({
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t('quickSort')}>
           {QUICK_SORT_BUTTONS.map((btn) => {
             if (btn.key === 'saleDate' && !units.some(u => u.status === 'sold')) return null;
+            if (btn.key === 'westSun' && !hasSunlight) return null;
             const active = sortColumn === btn.key;
             const arrow = active ? (sortDirection === 'ascending' ? ' ▲' : ' ▼') : '';
             return (
@@ -162,6 +175,11 @@ export function UnitTable({
                           <span>{t('windows')} <strong className="font-medium text-[var(--text-main)]">{u.windowDir}</strong></span>
                           {u.positionDir && <span>{t('position')} <strong className="font-medium text-[var(--text-main)]">{t('buildingPrefix')}{u.positionDir}{t('sideSuffix')}</strong></span>}
                         </> : shortOrientation(u.orientation)}
+                        {u.sunlight && (
+                          <span className={`inline-flex items-center rounded px-1.5 py-0 text-[10px] font-semibold ${WEST_SUN_BADGE[u.sunlight.grade].cls}`}>
+                            {t(WEST_SUN_BADGE[u.sunlight.grade].key)}
+                          </span>
+                        )}
                         {u.status === 'sold' && <span className="tabular-nums">
                           {u.transaction ? <time dateTime={u.transaction.date}>{t('saleDateLabel', { date: u.transaction.date })}</time> :
                             u.registerUrl ? t('awaitingTransactionDate') : t('historyUnavailable')}
@@ -170,6 +188,17 @@ export function UnitTable({
                     </td>
                     <td className="col-price">
                       <span className="font-semibold">HK${u.price.toLocaleString()}</span>
+                      {budget?.enabled && (() => {
+                        const tier = calcPurchaseBreakdown(u.price, u.areaSqft, budget).tier;
+                        const label = tier === 'comfortable' ? t('tierComfortable') : tier === 'tight' ? t('tierTight') : t('tierOver');
+                        const cls = tier === 'comfortable'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200'
+                          : tier === 'tight'
+                            ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200'
+                            : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-200';
+                        const icon = tier === 'comfortable' ? '✓' : tier === 'tight' ? '!' : '✕';
+                        return <span className={`ml-1.5 inline-flex items-center gap-0.5 rounded px-1 py-0 text-[10px] font-bold ${cls}`}>{icon}{label}</span>;
+                      })()}
                       <span className="ml-1.5 text-xs text-[var(--text-muted)]">
                         ${u.pricePerSqft.toLocaleString()}{t('perSqFt')}
                         {u.slug === 'hemma-sapphire' && u.priceListNo ? ` · №${u.priceListNo}` : ''}

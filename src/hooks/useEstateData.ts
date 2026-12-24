@@ -12,6 +12,7 @@ import type {
   SchemeCategory,
   SchemeId,
   StatusData,
+  SunlightData,
   Register,
   UnitsData,
 } from '../types';
@@ -19,6 +20,7 @@ import type {
 interface EstateBundle {
   estateNames: MergedUnit['estateNames'];
   register: Register | null;
+  sunlight: SunlightData | null;
   unitsData: UnitsData;
   statusData: StatusData;
   floorplanCoords: FloorplanCoordsData;
@@ -217,11 +219,12 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
   const base = import.meta.env.BASE_URL;
   const prefix = `${base}data/estates/${activeSlug}`;
   const version = '?v=' + (revision ?? 'legacy');
-  const [uRes, sRes, fRes, registerRes] = await Promise.all([
+  const [uRes, sRes, fRes, registerRes, sunRes] = await Promise.all([
     fetch(`${prefix}/units.json`),
     fetch(`${prefix}/status.json` + version),
     fetch(`${prefix}/floorplan_coords.json`),
     fetch(`${prefix}/transactions.json` + version).catch(() => null),
+    fetch(`${prefix}/sunlight.json`).catch(() => null),
   ]);
   if (!uRes.ok || !sRes.ok || !fRes.ok) {
     throw new Error(english ? `Cannot load ${activeSlug} data.` : `無法讀取 ${activeSlug} 屋苑資料檔。`);
@@ -240,8 +243,9 @@ async function fetchBundle({slug: activeSlug, revision}: EstateIndexEntry) {
     throw new Error(t('salesIncomplete'));
   }
   const register: Register | null = registerRes?.ok ? await registerRes.json().catch(() => null) : null;
+  const sunlight: SunlightData | null = sunRes?.ok ? await sunRes.json().catch(() => null) : null;
   if (!register) bundles.delete(activeSlug);
-  const loaded: EstateBundle = { estateNames, unitsData, statusData, floorplanCoords, register };
+  const loaded: EstateBundle = { estateNames, unitsData, statusData, floorplanCoords, register, sunlight };
   return loaded;
 }
 
@@ -267,6 +271,17 @@ function mergeBundle(bundle: EstateBundle | null, meta?: EstateIndexEntry | null
       const reopened = history?.filter(event => event.status === 'available').at(-1);
       const active = transactions?.filter(row => !row.cancelled &&
         (!reopened || row.date >= reopened.asOf.slice(0,10)));
+      const sunTuple = bundle.sunlight?.units?.[u.id];
+      const sunlight = sunTuple
+        ? {
+            summerAm: sunTuple[0],
+            summerPm: sunTuple[1],
+            equinoxPm: sunTuple[2],
+            winterAm: sunTuple[3],
+            winterPm: sunTuple[4],
+            grade: sunTuple[5],
+          }
+        : undefined;
       const item: MergedUnit = {
         transactions,
         transaction: (status === 'sold' || status === 'selected') && active?.length === 1 ? active[0] : undefined,
@@ -284,6 +299,7 @@ function mergeBundle(bundle: EstateBundle | null, meta?: EstateIndexEntry | null
         windowDir: coord?.windowDir || '',
         orientation: coord?.orientation || t('pendingAnnotation'),
         viewNote: coord?.viewNote || '',
+        sunlight,
       };
       map.set(u.id, item);
 

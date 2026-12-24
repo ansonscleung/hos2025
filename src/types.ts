@@ -176,6 +176,50 @@ export interface Register {
   units: Record<string, Transaction[]>;
 }
 
+export type WestSunGrade = 0 | 1 | 2 | 3;
+
+export interface UnitSunlight {
+  summerAm: number;
+  summerPm: number;
+  equinoxPm: number;
+  winterAm: number;
+  winterPm: number;
+  grade: WestSunGrade;
+}
+
+export interface SunlightData {
+  version: number;
+  stepMin: number;
+  dates: { summer: string; equinox: string; winter: string };
+  units: Record<string, [number, number, number, number, number, WestSunGrade]>;
+}
+
+export type PoiCategory = 'transit' | 'daily' | 'school' | 'leisure' | 'nuisance';
+
+export interface PoiItem {
+  id: string;
+  name: string;
+  category: PoiCategory;
+  lat: number;
+  lng: number;
+  distanceM: number;
+  walkMin: number;
+}
+
+export interface EstatePoisData {
+  slug: EstateSlug;
+  schoolNet: {
+    primaryCode: string;
+    districtZh: string;
+    districtEn: string;
+  };
+  nearestNoiseRoute: {
+    name: string;
+    distanceM: number;
+  } | null;
+  items: PoiItem[];
+}
+
 export interface MergedUnit extends UnitPriceRecord {
   transaction?: Transaction;
   registerUrl?: string;
@@ -192,7 +236,8 @@ export interface MergedUnit extends UnitPriceRecord {
   windowDir: string;
   orientation: string;
   viewNote: string;
+  sunlight?: UnitSunlight;
 }
 
-export type SortColumn = 'floor' | 'unit' | 'areaSqft' | 'price' | 'pricePerSqft' | 'status' | 'saleDate';
+export type SortColumn = 'floor' | 'unit' | 'areaSqft' | 'price' | 'pricePerSqft' | 'status' | 'saleDate' | 'westSun';
 export type SortDirection = 'ascending' | 'descending';
