@@ -1,0 +1,127 @@
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { english } from '../i18n';
+
+type Ring = [number, number][];
+type Wall = Ring[];
+type Props = {
+  estate: string;
+  plan: string;
+  image: string;
+  unit: number;
+  points: Ring;
+  scale: number;
+  close: () => void;
+};
+
+function Model({ walls, points, scale }: Pick<Props, 'points' | 'scale'> & { walls: Wall[] }) {
+  const host = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const el = host.current!;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+    } catch {
+      setFailed(true);
+      return;
+    }
+    el.append(renderer.domElement);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0xeaf0f5);
+    const scene = new THREE.Scene();
+    const vectors = (ring: Ring) => ring.map(([x,y]) => new THREE.Vector2(x,-y));
+    const floor = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(vectors(points))),
+      new THREE.MeshBasicMaterial({ color: 0xd7c5ad, side: THREE.DoubleSide }));
+    scene.add(floor);
+    const shapes = walls.map(([outer,...holes]) => {
+      const shape = new THREE.Shape(vectors(outer));
+      shape.holes = holes.map(h => new THREE.Path(vectors(h)));
+      return shape;
+    });
+    const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shapes, {
+      depth: scale * 2.6, bevelEnabled: false,
+    }), new THREE.MeshStandardMaterial({ color: 0xd1e4ed }));
+    scene.add(mesh, new THREE.AmbientLight(0xffffff, 1.25));
+    const sun = new THREE.DirectionalLight(0xffffff, 2);
+    sun.position.set(-3, 4, 6);
+    scene.add(sun);
+    const bounds = new THREE.Box3().setFromObject(mesh);
+    const centre = bounds.getCenter(new THREE.Vector3());
+    const size = bounds.getSize(new THREE.Vector3()).length();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, size * 30);
+    camera.up.set(0, 0, 1);
+    camera.position.copy(centre).add(new THREE.Vector3(.45,-.75,1).normalize().multiplyScalar(size*1.55));
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(centre);
+    controls.maxPolarAngle = Math.PI/2;
+    controls.maxDistance = size * 10;
+    controls.update();
+    const render = () => renderer.render(scene, camera);
+    controls.addEventListener('change', render);
+    const observer = new ResizeObserver(() => {
+      const { clientWidth: w, clientHeight: h } = el;
+      if (!w || !h) return;
+      renderer.setSize(w,h);
+      camera.aspect = w/h;
+      camera.zoom = Math.min(1,w/h);
+      camera.updateProjectionMatrix();
+      render();
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      controls.dispose();
+      for (const obj of [floor,mesh]) {
+        obj.geometry.dispose();
+        obj.material.dispose();
+      }
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, [walls, points, scale]);
+  return <div className="min-h-0 flex-1" ref={host}>{failed && 'WebGL 2 unavailable'}</div>;
+}
+
+export default function WallPreview({ estate, plan, image, unit, points, scale, close }: Props) {
+  const [walls, setWalls] = useState<Wall[]>();
+  const [hidden, setHidden] = useState<number[]>([]);
+  const [model, setModel] = useState(false);
+  const [overlay, setOverlay] = useState(true);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}data/estates/${estate}/walls.json`, { signal: controller.signal })
+      .then(r => r.json()).then(data => setWalls(data[plan]?.[unit] ?? []))
+      .catch(() => { if (!controller.signal.aborted) setWalls([]); });
+    return () => controller.abort();
+  }, [estate, plan, unit]);
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+  const x = Math.min(...xs)-14, y = Math.min(...ys)-14;
+  const visible = walls?.filter((_,i) => !hidden.includes(i));
+  return <section className="absolute inset-0 z-20 flex flex-col bg-[var(--surface-card)]">
+    <div className="flex flex-wrap items-center gap-2 p-3 text-xs">
+      <button className="pick-btn" onClick={close}>{english ? 'Back to studio' : '返回工作室'}</button>
+      <button className="pick-btn" disabled={!model && !visible?.length} onClick={() => setModel(!model)}>
+        {model ? (english ? 'Check plan' : '核對原圖') : '3D'}
+      </button>
+      {!model && <>
+        <button className="pick-btn" onClick={() => setOverlay(!overlay)}>
+          {overlay ? (english ? 'Original' : '只看原圖') : (english ? 'Overlay' : '顯示牆身')}
+        </button>
+        <button className="pick-btn" onClick={() => setHidden([])}>{english ? 'Reset' : '還原'} ({hidden.length})</button>
+      </>}
+      <span>{model ? (english ? 'Drag to rotate · assumed height 2.6 m' : '拖動旋轉 · 假設牆高 2.6 米')
+        : (english ? 'Estimated walls · tap coloured areas to toggle temporarily' : '估算牆身 · 點選色塊可暫時剔除或還原')}</span>
+    </div>
+    {!walls ? '…' : !walls.length ? (english ? 'No walls detected' : '未能識別牆身') :
+      model && visible?.length ? <Model walls={visible} points={points} scale={scale}/> :
+      <svg className="min-h-0 w-full flex-1 bg-white" viewBox={[x,y,Math.max(...xs)-x+14,Math.max(...ys)-y+14].join(' ')}>
+        <image href={import.meta.env.BASE_URL + image} />
+        {overlay && walls.map((rings,i) => <path key={i} fillRule="evenodd"
+          d={rings.map(r => 'M'+r.join('L')+'Z').join(' ')}
+          fill={hidden.includes(i) ? '#ff4757' : '#00ceb6'} opacity=".8"
+          className="cursor-pointer" onClick={() => setHidden(prev => prev.includes(i) ? prev.filter(n => n!==i) : [...prev,i])}/>)}
+      </svg>}
+  </section>;
+}
