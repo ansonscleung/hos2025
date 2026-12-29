@@ -176,3 +176,15 @@ Traditional Chinese is the default. Select **English** or **繁體中文** in th
 Each English camelCase key in `src/messages.ts` has both a `zh-HK` and an `en` translation. For example, `t('salesBrochure')` displays either 售樓說明書 or Sales Brochure. Run `node scripts/test-i18n.mjs` to check both languages.
 
 Terminology follows the Hong Kong Housing Authority’s [English](https://hos.housingauthority.gov.hk/mini-site/hos2025/en/kai-yeung.html) and [繁體中文](https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/kai-yeung.html) HOS 2025 pages. English addresses follow the first page of each court’s price list.
+
+### 灝然 3D 牆身重建
+
+下載[灝然售樓說明書（2026-12-11）](https://hemmasapphire.hkhs.com/download/brochure/Hemma%20Sapphire_SB_20261211.pdf)，於 repo 根目錄執行以下指令。PDF 留在本機。
+
+```sh
+python -m pip install -r scripts/requirements-floorplans.txt
+python scripts/sapphire_vectors.py /path/to/HemmaSapphire.pdf
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+程式以現有 WebP 定位樓書裁切範圍，按底色向量及室號座標揀選單位。牆面按 PDF 填色向量重建，再以紅色尺寸線端點及附近標註校正可配對的距離。1A 座斜翼另用 31° 局部座標。門窗以成對框線及門弧推算。牆高 2.6 米、門窗頂 2.1 米及窗台 0.9 米屬示意值。若更新樓書版本，須核對頁碼、圖層色值、角度及尺寸。其他屋苑沿用 `scripts/extract_unit_walls.py` 的圖像估算。
