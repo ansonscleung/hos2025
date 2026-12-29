@@ -3,14 +3,16 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { english } from '../i18n';
 
-type Ring = [number, number][];
+import { unitFittings, type Ring, type Opening } from './unitFittings';
 type Wall = Ring[];
-type Opening = { points: Ring; door: boolean };
+type View = 'unit' | 'entrance' | 'balcony';
 type Layout = {
   walls: Wall[];
   floor: Ring;
   scale: number;
   faces?: number;
+  balcony?: Ring;
+  sideRails?: boolean[];
   openings?: Opening[];
 };
 type Props = {
@@ -23,7 +25,7 @@ type Props = {
   close: () => void;
 };
 
-function Model({ walls, floor: points, scale, openings }: Layout) {
+function Model({ walls, floor: points, scale, openings, balcony, sideRails, view }: Layout & { view: View }) {
   const host = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -56,6 +58,9 @@ function Model({ walls, floor: points, scale, openings }: Layout) {
       new THREE.MeshStandardMaterial({ color: 0x78c3d4, transparent: true, opacity: .36, depthWrite: false }),
     ];
     // The plan supplies the horizontal opening. Vertical heights are assumptions.
+    const fittings = unitFittings(scale);
+    if (openings && balcony && sideRails) fittings.balcony(balcony, sideRails);
+    scene.add(fittings.group);
     const pieces: THREE.Mesh[] = [];
     for (const opening of openings ?? []) {
       const shape = new THREE.Shape(vectors(opening.points));
@@ -68,6 +73,7 @@ function Model({ walls, floor: points, scale, openings }: Layout) {
         pieces.push(part);
       }
       addPiece(2.1, 2.6);
+      fittings.door(opening);
       if (!opening.door) {
         addPiece(0, .9);
         addPiece(.9, 2.1, true);
@@ -80,11 +86,28 @@ function Model({ walls, floor: points, scale, openings }: Layout) {
     const bounds = new THREE.Box3().setFromObject(mesh).expandByObject(floor);
     const centre = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3()).length();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, size * 30);
+    const camera = new THREE.PerspectiveCamera(40, 1, scale * .08, size * 15);
     camera.up.set(0, 0, 1);
     camera.position.copy(centre).add(new THREE.Vector3(.45,-.75,1).normalize().multiplyScalar(size*1.55));
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(centre);
+    const target = openings?.find(o => view === 'entrance' ? o.kind === 'entrance'
+      : view === 'balcony' && (o.kind === 'sliding' || o.kind === 'swing'));
+    if (target) {
+      const [a,b,c] = vectors(target.points);
+      const axis = a.distanceTo(b) > b.distanceTo(c) ? b.clone().sub(a) : c.clone().sub(b);
+      const normal = new THREE.Vector3(-axis.y, axis.x, 0).normalize();
+      const mid = a.clone().lerp(c,.5);
+      if (view === 'balcony' && balcony) {
+        const [left, right] = vectors(balcony);
+        mid.copy(left).lerp(right, .5);
+      }
+      controls.target.set(mid.x, mid.y, scale*1.05);
+      if (normal.dot(controls.target.clone().sub(centre)) < 0) normal.negate();
+      const distance = scale * (view === 'entrance' ? 4.4 : 7.2);
+      camera.position.copy(controls.target).addScaledVector(normal, distance);
+      camera.position.z += distance * (view === 'entrance' ? .16 : .38);
+    }
     controls.maxPolarAngle = Math.PI/2;
     controls.maxDistance = size * 10;
     controls.update();
@@ -95,7 +118,7 @@ function Model({ walls, floor: points, scale, openings }: Layout) {
       if (!w || !h) return;
       renderer.setSize(w,h);
       camera.aspect = w/h;
-      camera.zoom = Math.min(1,w/h);
+      camera.zoom = Math.min(1, w/h * (view === 'entrance' ? 1.75 : 1));
       camera.updateProjectionMatrix();
       render();
     });
@@ -108,16 +131,18 @@ function Model({ walls, floor: points, scale, openings }: Layout) {
         obj.material.dispose();
       }
       for (const part of pieces) part.geometry.dispose();
+      fittings.dispose();
       materials[1].dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [walls, points, scale, openings]);
+  }, [walls, points, scale, openings, balcony, sideRails, view]);
   return <div className="min-h-0 flex-1" ref={host}>{failed && 'WebGL 2 unavailable'}</div>;
 }
 
 export default function WallPreview({ estate, plan, image, unit, points, scale, close }: Props) {
   const [layout, setLayout] = useState<Layout>();
+  const [view, setView] = useState<View>('unit');
   const [framed, setFramed] = useState(true);
   const walls = layout?.walls;
   const [hidden, setHidden] = useState<number[]>([]);
@@ -146,9 +171,18 @@ export default function WallPreview({ estate, plan, image, unit, points, scale, 
         {model ? (english ? 'Check plan' : '核對原圖') : '3D'}
       </button>
       {model && !!layout?.openings?.length && !hidden.length && (
-        <button className="pick-btn" aria-pressed={framed} onClick={() => setFramed(!framed)}>
+        <button className="pick-btn" aria-pressed={framed} onClick={() => { setFramed(!framed); setView('unit'); }}>
           {framed ? (english ? 'Walls only' : '只看牆身') : (english ? 'Show openings' : '顯示門窗')}
         </button>
+      )}
+      {model && framed && layout?.balcony && !hidden.length && (
+        <div className="flex gap-1">
+          {(['unit', 'entrance', 'balcony'] as const).map(id =>
+            <button key={id} className="pick-btn" aria-pressed={view === id} onClick={() => setView(id)}>
+              {english ? { unit: 'Overview', entrance: 'Entrance', balcony: 'Balcony' }[id]
+                : { unit: '全屋', entrance: '大門', balcony: '露台' }[id]}
+            </button>)}
+        </div>
       )}
       {!model && <>
         <button className="pick-btn" onClick={() => setOverlay(!overlay)}>
@@ -167,10 +201,15 @@ export default function WallPreview({ estate, plan, image, unit, points, scale, 
       )}
     </div>
     {!walls ? '…' : !walls.length ? (english ? 'No walls detected' : '未能識別牆身') :
-      model && visible?.length && layout ? <Model {...layout} walls={visible}
+      model && visible?.length && layout ? <Model {...layout} view={view} walls={visible}
         openings={framed && !hidden.length ? layout.openings : undefined}/> :
       <svg className="min-h-0 w-full flex-1 bg-white" viewBox={[x,y,Math.max(...xs)-x+14,Math.max(...ys)-y+14].join(' ')}>
         <image href={import.meta.env.BASE_URL + image} />
+        {overlay && layout?.balcony && <polygon points={layout.balcony.join(' ')}
+          fill="#0284c733" stroke="#0284c7" strokeWidth={.65} />}
+        {overlay && layout?.openings?.map((opening,i) => opening.kind &&
+          <polygon key={i} points={opening.points.join(' ')}
+            fill={opening.kind === 'entrance' ? '#b45309' : '#0284c7'} opacity=".85" />)}
         {overlay && walls.map((rings,i) => <path key={i} fillRule="evenodd"
           d={rings.map(r => 'M'+r.join('L')+'Z').join(' ')}
           fill={hidden.includes(i) ? '#ff4757' : '#00ceb6'} opacity=".8"

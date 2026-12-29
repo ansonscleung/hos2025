@@ -33,6 +33,31 @@ class SapphireGeometryTest(unittest.TestCase):
                         for gap in layout['openings']:
                             self.assertTrue(sh.Polygon(gap['points']).is_valid)
 
+    def test_exterior_schedule(self):
+        # Sales brochure PDF p.168, all unlisted balcony doors slide.
+        hinged = {
+            '1A': {1, 2, 10, 11}, '2A': {1, 4, 5}, '2B': {2, 7, 8},
+            '3B': {1, 2, 5, 6, 7, 8}, '4B': {3, 4}, '5B': {1, 2, 3},
+        }
+        for sheet, units in self.sheets.items():
+            block = sheet.split('/')[0]
+            for number, unit in units.items():
+                with self.subTest(sheet=sheet, flat=number):
+                    deck = sh.Polygon(unit['balcony'])
+                    floor = sh.Polygon(unit['floor'])
+                    self.assertGreater(deck.intersection(floor).area / deck.area, .98)
+                    self.assertEqual(len(unit['sideRails']), 2)
+                    kind = 'swing' if int(number) in hinged.get(block, set()) else 'sliding'
+                    external = [g for g in unit['openings'] if 'kind' in g]
+                    self.assertCountEqual([g['kind'] for g in external], ['entrance', kind])
+                    for g in external:
+                        opening = sh.Polygon(g['points'])
+                        if g['kind'] == 'entrance':
+                            self.assertLess(opening.distance(floor.boundary), 2)
+                        else:
+                            self.assertLess(opening.distance(deck), .1)
+                        self.assertTrue(g['door'])
+
     def test_1a_flat_a_page_35(self):
         unit = self.sheets['1A/floorplans/hemma-sapphire/35.webp']['1']
         walls = sh.union_all([sh.Polygon(w[0], w[1:]) for w in unit['walls']])

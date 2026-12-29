@@ -223,12 +223,84 @@ def reconstruct(floor, dark, ppm, spans, offset, frames, angle=0):
                        for g in sh.get_parts(walls) if g.area > 2 and g.distance(base) < 1])
 
 
+def exterior(unit, labels, angle):
+    """Find the outer deck edge near BAL/BAL&UP and its opening in the facade."""
+    scale = unit['scale']
+
+    def local(g):
+        return rotate(g, angle, origin=(0, 0)) if angle else g
+
+    floor = local(sh.Polygon(unit['floor']))
+    walls = local(sh.union_all([sh.Polygon(g[0], g[1:]) for g in unit['walls']]))
+    label, = [local(p) for p in labels if floor.contains(local(p))]
+    ring = list(floor.simplify(.55).exterior.coords)
+    edges = [sh.LineString([a, b]) for a, b in zip(ring, ring[1:])]
+    front = min((e for e in edges if e.length > 1.5*scale), key=label.distance)
+    a, b = np.array(front.coords)
+    tangent = np.rint((b-a)/front.length)
+    normal = tangent[::-1]*[1, -1]
+    if (np.array(label.coords[0])-a) @ normal < 0:
+        normal = -normal
+    axes = np.stack([tangent, normal])
+    width = front.length
+    depth = min(y for x, y in (np.array(ring)-a) @ axes.T
+                if -4 < x < width+4 and .8*scale < y < 1.7*scale)
+    deck = sh.box(0, 0, width, depth)
+    structure = sh.transform(walls, lambda xy: (xy-a) @ axes.T)
+    # Probe just inside the wall to find both jambs, even on sliding doors
+    # that have no swing arc. Keep the sidelight if it shares the opening.
+    probe = sh.LineString([(-.6*scale, depth+2), (width+.6*scale, depth+2)])
+    gaps = sh.get_parts(probe.difference(structure))
+    gap = max((g for g in gaps if 0 < g.centroid.x < width), key=lambda g: g.length)
+    if not (1.5*scale < gap.length < 2.8*scale and deck.contains(
+            sh.Point((np.array(label.coords[0])-a) @ axes.T))):
+        raise ValueError('Check balcony registration')
+
+    def project(xy):
+        return np.round(rotate(sh.Point(xy), -angle, origin=(0, 0)).coords[0], 3).tolist()
+
+    def world(x, y):
+        return project(a + x*tangent + y*normal)
+
+    unit['balcony'] = [world(0, 0), world(width, 0), world(width, depth), world(0, depth)]
+    unit['sideRails'] = [structure.distance(sh.Point(x, depth/2)) > 1 for x in (0, width)]
+    x0, _, x1, _ = gap.bounds
+    patio = [world(x, y) for x, y in [(x0, depth), (x1, depth),
+             (x1, depth+.15*scale), (x0, depth+.15*scale)]]
+    # All swing-door layouts in the brochure (PDF p.168) have a narrower
+    # double-leaf opening. Wider assemblies are sliding doors.
+    kind = 'swing' if gap.length < 2*scale else 'sliding'
+    external = [dict(points=patio, door=True, kind=kind)]
+    for op in unit['openings']:
+        rect = sh.Polygon(op['points'])
+        if any(sh.Polygon(other['points']).intersection(rect).area > .5*rect.area for other in external):
+            continue
+        if (op['door'] and abs(rect.length/2/scale - 1.2) < .04
+                and local(rect).distance(floor.boundary) < 2):
+            op['kind'] = 'entrance'
+        external.append(op)
+    if not any(op.get('kind') == 'entrance' for op in external):
+        # The rotated wing can lack rectangular jamb symbols. Find the
+        # 1100 mm gap opposite the balcony, supported by walls at both ends.
+        candidates = [e for e in edges if abs(e.length/scale - 1.1) < .02
+                      and all(walls.distance(sh.Point(p)) < 1 for p in e.coords)]
+        edge = max(candidates, key=label.distance)
+        p, q = np.array(edge.coords)
+        step = (q-p)[::-1]*[1,-1]/edge.length*.1*scale
+        if not floor.contains(sh.Point((p+q)/2+step)):
+            step = -step
+        external.append(dict(points=[project(v) for v in (p,q,q+step,p+step)], door=True, kind='entrance'))
+    unit['openings'] = external
+
+
 def generate(doc, plan):
     page = doc[int(Path(plan['image']).stem)-1]
     offset = register(page, plan['image'])
     drawings = page.get_drawings()
     layers = fills(drawings)
     ppm, spans = dimensions(drawings, page.get_text('words'))
+    balcony_labels = [sh.Point(w[0]+w[2]-offset[0], w[1]+w[3]-offset[1])
+                      for w in page.get_text('words') if w[4] in ('BAL', 'BAL&UP')]
     floors = [g for c in (.82, .93) for g in sh.get_parts(layers[c]) if g.area>100]
     frame_data = frames(drawings)
     # Wing 1A has two grids. Solve the oblique wing in local axes,
@@ -241,7 +313,8 @@ def generate(doc, plan):
         floor = next((g for g in floors if g.contains(centre)), None)
         if floor is None:
             raise ValueError(f"{plan['image']}: no floor polygon for {key}")
-        if page.number + 1 in (30, 32, 35) and int(key) >= 6:
+        tilted = page.number + 1 in (30, 32, 35) and int(key) >= 6
+        if tilted:
             if oblique is None:
                 _, tilted_spans = dimensions(drawings, page.get_text('words'), angle)
                 oblique = (rotate(layers[.01], angle, origin=(0,0)), tilted_spans, frames(drawings, angle))
@@ -250,6 +323,7 @@ def generate(doc, plan):
             units[key] = reconstruct(local, dark, ppm, tilted_spans, offset, jambs, angle)
         else:
             units[key] = reconstruct(floor, layers[.01], ppm, spans, offset, frame_data)
+        exterior(units[key], balcony_labels, angle if tilted else 0)
     print(page.number+1, round(ppm,3), len(spans), len(units), len(floors), flush=True)
     return units
 
