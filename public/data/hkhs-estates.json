@@ -1,8 +1,8 @@
 {
   "scheme": "房協資助出售房屋 2026",
   "schemeEn": "HKHS 2026",
-  "lastUpdatedText": "2026年12月30日 17:00",
-  "lastUpdatedIso": "2026-12-30T17:00:00+08:00",
+  "lastUpdatedText": "2026年12月30日 17:10",
+  "lastUpdatedIso": "2026-12-30T17:10:00+08:00",
   "totalUnits": 3202,
   "totalAvailable": 3122,
   "totalSold": 78,
@@ -46,7 +46,7 @@
       "lastUpdatedIso": "2026-12-17T14:00:00+08:00"
     },
     {
-      "revision": "c8970bf4cf0f9b81e32a",
+      "revision": "7618d4691c35d13a20b3",
       "registerFailed": false,
       "statusFailed": false,
       "slug": "hemma-sapphire",
@@ -90,8 +90,8 @@
       "totalAvailable": 1322,
       "totalSold": 78,
       "totalSelected": 2,
-      "lastUpdatedText": "2026年12月30日 17:00",
-      "lastUpdatedIso": "2026-12-30T17:00:00+08:00"
+      "lastUpdatedText": "2026年12月30日 17:10",
+      "lastUpdatedIso": "2026-12-30T17:10:00+08:00"
     }
   ]
 }
