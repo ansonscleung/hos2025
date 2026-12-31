@@ -177,16 +177,19 @@ Each English camelCase key in `src/messages.ts` has both a `zh-HK` and an `en` t
 
 Terminology follows the Hong Kong Housing Authority’s [English](https://hos.housingauthority.gov.hk/mini-site/hos2025/en/kai-yeung.html) and [繁體中文](https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/kai-yeung.html) HOS 2025 pages. English addresses follow the first page of each court’s price list.
 
-### 灝然 3D 牆身重建
+### 房協翱然及灝然 3D 牆身重建
 
-下載[灝然售樓說明書（2026-12-11）](https://hemmasapphire.hkhs.com/download/brochure/Hemma%20Sapphire_SB_20261211.pdf)，於 repo 根目錄執行以下指令。PDF 留在本機。
+下載[翱然售樓說明書](https://hemmasky.hkhs.com/api/uploads/Updates/Hemma%20Sky%20Sales%20Brochure.pdf)及[灝然售樓說明書（2026-12-11）](https://hemmasapphire.hkhs.com/download/brochure/Hemma%20Sapphire_SB_20261211.pdf)，於 repo 根目錄執行以下指令。PDF 留在本機。
 
 ```sh
 python -m pip install -r scripts/requirements-floorplans.txt
 python scripts/sapphire_vectors.py /path/to/HemmaSapphire.pdf
+python scripts/sky_vectors.py /path/to/HemmaSky.pdf
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-程式以現有 WebP 定位樓書裁切範圍，按底色向量及室號座標揀選單位。牆面按 PDF 填色向量重建，再以紅色尺寸線端點及附近標註校正可配對的距離。1A 座斜翼另用 31° 局部座標。門窗以成對框線及門弧推算。牆高 2.6 米、門窗頂 2.1 米及窗台 0.9 米屬示意值。若更新樓書版本，須核對頁碼、圖層色值、角度及尺寸。其他屋苑沿用 `scripts/extract_unit_walls.py` 的圖像估算。
+程式以現有 WebP 定位樓書裁切範圍，按底色向量及室號座標揀選單位。牆面按 PDF 填色向量重建，再以紅色尺寸線端點及附近標註校正可配對的距離。灝然 1A 座斜翼另用 31° 局部座標。門窗以成對框線及門弧推算。牆高 2.6 米、門窗頂 2.1 米及窗台 0.9 米屬示意值。若更新樓書版本，須核對頁碼、圖層色值、角度及尺寸。房委會屋苑沿用 `scripts/extract_unit_walls.py` 的圖像估算。
 
 灝然模型以 PDF 內的 BAL 或 BAL&UP 標記及外牆開口定位露台，入口則按門框、門弧及外牆缺口定位。參考樓書 PDF 第 166、168 頁，露台設金屬欄杆、地磚及鋁框有色玻璃門，大門用實心木門示意。測試按樓書門款表逐戶核對玻璃掩門與趟門。欄杆高度、門框細節、把手方向和顏色僅供示意。模型以開頂方式展示，未顯示露台上蓋及冷氣機。
+
+翱然沿用相同的牆身重建及 3D 顯示方式。樓書 PDF 第 27 至 41 頁的圖則檔名比 PDF 頁碼大 100，1B、2B 座斜翼分別旋轉 25°、−25° 後處理。紅色尺寸以向量筆劃表示，程式按字形輪廓辨認，再與比例尺及標註端點核對。露台按外牆開口和圖則進深定位，大門按門弧定位。露台門樣式按開口闊度推算。門窗、欄杆和飾面只供示意，未逐戶實地核實。

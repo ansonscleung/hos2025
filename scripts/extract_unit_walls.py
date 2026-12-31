@@ -51,8 +51,8 @@ def extract(image, unit):
 
 def main():
     for path in sorted(Path('public/data/estates').glob('*/floorplan_coords.json')):
-        if path.parent.name == "hemma-sapphire":
-            continue  # Regenerated directly from the brochure by sapphire_vectors.py.
+        if path.parent.name in ("hemma-sapphire", "hemma-sky"):
+            continue  # Regenerated directly from the brochure by the respective vector scripts.
         output = {}
         for block, base in json.loads(path.read_text())['blocks'].items():
             for plan in [base, *base.get('floorVariants', [])]:

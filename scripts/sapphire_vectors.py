@@ -29,7 +29,7 @@ def register(page, image):
     return np.array(offset)
 
 
-def fills(drawings):
+def fills(drawings, *, sky=False):
     # CAD hatches are strips of closed triangles, sometimes split across paths.
     layers = defaultdict(list)
     for v in drawings:
@@ -38,8 +38,12 @@ def fills(drawings):
         layer = round(v['fill'][0], 2)
         if layer not in (.01, .82, .93):
             continue
+        if sky and layer == .01 and len(v['items']) > 36:
+            continue  # outlined annotations
         path = []
         for item in v['items']:
+            if sky and item[0] == 're':
+                layers[layer].append(sh.box(*item[1]))
             if item[0] != 'l':
                 continue
             _, start, end = item
@@ -47,13 +51,14 @@ def fills(drawings):
                 path = [start]
             path.append(end)
             if end == path[0]:
-                if len(path) >= 4:
+                if len(path) >= 4 and (not sky or sh.Polygon(path).is_valid):
                     layers[layer].append(sh.Polygon(path))
                 path = []
     # Heal seams left by PDF rounding between adjacent triangles (under
     # 16 mm on the printed scale). Never bridge a door or a window.
-    return {k: sh.union_all(parts, grid_size=.01).buffer(.15, join_style='mitre')
-            .buffer(-.15, join_style='mitre').simplify(.09) for k, parts in layers.items()}
+    seam = .17 if sky else .15
+    return {k: sh.union_all(parts, grid_size=.01).buffer(seam, join_style='mitre')
+            .buffer(-seam, join_style='mitre').simplify(.09) for k, parts in layers.items()}
 
 
 def row_key(rows, value, tolerance):
@@ -99,7 +104,7 @@ def dimensions(drawings, words, angle=0):
     return ppm, spans
 
 
-def solve(values, spans, ppm):
+def solve(values, spans, ppm, tolerance=.105):
     # Collapse duplicate PDF coordinates and solve matched face-to-face
     # distances as a graph. Keep the centroid fixed to retain registration.
     ordered = []
@@ -111,7 +116,7 @@ def solve(values, spans, ppm):
     edges = defaultdict(dict)
     for _, lo, hi, mm in spans:
         a, b = [min(ordered, key=lambda x: abs(x-t)) for t in (lo, hi)]
-        if max(abs(lo-a), abs(hi-b)) > .105 or abs(b-a-mm*ppm/1000) > .17:
+        if max(abs(lo-a), abs(hi-b)) > tolerance or abs(b-a-mm*ppm/1000) > .17:
             continue
         edges[a].setdefault(b, mm)
         edges[b].setdefault(a, -mm)
@@ -190,14 +195,14 @@ def openings(frames, floor, dark, ppm):
                         yield rect, door
 
 
-def reconstruct(floor, dark, ppm, spans, offset, frames, angle=0):
+def reconstruct(floor, dark, ppm, spans, offset, frames, angle=0, tolerance=.105):
     gaps = list(openings(frames, floor, dark, ppm))
     # Include exterior faces and shared walls, but exclude detached neighbours.
     zone = floor.buffer(.31*ppm, join_style='mitre')
     parts = [g for g in sh.get_parts(dark.intersection(zone)) if g.area > .4 and g.distance(floor)<.03]
     shapes = [floor, *parts, *(rect for rect, _ in gaps)]
     coords = sh.get_coordinates(shapes)
-    axes = [solve(coords[:,i], [(score, lo, hi, mm) for score, axis, lo, hi, mm in spans if axis == i], ppm)
+    axes = [solve(coords[:,i], [(score, lo, hi, mm) for score, axis, lo, hi, mm in spans if axis == i], ppm, tolerance)
             for i in (0, 1)]
 
     def export(ring):

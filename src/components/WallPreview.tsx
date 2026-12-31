@@ -150,7 +150,7 @@ export default function WallPreview({ estate, plan, image, unit, points, scale, 
   const [overlay, setOverlay] = useState(true);
   useEffect(() => {
     const controller = new AbortController();
-    const file = estate === 'hemma-sapphire' ? 'vectors' : 'walls';
+    const file = estate === 'hemma-sapphire' || estate === 'hemma-sky' ? 'vectors' : 'walls';
     const raster = (walls: Wall[]) => ({ walls, floor: points, scale });
     fetch(`${import.meta.env.BASE_URL}data/estates/${estate}/${file}.json`, { signal: controller.signal })
       .then(r => r.json()).then(data => {
