@@ -10,7 +10,7 @@
   "estates": [
     {
       "revision": "9511cfc3cc96a6fcdad0",
-      "registerFailed": true,
+      "registerFailed": false,
       "statusFailed": false,
       "slug": "hemma-sky",
       "schemeId": "hkhs2026",
