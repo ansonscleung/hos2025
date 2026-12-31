@@ -14,6 +14,8 @@ import cv2
 import fitz
 import numpy as np
 import shapely as sh
+
+from room_doors import room_doors, swings
 from shapely.affinity import rotate
 
 ROOT = Path('public/data/estates/hemma-sapphire')
@@ -312,6 +314,7 @@ def generate(doc, plan):
     # then rotate it back to the original plate for overlay and rendering.
     angle = 31
     oblique = None
+    interior_arcs = {}
     units = {}
     for key, unit in plan['units'].items():
         centre = sh.Point((unit['labelPoint'] + offset)/2)
@@ -328,7 +331,11 @@ def generate(doc, plan):
             units[key] = reconstruct(local, dark, ppm, tilted_spans, offset, jambs, angle)
         else:
             units[key] = reconstruct(floor, layers[.01], ppm, spans, offset, frame_data)
-        exterior(units[key], balcony_labels, angle if tilted else 0)
+        rotation = angle if tilted else 0
+        exterior(units[key], balcony_labels, rotation)
+        if rotation not in interior_arcs:
+            interior_arcs[rotation] = list(swings(drawings, offset, 2*ppm, rotation))
+        room_doors(units[key], interior_arcs[rotation])
     print(page.number+1, round(ppm,3), len(spans), len(units), len(floors), flush=True)
     return units
 

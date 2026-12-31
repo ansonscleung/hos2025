@@ -5,7 +5,7 @@ import { english } from '../i18n';
 
 import { unitFittings, type Ring, type Opening } from './unitFittings';
 type Wall = Ring[];
-type View = 'unit' | 'entrance' | 'balcony';
+type View = 'unit' | 'entrance' | 'balcony' | 'top' | 'doors';
 type Layout = {
   walls: Wall[];
   floor: Ring;
@@ -27,6 +27,8 @@ type Props = {
 
 function Model({ walls, floor: points, scale, openings, balcony, sideRails, view }: Layout & { view: View }) {
   const host = useRef<HTMLDivElement>(null);
+  const [angle, setAngle] = useState(50);
+  const updateDoors = useRef<((value: number) => void) | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const el = host.current!;
@@ -50,8 +52,9 @@ function Model({ walls, floor: points, scale, openings, balcony, sideRails, view
       shape.holes = holes.map(h => new THREE.Path(vectors(h)));
       return shape;
     });
+    const cutaway = view === 'doors';
     const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shapes, {
-      depth: scale * 2.6, bevelEnabled: false,
+      depth: scale * (cutaway ? .85 : 2.6), bevelEnabled: false,
     }), new THREE.MeshStandardMaterial({ color: 0xd1e4ed }));
     const materials = [
       mesh.material,
@@ -72,7 +75,7 @@ function Model({ walls, floor: points, scale, openings, balcony, sideRails, view
         scene.add(part);
         pieces.push(part);
       }
-      addPiece(2.1, 2.6);
+      if (!cutaway && !(view === 'top' && opening.swing)) addPiece(2.1, 2.6);
       fittings.door(opening);
       if (!opening.door) {
         addPiece(0, .9);
@@ -89,6 +92,9 @@ function Model({ walls, floor: points, scale, openings, balcony, sideRails, view
     const camera = new THREE.PerspectiveCamera(40, 1, scale * .08, size * 15);
     camera.up.set(0, 0, 1);
     camera.position.copy(centre).add(new THREE.Vector3(.45,-.75,1).normalize().multiplyScalar(size*1.55));
+    if (view === 'top') {
+      camera.position.copy(centre).add(new THREE.Vector3(0, -.001, size*1.28));
+    }
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(centre);
     const target = openings?.find(o => view === 'entrance' ? o.kind === 'entrance'
@@ -108,11 +114,25 @@ function Model({ walls, floor: points, scale, openings, balcony, sideRails, view
       camera.position.copy(controls.target).addScaledVector(normal, distance);
       camera.position.z += distance * (view === 'entrance' ? .16 : .38);
     }
+    if (cutaway && openings) {
+      const doors = openings.filter(op => op.swing);
+      const focus = new THREE.Box3().setFromPoints(doors.flatMap(op =>
+        op.points.map(([x,y]) => new THREE.Vector3(x,-y,scale))));
+      const span = focus.getSize(new THREE.Vector3()).length();
+      const distance = Math.max(5.8 * scale, (span + 2*scale) * 1.6);
+      focus.getCenter(controls.target);
+      camera.position.copy(controls.target).addScaledVector(
+        new THREE.Vector3(-.55,-.74,.88).normalize(), distance);
+    }
     controls.maxPolarAngle = Math.PI/2;
     controls.maxDistance = size * 10;
     controls.update();
     const render = () => renderer.render(scene, camera);
     controls.addEventListener('change', render);
+    updateDoors.current = degrees => {
+      fittings.setSwing(degrees);
+      render();
+    };
     const observer = new ResizeObserver(() => {
       const { clientWidth: w, clientHeight: h } = el;
       if (!w || !h) return;
@@ -124,6 +144,7 @@ function Model({ walls, floor: points, scale, openings, balcony, sideRails, view
     });
     observer.observe(el);
     return () => {
+      updateDoors.current = null;
       observer.disconnect();
       controls.dispose();
       for (const obj of [floor,mesh]) {
@@ -137,7 +158,20 @@ function Model({ walls, floor: points, scale, openings, balcony, sideRails, view
       renderer.domElement.remove();
     };
   }, [walls, points, scale, openings, balcony, sideRails, view]);
-  return <div className="min-h-0 flex-1" ref={host}>{failed && 'WebGL 2 unavailable'}</div>;
+  // Preserve the user's orbit and zoom while moving the leaves.
+  useEffect(() => { updateDoors.current?.(angle); }, [angle, walls, openings, view]);
+  return <>
+    <div className="min-h-0 flex-1" ref={host}>{failed && 'WebGL 2 unavailable'}</div>
+    {!failed && openings?.some(o => o.swing) && (
+      <label className="flex items-center justify-center gap-3 border-t border-[var(--border-subtle)] px-3 py-3 text-sm">
+        <span>{english ? 'Interior doors' : '房門開合'}</span>
+        <input className="min-w-0 max-w-xs flex-1 cursor-pointer accent-[var(--accent)]"
+          type="range" min="0" max="90" step="5" value={angle}
+          aria-valuetext={angle+'°'} onChange={event => setAngle(Number(event.target.value))} />
+        <span className="w-9 text-right tabular-nums">{angle}°</span>
+      </label>
+    )}
+  </>;
 }
 
 export default function WallPreview({ estate, plan, image, unit, points, scale, close }: Props) {
@@ -177,10 +211,11 @@ export default function WallPreview({ estate, plan, image, unit, points, scale, 
       )}
       {model && framed && layout?.balcony && !hidden.length && (
         <div className="flex gap-1">
-          {(['unit', 'entrance', 'balcony'] as const).map(id =>
+          {(['unit', 'doors', 'top', 'entrance', 'balcony'] as const).map(id =>
+            (id !== 'doors' || layout.openings?.some(op => op.swing)) &&
             <button key={id} className="pick-btn" aria-pressed={view === id} onClick={() => setView(id)}>
-              {english ? { unit: 'Overview', entrance: 'Entrance', balcony: 'Balcony' }[id]
-                : { unit: '全屋', entrance: '大門', balcony: '露台' }[id]}
+              {english ? { unit: 'Overview', doors: 'Doors', top: 'Top', entrance: 'Entrance', balcony: 'Balcony' }[id]
+                : { unit: '全屋', doors: '房門', top: '俯視', entrance: '大門', balcony: '露台' }[id]}
             </button>)}
         </div>
       )}
@@ -194,14 +229,16 @@ export default function WallPreview({ estate, plan, image, unit, points, scale, 
         {layout && (layout.faces ? (english ? 'PDF vectors + dimensions' : '樓書向量＋尺寸')
           : layout.openings ? (english ? 'PDF vectors' : '樓書向量') : (english ? 'Image estimate' : '圖像估算'))}
       </span>
-      <span>{model ? (english ? 'Drag to rotate · assumed height 2.6 m' : '拖動旋轉 · 假設牆高 2.6 米')
+      <span>{model && view === 'doors' && framed && !hidden.length
+        ? (english ? 'Walls lowered for visibility' : '已降低牆身方便睇房門')
+        : model ? (english ? 'Drag to rotate · assumed height 2.6 m' : '拖動旋轉 · 假設牆高 2.6 米')
         : (english ? 'Estimated walls · tap coloured areas to toggle temporarily' : '估算牆身 · 點選色塊可暫時剔除或還原')}</span>
       {model && framed && !!layout?.openings?.length && !hidden.length && (
         <span>{english ? 'Assumed opening top 2.1 m · sill 0.9 m' : '假設門窗頂高 2.1 米 · 窗台高 0.9 米'}</span>
       )}
     </div>
     {!walls ? '…' : !walls.length ? (english ? 'No walls detected' : '未能識別牆身') :
-      model && visible?.length && layout ? <Model {...layout} view={view} walls={visible}
+      model && visible?.length && layout ? <Model {...layout} view={hidden.length ? 'unit' : view} walls={visible}
         openings={framed && !hidden.length ? layout.openings : undefined}/> :
       <svg className="min-h-0 w-full flex-1 bg-white" viewBox={[x,y,Math.max(...xs)-x+14,Math.max(...ys)-y+14].join(' ')}>
         <image href={import.meta.env.BASE_URL + image} />

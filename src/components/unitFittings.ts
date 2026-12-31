@@ -4,6 +4,7 @@ export type Ring = [number, number][];
 export type Opening = {
   points: Ring;
   door: boolean;
+  swing?: 1 | -1; // Signed swing around the first jamb, in model coordinates.
   kind?: 'entrance' | 'sliding' | 'swing';
 };
 
@@ -21,6 +22,9 @@ export function unitFittings(scale: number) {
   const tile = surface(0x98acb1);
   const grout = surface(0xc5d1d2);
   const wood = surface(0xa7663f);
+  const oak = surface(0xe4af72);
+  const jamb = surface(0x92613b);
+  const leaves: { pivot: THREE.Group; sign: number }[] = [];
   const trim = surface(0x653e2a);
   const handle = surface(0xead6ae, .32);
   const glass = new THREE.MeshStandardMaterial({
@@ -36,13 +40,13 @@ export function unitFittings(scale: number) {
     edge.scale.setScalar(scale);
     group.add(edge);
     function box(mat: THREE.Material, x: number, y: number, z: number,
-      width: number, depth: number, height: number) {
+      width: number, depth: number, height: number, parent = edge) {
       const part = new THREE.Mesh(cube, mat);
       part.position.set(x, y, z);
       part.scale.set(width, depth, height);
-      edge.add(part);
+      parent.add(part);
     }
-    return { box, length: delta.length() / scale };
+    return { edge, box, length: delta.length() / scale };
   }
 
   function rail(a: THREE.Vector3, b: THREE.Vector3) {
@@ -71,13 +75,30 @@ export function unitFittings(scale: number) {
     if (sides[1]) rail(b,c);
   }
 
-  function door({ points, kind }: Opening) {
-    if (!kind) return;
+  function door({ points, kind, swing }: Opening) {
+    if (!kind && !swing) return;
     const corners = points.map(point);
     const [a,b,c,d] = corners;
     const across = a.distanceTo(b) > b.distanceTo(c);
     const mid = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().lerp(b,.5);
-    const { box, length: w } = across ? along(mid(a,d),mid(b,c)) : along(mid(a,b),mid(d,c));
+    const { edge, box, length: w } = across ? along(mid(a,d),mid(b,c)) : along(mid(a,b),mid(d,c));
+    if (swing) {
+      const depth = Math.min(a.distanceTo(b), b.distanceTo(c))/scale;
+      for (const x of [.025, w-.025]) box(jamb, x, 0, 1.05, .05, depth+.018, 2.1);
+      box(jamb, w/2, 0, 2.075, w-.1, depth+.018, .05);
+      const pivot = new THREE.Group();
+      pivot.position.set(.055, swing*depth/2, 0);
+      edge.add(pivot);
+      leaves.push({ pivot, sign: swing });
+      const width = w-.11;
+      box(oak, width/2, 0, 1.025, width, .038, 2.036, pivot);
+      for (const side of [-1, 1]) {
+        box(jamb, width-.08, side*.022, 1, .045, .012, .115, pivot);
+        box(metal, width-.08, side*.041, 1.02, .023, .036, .023, pivot);
+        box(metal, width-.13, side*.058, 1.02, .12, .019, .022, pivot);
+      }
+      return;
+    }
     const entry = kind === 'entrance';
     const frame = entry ? trim : aluminium;
     for (const x of [.025, w-.025]) box(frame, x, 0, 1.05, .05, .125, 2.1);
@@ -104,8 +125,12 @@ export function unitFittings(scale: number) {
     for (const side of [-1,1]) box(metal, divider+.06, side*.06, 1.04, .035, .04, .29);
   }
 
-  return { group, balcony, door, dispose() {
+  function setSwing(degrees: number) {
+    for (const {pivot, sign} of leaves) pivot.rotation.z = sign * THREE.MathUtils.degToRad(degrees);
+  }
+
+  return { group, balcony, door, setSwing, dispose() {
     cube.dispose();
-    for (const mat of [metal, aluminium, tile, grout, wood, trim, handle, glass]) mat.dispose();
+    for (const mat of [metal, aluminium, tile, grout, wood, oak, jamb, trim, handle, glass]) mat.dispose();
   }};
 }

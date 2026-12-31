@@ -8,6 +8,8 @@ from pathlib import Path
 import fitz
 import numpy as np
 import shapely as sh
+
+from room_doors import room_doors, swings
 from shapely.affinity import rotate
 
 from sapphire_vectors import register, reconstruct, row_key, fills
@@ -217,13 +219,15 @@ def generate(page, plan):
         floor, = [g for g in floors if g.contains(p)]
         angle = {31:25, 33:25, 39:-25, 41:-25}.get(page.number+1, 0) if int(key)<=7 else 0
         if angle not in cache:
-            cache[angle] = (dimensions(drawings, angle, ppm), list(door_arcs(drawings, angle)))
-        spans, arcs = cache[angle]
+            cache[angle] = (dimensions(drawings, angle, ppm), list(door_arcs(drawings, angle)),
+                            list(swings(drawings, offset, 2*ppm, angle)))
+        spans, arcs, interior_arcs = cache[angle]
         floor = sh.set_precision(floor, 0)
         local = rotate(floor, angle, origin=(0,0))
         walls = rotate(dark.intersection(floor.buffer(4, join_style='mitre')), angle, origin=(0,0))
         unit = reconstruct(local, walls, ppm, spans, offset, ([], []), angle, tolerance=.16)
         fit(unit, arcs, angle, offset)
+        room_doors(unit, interior_arcs)
         units[key] = unit
     return units
 
