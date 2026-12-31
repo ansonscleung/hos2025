@@ -47,7 +47,7 @@
     },
     {
       "revision": "7618d4691c35d13a20b3",
-      "registerFailed": true,
+      "registerFailed": false,
       "statusFailed": false,
       "slug": "hemma-sapphire",
       "schemeId": "hkhs2026",
