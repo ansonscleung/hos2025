@@ -11,14 +11,14 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import {
   estimateBlockPxPerMetre,
   formatMetresAndFeet,
   unitBoundingBox,
 } from '../floorplanScale';
-import { flatCode, formatAddress, t } from '../i18n';
+import { english, flatCode, formatAddress, t } from '../i18n';
 import type {
   BlockFloorplanConfig,
   BlockId,
@@ -26,6 +26,8 @@ import type {
   FlatStyle,
   MergedUnit,
 } from '../types';
+
+const WallPreview = lazy(() => import('./WallPreview'));
 
 type Tool = 'select' | 'measure' | 'calibrate';
 
@@ -155,6 +157,7 @@ export default function FloorplanStudio({
       ? initialUnitNumber
       : availableUnitNums[0] ?? null,
   );
+  const [preview, setPreview] = useState(false);
   const [focusMode, setFocusMode] = useState<boolean>(initialUnitNumber !== null);
   const [tool, setTool] = useState<Tool>('select');
   const [zoom, setZoom] = useState(1);
@@ -494,6 +497,8 @@ export default function FloorplanStudio({
               </option>
             ))}
           </select>
+          <button type="button" className="pick-btn text-xs" disabled={!focusedCoord}
+            onClick={() => setPreview(true)}>{english ? '3D walls' : '3D 牆身'}</button>
           <button
             type="button"
             className="pick-btn text-xs"
@@ -564,6 +569,13 @@ export default function FloorplanStudio({
         </div>
       </header>
 
+      {preview && focusedCoord && focusUnitNum !== null && activeImage && (
+        <Suspense fallback={<span>…</span>}>
+          <WallPreview key={activeImage + ':' + focusUnitNum} estate={estateSlug}
+            plan={block + '/' + activeImage} image={activeImage} unit={focusUnitNum}
+            points={focusedCoord.points} scale={pxPerMetre} close={() => setPreview(false)} />
+        </Suspense>
+      )}
       {/* Main Split Workspace */}
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* Canvas Viewport */}
